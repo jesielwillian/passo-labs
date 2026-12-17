@@ -26,7 +26,7 @@ Com uma identidade visual própria e uma interface adaptativa para desktops, tab
 
 ### Para quem compra
 
-- <img src="https://api.iconify.design/lucide/footprints.svg?color=%23A3E635" width="17" height="17" alt="footprints" /> **Vitrine de produtos:** catálogo de tênis com imagens, informações e variações.
+<img src="https://api.iconify.design/lucide/footprints.svg" width="17" height="17" />&nbsp; **Vitrine de produtos:** catálogo de tênis com imagens, informações e variações.
 - <img src="https://api.iconify.design/lucide/search.svg?color=%23A3E635" width="17" height="17" alt="search" /> **Descoberta de produtos:** recursos de busca e navegação pela loja.
 - <img src="https://api.iconify.design/lucide/heart.svg?color=%23A3E635" width="17" height="17" alt="heart" /> **Favoritos:** possibilidade de guardar produtos de interesse na área do cliente.
 - <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%23A3E635" width="17" height="17" alt="shopping-cart" /> **Carrinho e checkout:** fluxo de compra integrado à API da aplicação.
