@@ -178,6 +178,9 @@
         const p = account.loyalty.points;
         $("#clubLevel").textContent =
             p >= 3000 ? "Nível ELITE" : p >= 1000 ? "Nível GOLD" : "Nível START";
+        const clearOrdersButton = $("#clearOrdersHistory");
+        if (clearOrdersButton)
+            clearOrdersButton.hidden = !account.orders.length;
         $("#ordersList").innerHTML = account.orders.length
             ? account.orders
                 .map((o) => {
@@ -299,6 +302,7 @@
             session = data.session;
             await load();
         }
+        catch (err) {
       console.error("ERRO COMPLETO DE AUTENTICAÇÃO:", err);
 
 console.table({
@@ -482,6 +486,48 @@ console.table({
         const { error } = await client.auth.signOut();
         if (error)
             msg("#loginMessage", "Não foi possível sair da conta. Tente novamente.");
+    });
+    const ordersClearDialog = $("#ordersClearDialog");
+    const closeOrdersClearDialog = () => {
+        if (ordersClearDialog)
+            ordersClearDialog.hidden = true;
+    };
+    $("#clearOrdersHistory")?.addEventListener("click", () => {
+        msg("#ordersClearMessage", "");
+        ordersClearDialog.hidden = false;
+        $("#cancelOrdersClear")?.focus();
+    });
+    $("#cancelOrdersClear")?.addEventListener("click", closeOrdersClearDialog);
+    ordersClearDialog?.addEventListener("click", (event) => {
+        if (event.target === ordersClearDialog)
+            closeOrdersClearDialog();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && ordersClearDialog && !ordersClearDialog.hidden)
+            closeOrdersClearDialog();
+    });
+    $("#confirmOrdersClear")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (button.disabled)
+            return;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Limpando...';
+        try {
+            const result = await api("/api/customer/orders/history", { method: "DELETE" });
+            closeOrdersClearDialog();
+            msg("#ordersClearMessage", result.deletedCount
+                ? `Histórico limpo. ${result.deletedCount} ${result.deletedCount === 1 ? "pedido foi ocultado" : "pedidos foram ocultados"} da sua conta.`
+                : "Não havia pedidos para limpar.");
+            await load();
+        }
+        catch (error) {
+            closeOrdersClearDialog();
+            msg("#ordersClearMessage", translateError(error, "Não foi possível limpar o histórico de pedidos."));
+        }
+        finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="fa-regular fa-trash-can" aria-hidden="true"></i> Sim, limpar';
+        }
     });
     $("#ordersList").addEventListener("click", async (e) => {
         const button = e.target.closest("[data-copy-tracking]");

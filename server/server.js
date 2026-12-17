@@ -1056,54 +1056,127 @@ app.get("/api/customer/me", async (req, res) => {
   if (!user) return;
 
   try {
-    const [orders, addresses, favorites] = await Promise.all([
-      supabase
-        .from("orders")
-        .select(
-          "id,order_number,status,status_detail,items,total_cents,created_at,tracking_code,tracking_url,shipped_at,delivered_at",
-        )
-        .ilike("customer_email", user.email)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false })
-        .limit(50),
+    const [orders, addresses, favorites, loyalty, rewards, rewardCoupons] =
+      await Promise.all([
+        supabase
+          .from("orders")
+          .select(
+            "id,order_number,status,status_detail,items,total_cents,created_at,tracking_code,tracking_url,shipped_at,delivered_at",
+          )
+          .ilike("customer_email", user.email)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .limit(50),
 
-      supabase
-        .from("customer_addresses")
-        .select(
-          "id,label,recipient,cep,state,city,neighborhood,address,number,complement,is_default",
-        )
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false }),
+        supabase
+          .from("customer_addresses")
+          .select(
+            "id,label,recipient,cep,state,city,neighborhood,address,number,complement,is_default",
+          )
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false }),
 
-      supabase
-        .from("customer_favorites")
-        .select("product_id")
-        .eq("user_id", user.id),
-    ]);
+        supabase
+          .from("customer_favorites")
+          .select("product_id")
+          .eq("user_id", user.id),
 
-    for (const result of [orders, addresses, favorites]) {
+        supabase
+          .from("loyalty_ledger")
+          .select("id,points,description,created_at,order_id")
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false }),
+
+        supabase
+          .from("passo_rewards")
+          .select("id,title,description,points_cost,coupon_type,coupon_value")
+          .eq("active", true)
+          .order("points_cost", { ascending: true }),
+
+        supabase
+          .from("customer_reward_coupons")
+          .select(
+            "id,code,coupon_type,coupon_value,expires_at,used_at,created_at,passo_rewards(title)",
+          )
+          .eq("user_id", user.id)
+          .order("created_at", { ascending: false }),
+      ]);
+
+    for (const result of [
+      orders,
+      addresses,
+      favorites,
+      loyalty,
+      rewards,
+      rewardCoupons,
+    ]) {
       if (result.error) throw result.error;
     }
+
+    const pointsHistory = loyalty.data || [];
+    const pointsBalance = pointsHistory.reduce(
+      (total, entry) => total + Number(entry.points || 0),
+      0,
+    );
 
     return res.json({
       email: user.email,
       orders: orders.data || [],
       addresses: addresses.data || [],
       favorites: (favorites.data || []).map((item) => item.product_id),
-
-      // Compatibilidade temporária com o frontend antigo.
       loyalty: {
-        points: 0,
-        history: [],
+        points: pointsBalance,
+        history: pointsHistory,
       },
-      rewards: [],
-      rewardCoupons: [],
+      rewards: rewards.data || [],
+      rewardCoupons: rewardCoupons.data || [],
     });
   } catch (error) {
     console.error("Customer account:", error);
 
     return res.status(500).json({
       error: "Não foi possível carregar sua conta.",
+    });
+  }
+});
+
+app.delete("/api/customer/orders/history", async (req, res) => {
+  const user = await customerAccountFromRequest(req, res);
+  if (!user) return;
+
+  try {
+    // Oculta apenas os pedidos desta conta; preserva os registros para auditoria,
+    // operação administrativa, pagamentos e histórico de pontos.
+    const { data: deletedOrders, error } = await supabase
+      .from("orders")
+      .update({ deleted_at: new Date().toISOString() })
+      .ilike("customer_email", user.email)
+      .is("deleted_at", null)
+      .select("id");
+
+    if (error) throw error;
+
+    const { data: remainingOrders, error: verifyError } = await supabase
+      .from("orders")
+      .select("id")
+      .ilike("customer_email", user.email)
+      .is("deleted_at", null)
+      .limit(1);
+
+    if (verifyError) throw verifyError;
+    if (remainingOrders?.length) {
+      throw new Error("O banco não confirmou a limpeza completa do histórico.");
+    }
+
+    return res.json({
+      ok: true,
+      deletedCount: deletedOrders?.length || 0,
+      remainingCount: 0,
+    });
+  } catch (error) {
+    console.error("Clear customer orders history:", error.message);
+    return res.status(500).json({
+      error: "Não foi possível limpar o histórico de pedidos. Tente novamente.",
     });
   }
 });
@@ -2269,27 +2342,39 @@ app.post("/api/webhooks/mercadopago", async (req, res) => {
             .eq("id", row.id)
             .maybeSingle();
           if (order?.customer_email) {
-            const { data: account } = await supabase.auth.admin.listUsers({
-              page: 1,
-              perPage: 1000,
-            });
-            const matched = (account?.users || []).find(
-              (u) =>
-                String(u.email || "").toLowerCase() ===
-                String(order.customer_email).toLowerCase(),
-            );
+            const targetEmail = String(order.customer_email).trim().toLowerCase();
+            let matched = null;
+            // Percorre todas as páginas do Auth para não limitar o PASSO CLUB
+            // aos primeiros 1.000 cadastros.
+            for (let page = 1; page <= 100 && !matched; page += 1) {
+              const { data: account, error: usersError } =
+                await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+              if (usersError) throw usersError;
+              const users = account?.users || [];
+              matched = users.find(
+                (u) => String(u.email || "").trim().toLowerCase() === targetEmail,
+              ) || null;
+              if (users.length < 1000) break;
+            }
+
             if (matched) {
-              const points = 1;
-              if (points > 0)
-                await supabase.from("loyalty_ledger").upsert(
+              const { error: pointsError } = await supabase
+                .from("loyalty_ledger")
+                .upsert(
                   {
                     user_id: matched.id,
                     order_id: order.id,
-                    points,
+                    points: 1,
                     description: `Compra ${order.id.slice(0, 8).toUpperCase()}`,
                   },
                   { onConflict: "order_id" },
                 );
+              if (pointsError) throw pointsError;
+            } else {
+              console.warn(
+                "PASSO CLUB: conta não encontrada para o e-mail do pedido",
+                targetEmail,
+              );
             }
           }
         }
