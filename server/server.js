@@ -350,6 +350,62 @@ function normalizeStatus(order) {
     return "cancelled";
   return "pending";
 }
+async function upsertPassoClubPoints(userId, approvedOrders) {
+  if (!userId || !Array.isArray(approvedOrders) || !approvedOrders.length) return;
+  const entries = approvedOrders
+    .filter((order) => order?.id)
+    .map((order) => ({
+      user_id: userId,
+      order_id: order.id,
+      points: 1,
+      description: `Compra ${String(order.order_number || order.id).slice(0, 8).toUpperCase()}`,
+    }));
+  if (!entries.length) return;
+  const { error } = await supabase
+    .from("loyalty_ledger")
+    .upsert(entries, { onConflict: "order_id" });
+  if (error) throw error;
+}
+
+async function syncPassoClubPointsForCustomer(user) {
+  const { data: approvedOrders, error } = await supabase
+    .from("orders")
+    .select("id,order_number")
+    .ilike("customer_email", user.email)
+    .in("status", ["approved", "paid"]);
+  if (error) throw error;
+  await upsertPassoClubPoints(user.id, approvedOrders || []);
+}
+
+async function awardPassoClubPointForOrder(orderId) {
+  const { data: order, error } = await supabase
+    .from("orders")
+    .select("id,order_number,customer_email")
+    .eq("id", orderId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!order?.customer_email) return;
+
+  const targetEmail = String(order.customer_email).trim().toLowerCase();
+  let matched = null;
+  for (let page = 1; page <= 100 && !matched; page += 1) {
+    const { data: account, error: usersError } =
+      await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (usersError) throw usersError;
+    const users = account?.users || [];
+    matched = users.find(
+      (user) => String(user.email || "").trim().toLowerCase() === targetEmail,
+    ) || null;
+    if (users.length < 1000) break;
+  }
+
+  if (!matched) {
+    console.warn("PASSO CLUB: conta não encontrada para o e-mail do pedido", targetEmail);
+    return;
+  }
+  await upsertPassoClubPoints(matched.id, [order]);
+}
+
 async function updateOrderStatus(id, remote) {
   const status = normalizeStatus(remote);
   const status_detail = safeString(
@@ -374,6 +430,7 @@ async function updateOrderStatus(id, remote) {
     patch.tracking_simulation_started_at = now();
   const { error } = await supabase.from("orders").update(patch).eq("id", id);
   if (error) throw error;
+  if (status === "approved") await awardPassoClubPointForOrder(id);
   return status;
 }
 async function releaseStock(orderId) {
@@ -1056,6 +1113,10 @@ app.get("/api/customer/me", async (req, res) => {
   if (!user) return;
 
   try {
+    // Recupera pontos de compras aprovadas mesmo quando o webhook não chegou
+    // ou quando o cliente criou a conta depois da compra.
+    await syncPassoClubPointsForCustomer(user);
+
     const [orders, addresses, favorites, loyalty, rewards, rewardCoupons] =
       await Promise.all([
         supabase
@@ -2335,49 +2396,6 @@ app.post("/api/webhooks/mercadopago", async (req, res) => {
       if (error) throw error;
       if (row && (!row.mp_order_id || row.mp_order_id === String(remote.id))) {
         const status = await updateOrderStatus(row.id, remote);
-        if (status === "approved") {
-          const { data: order } = await supabase
-            .from("orders")
-            .select("id,customer_email,total_cents")
-            .eq("id", row.id)
-            .maybeSingle();
-          if (order?.customer_email) {
-            const targetEmail = String(order.customer_email).trim().toLowerCase();
-            let matched = null;
-            // Percorre todas as páginas do Auth para não limitar o PASSO CLUB
-            // aos primeiros 1.000 cadastros.
-            for (let page = 1; page <= 100 && !matched; page += 1) {
-              const { data: account, error: usersError } =
-                await supabase.auth.admin.listUsers({ page, perPage: 1000 });
-              if (usersError) throw usersError;
-              const users = account?.users || [];
-              matched = users.find(
-                (u) => String(u.email || "").trim().toLowerCase() === targetEmail,
-              ) || null;
-              if (users.length < 1000) break;
-            }
-
-            if (matched) {
-              const { error: pointsError } = await supabase
-                .from("loyalty_ledger")
-                .upsert(
-                  {
-                    user_id: matched.id,
-                    order_id: order.id,
-                    points: 1,
-                    description: `Compra ${order.id.slice(0, 8).toUpperCase()}`,
-                  },
-                  { onConflict: "order_id" },
-                );
-              if (pointsError) throw pointsError;
-            } else {
-              console.warn(
-                "PASSO CLUB: conta não encontrada para o e-mail do pedido",
-                targetEmail,
-              );
-            }
-          }
-        }
         if (["rejected", "cancelled"].includes(status))
           await releaseStock(row.id);
       }

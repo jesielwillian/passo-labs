@@ -1827,16 +1827,16 @@
     .orders-confirm-icon{align-items:center;background:rgba(239,110,110,.1);border:1px solid rgba(239,110,110,.2);border-radius:15px;color:#ffaaa5;display:flex;font-size:20px;height:48px;justify-content:center;width:48px}
     .orders-confirm-dialog h2{color:#f0f7f3;font:700 22px var(--display);letter-spacing:-.04em;margin:20px 0 10px}
     .orders-confirm-dialog p{color:#9aafa3;font-size:13px;line-height:1.7;margin:0}
-    .orders-confirm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-    .orders-confirm-actions button{border-radius:999px;cursor:pointer;font:700 11px var(--display);min-height:43px;padding:0 17px;transition:background .2s ease,border-color .2s ease,opacity .2s ease}
+    .orders-confirm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:25px}
+    .orders-confirm-actions button{align-items:center;box-sizing:border-box;border-radius:999px;cursor:pointer;display:inline-flex;font:700 11px var(--display);gap:8px;justify-content:center;min-height:46px;min-width:0;padding:0 12px;transition:background .2s ease,border-color .2s ease,opacity .2s ease;white-space:nowrap;width:100%}
     .orders-confirm-cancel{background:transparent;border:1px solid rgba(169,185,154,.22);color:#c5d4ca;flex:1}
     .orders-confirm-cancel:hover{background:rgba(169,185,154,.08)}
     .orders-confirm-submit{background:linear-gradient(110deg,#bd5555,#913f48);border:1px solid #d16a6a;color:#fff;display:inline-flex;gap:8px;justify-content:center}
     .orders-confirm-submit:hover{background:linear-gradient(110deg,#d06464,#a74751)}
     .orders-confirm-submit:disabled{cursor:wait;opacity:.6}
-    @media(max-width:520px){.orders-panel-heading{align-items:flex-start}.orders-clear-button{min-height:38px}.orders-confirm-dialog{padding:24px}.orders-confirm-actions{flex-direction:column-reverse}.orders-confirm-actions button{width:100%}}
+    @media(max-width:380px){.orders-confirm-actions{grid-template-columns:1fr}.orders-confirm-dialog{padding:22px}} @media(max-width:520px){.orders-panel-heading{align-items:flex-start}.orders-clear-button{min-height:38px}.orders-confirm-dialog{padding:24px}}
   </style>
-  <script src="assets/js/customer-account.js?v=20261217-orders-history"></script>
+  <script src="assets/js/customer-account.js?v=20261217-passoclub-fix"></script>
   <script defer="" src="assets/js/input-masks.js?v=20261215-telefone-perfil"></script>
   <style>
     
