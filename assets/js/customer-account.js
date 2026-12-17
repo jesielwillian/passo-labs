@@ -299,13 +299,14 @@
             session = data.session;
             await load();
         }
-        catch (err) {
-            console.warn("Falha na autenticação do cliente:", {
-                name: err?.name,
-                code: err?.code,
-                status: err?.status,
-                message: err?.message,
-            });
+      console.error("ERRO COMPLETO DE AUTENTICAÇÃO:", err);
+
+console.table({
+    name: err?.name,
+    code: err?.code,
+    status: err?.status,
+    message: err?.message
+});
             if (String(err?.code || "").toLowerCase() === "email_not_confirmed") {
                 pendingConfirmationEmail = $("#email").value.trim();
                 $("#resendConfirmation").hidden = !pendingConfirmationEmail;
