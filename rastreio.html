@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1, viewport-fit=cover" name="viewport" />
+  <meta content="#07100f" name="theme-color" />
+  <meta content="Acompanhe a localiza&ccedil;&atilde;o do seu pedido PASSO LABS em tempo real." name="description" />
+  <title>
+    Rastrear pedido &middot; PASSO LABS
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07100f;
+      --lime: #A9B99A;
+      --line: #294536;
+      --muted: #91a69a;
+      --panel: #0d1b15;
+      --text: #eff7f1;
+      color-scheme: dark;
+      font-family: 'Quicksand', sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      background: radial-gradient(ellipse at 80% 0%, #1b3a2655, transparent 35%), var(--bg);
+      color: var(--text);
+      margin: 0
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .shell {
+      margin: auto;
+      width: min(1120px, calc(100% - 36px))
+    }
+
+    .top {
+      align-items: center;
+      border-bottom: 1px solid #ffffff12;
+      display: flex;
+      height: 78px;
+      justify-content: space-between
+    }
+
+    .brand {
+      font: 700 22px 'Quicksand';
+      letter-spacing: -1px
+    }
+
+    .brand b {
+      color: var(--lime)
+    }
+
+    .back {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    main {
+      padding: 55px 0 80px
+    }
+
+    .kicker {
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em
+    }
+
+    .hero {
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      padding-bottom: 25px
+    }
+
+    h1 {
+      font: 700 clamp(42px, 6vw, 66px)/.98 'Quicksand';
+      letter-spacing: -.075em;
+      margin: 17px 0 12px
+    }
+
+    h1 span {
+      color: var(--lime)
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0
+    }
+
+    .secure {
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap
+    }
+
+    .layout {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      margin-top: 22px
+    }
+
+    .panel,
+    .side {
+      background: linear-gradient(145deg, #102219, #0a1510);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px
+    }
+
+    .panel h2,
+    .side h2 {
+      font: 600 19px 'Quicksand';
+      margin: 0 0 8px
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin: 0
+    }
+
+    .form {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px
+    }
+
+    .form input {
+      background: #07100f;
+      border: 1px solid #3a5845;
+      border-radius: 11px;
+      color: var(--text);
+      flex: 1;
+      height: 48px;
+      min-width: 0;
+      outline: none;
+      padding: 0 13px
+    }
+
+    .form input:focus {
+      border-color: var(--lime)
+    }
+
+    .form button,
+    .primary {
+      background: var(--lime);
+      border: 0;
+      border-radius: 999px;
+      color: #07100f;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      height: 48px;
+      padding: 0 19px
+    }
+
+    .result {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 12px 0 0;
+      min-height: 18px
+    }
+
+    .order-panel {
+      margin-top: 18px
+    }
+
+    .order-head {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between
+    }
+
+    .code {
+      font: 700 22px 'Quicksand'
+    }
+
+    .pill {
+      border: 1px solid #A9B99A44;
+      border-radius: 99px;
+      color: var(--lime);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      padding: 7px 10px;
+      text-transform: uppercase
+    }
+
+    .status {
+      font: 600 19px 'Quicksand';
+      margin: 17px 0 6px
+    }
+
+    .substatus {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .timeline {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 23px 0
+    }
+
+    .step {
+      color: #718579;
+      font-size: 9px;
+      padding-top: 17px;
+      position: relative
+    }
+
+    .step:before {
+      background: #38513f;
+      border-radius: 50%;
+      content: '';
+      height: 8px;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 8px
+    }
+
+    .step.done {
+      color: #e8f1eb
+    }
+
+    .step.done:before {
+      background: var(--lime);
+      box-shadow: 0 0 0 4px #A9B99A1a
+    }
+
+    .mapbox {
+      background: #0a1711;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      margin-top: 18px;
+      overflow: hidden
+    }
+
+    .maphead {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      padding: 15px 16px
+    }
+
+    .maphead strong {
+      font: 600 13px 'Quicksand'
+    }
+
+    .maphead small {
+      color: var(--muted);
+      display: block;
+      font-size: 10px;
+      margin-top: 4px
+    }
+
+    .live {
+      color: var(--lime);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .1em
+    }
+
+    .map {
+      background: #11251a;
+      height: 370px
+    }
+
+    .map-empty {
+      color: var(--muted);
+      display: grid;
+      font-size: 11px;
+      line-height: 1.7;
+      min-height: 300px;
+      padding: 30px;
+      place-items: center;
+      text-align: center
+    }
+
+    .map-empty i {
+      color: var(--lime);
+      display: block;
+      font-size: 28px;
+      margin-bottom: 13px
+    }
+
+    .map-meta {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.7;
+      padding: 12px 15px
+    }
+
+    .map-meta strong {
+      color: var(--lime)
+    }
+
+    .side {
+      align-self: start
+    }
+
+    .side-icon {
+      background: #A9B99A17;
+      border-radius: 13px;
+      color: var(--lime);
+      display: grid;
+      height: 42px;
+      margin-bottom: 17px;
+      place-items: center;
+      width: 42px
+    }
+
+    .side p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8
+    }
+
+    .side-row {
+      border-top: 1px solid var(--line);
+      margin-top: 14px;
+      padding-top: 13px
+    }
+
+    .side-row small {
+      color: var(--muted);
+      display: block;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .side-row strong {
+      display: block;
+      font: 600 13px 'Quicksand';
+      margin-top: 5px
+    }
+
+    .disclaimer {
+      color: #6d8175;
+      font-size: 9px;
+      line-height: 1.7;
+      margin-top: 13px
+    }
+
+    .marker {
+      background: var(--lime);
+      border: 3px solid #f2ffd1;
+      border-radius: 50% 50% 50% 8px;
+      box-shadow: 0 5px 20px #0009;
+      color: #07100f;
+      display: grid;
+      height: 42px;
+      place-items: center;
+      transform: rotate(-45deg);
+      width: 42px
+    }
+
+    .marker i {
+      transform: rotate(45deg)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .leaflet-container {
+      font-family: 'Quicksand', sans-serif
+    }
+
+    .leaflet-control-attribution {
+      font-size: 8px !important
+    }
+
+    @media(max-width:800px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        order: 2
+      }
+    }
+
+    @media(max-width:560px) {
+      main {
+        padding: 38px 0 60px
+      }
+
+      .hero {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .form {
+        flex-direction: column
+      }
+
+      .form button {
+        width: 100%
+      }
+
+      .panel,
+      .side {
+        padding: 17px
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 14px
+      }
+
+      .map {
+        height: 310px
+      }
+
+      .secure {
+        white-space: normal
+      }
+    }
+
+    
+    .timeline {
+      --progress: 0;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      isolation: isolate;
+      margin: 30px 0 25px;
+      padding: 0 12px;
+      position: relative
+    }
+
+    .timeline:before,
+    .timeline:after {
+      border-radius: 99px;
+      content: "";
+      height: 3px;
+      left: calc(12px + 4px);
+      position: absolute;
+      top: 7px;
+      z-index: -1
+    }
+
+    .timeline:before {
+      background: #294536;
+      right: calc(12px + 4px)
+    }
+
+    .timeline:after {
+      background: linear-gradient(90deg, #8ca900, var(--lime));
+      box-shadow: 0 0 12px #A9B99A50;
+      transition: width .45s ease;
+      width: calc((100% - 32px)*var(--progress))
+    }
+
+    .timeline .step {
+      color: #82958a;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+      min-width: 0;
+      padding: 25px 3px 0;
+      text-align: center
+    }
+
+    .timeline .step:before {
+      background: #0d1b15;
+      border: 3px solid #294536;
+      box-shadow: 0 0 0 4px #0d1b15;
+      height: 13px;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      transition: all .3s ease;
+      width: 13px
+    }
+
+    .timeline .step.done {
+      color: #eaf4ed
+    }
+
+    .timeline .step.done:before {
+      background: var(--lime);
+      border-color: var(--lime);
+      box-shadow: 0 0 0 4px #A9B99A20, 0 0 14px #A9B99A50
+    }
+
+    .timeline .step.current {
+      color: var(--lime)
+    }
+
+    .timeline .step.current:before {
+      background: #0d1b15;
+      border-color: var(--lime);
+      box-shadow: 0 0 0 5px #A9B99A25, 0 0 18px #A9B99A80;
+      height: 17px;
+      top: -2px;
+      width: 17px
+    }
+
+    @media(max-width:560px) {
+      .timeline {
+        gap: 5px;
+        margin: 25px 0 20px;
+        padding: 0 4px
+      }
+
+      .timeline:before,
+      .timeline:after {
+        left: 8px;
+        right: 8px
+      }
+
+      .timeline:after {
+        width: calc((100% - 16px)*var(--progress))
+      }
+
+      .timeline .step {
+        font-size: 9px;
+        line-height: 1.4;
+        padding: 24px 1px 0
+      }
+
+      .timeline .step:before {
+        height: 11px;
+        width: 11px
+      }
+
+      .timeline .step.current:before {
+        height: 15px;
+        top: -2px;
+        width: 15px
+      }
+    }
+
+    .tracking-account-link {
+      align-items: center;
+      background: #102019;
+      border: 1px solid #45634f;
+      border-radius: 999px;
+      color: #dce7df;
+      display: inline-flex;
+      gap: 8px;
+      padding: 10px 15px;
+      transition: .2s
+    }
+
+    .tracking-account-link:hover {
+      background: #A9B99A12;
+      border-color: var(--lime);
+      color: var(--lime)
+    }
+
+    
+    .logo,
+    .brand {
+      --display: "Quicksand", sans-serif;
+      align-items: center;
+      display: inline-flex;
+      font: 700 29px var(--display);
+      gap: 8px;
+      letter-spacing: -1.8px;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .logo-mark,
+    .brand-mark,
+    .mark {
+      align-items: center;
+      background: var(--lime, #A9B99A);
+      border-radius: 11px 11px 11px 4px;
+      color: #07100f;
+      display: grid;
+      flex: 0 0 36px;
+      font-size: 16px;
+      height: 36px;
+      place-items: center;
+      transform: none;
+      width: 36px;
+    }
+
+    .logo-mark i,
+    .brand-mark i,
+    .mark i {
+      font-size: 1.15em;
+      transform: none;
+    }
+
+    .logo-word,
+    .brand .logo-word {
+      color: inherit;
+      font: inherit;
+      text-transform: lowercase;
+    }
+
+    .logo-dot,
+    .brand .logo-dot {
+      font-weight: 900;
+      font-size: 1.2em;
+      line-height: 1;
+      color: var(--lime);
+      transform: translateY(2px);
+    }
+
+    .carrier-tracking {
+      color: #a6b7aa;
+      font-size: 11px;
+      margin: 12px 0
+    }
+
+    .carrier-tracking a {
+      color: #A9B99A;
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .shipment-events {
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid rgba(169, 185, 154, .14);
+      border-radius: 16px;
+      margin: 22px 0;
+      padding: 18px
+    }
+
+    .shipment-events-heading {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .shipment-events-heading strong {
+      color: #f2f6ed;
+      font-size: 14px
+    }
+
+    .shipment-events-heading span {
+      color: #A9B99A;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.4px
+    }
+
+    .shipment-event {
+      border-left: 1px solid rgba(169, 185, 154, .35);
+      margin: 0 0 0 5px;
+      padding: 0 0 15px 16px;
+      position: relative
+    }
+
+    .shipment-event:last-child {
+      padding-bottom: 0
+    }
+
+    .shipment-event:before {
+      background: #A9B99A;
+      border: 3px solid #142018;
+      border-radius: 50%;
+      content: "";
+      height: 8px;
+      left: -6px;
+      position: absolute;
+      top: 2px;
+      width: 8px
+    }
+
+    .shipment-event strong {
+      color: #eaf2e8;
+      display: block;
+      font-size: 12px
+    }
+
+    .shipment-event small {
+      color: #91a69a;
+      display: block;
+      font-size: 10px;
+      margin-top: 4px
+    }
+
+    .shipment-event p,
+    .shipment-events>div>p {
+      color: #a6b7aa;
+      font-size: 11px;
+      line-height: 1.5;
+      margin: 5px 0 0
+    }
+  </style>
+  <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
+  <link href="/assets/css/responsive.css?v=20261214-1" rel="stylesheet" />
+  <style id="placeholder-typography-sync">
+    
+    input::placeholder,
+    textarea::placeholder {
+      font: inherit !important;
+      letter-spacing: inherit !important;
+      text-transform: inherit !important;
+      opacity: 1;
+    }
+  </style>
+  <style id="unified-input-font-weight">
+    
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-weight: 500 !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      font-weight: 500 !important;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header class="top shell">
+    <a class="brand" href="/">
+      <span class="logo-mark"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span>
+      <span class="logo-word">PASSO</span>
+      <span class="logo-dot" aria-hidden="true">.</span>
+    </a>
+    <a class="back tracking-account-link" href="/minha-conta.html">
+      <i class="fa-solid fa-arrow-left">
+      </i>
+      <i class="fa-regular fa-user"></i> Minha conta
+    </a>
+  </header>
+  
+  <main class="shell">
+    
+    <section class="hero">
+      <div>
+        <span class="kicker">
+          PASSO LABS / ACOMPANHAMENTO
+        </span>
+        <h1>
+          Seu pedido.
+          <br />
+          <span>
+            Seu caminho.
+          </span>
+        </h1>
+        <p>
+          Acompanhe a entrega e veja a &uacute;ltima localiza&ccedil;&atilde;o compartilhada pelo entregador.
+        </p>
+      </div>
+      <span class="secure">
+        <i class="fa-solid fa-shield-halved">
+        </i>
+        Rastreamento protegido
+      </span>
+    </section>
+    <div class="layout">
+      
+      <section>
+        <article class="panel">
+          <h2>
+            Localize sua entrega
+          </h2>
+          <p class="desc">
+            Digite o c&oacute;digo de rastreio de 8 caracteres que aparece na confirma&ccedil;&atilde;o do pedido.
+          </p>
+          
+          <form class="form" id="trackForm">
+            <input aria-label="C&oacute;digo de rastreio" autocomplete="off" id="orderCode" maxlength="8" minlength="8"
+              placeholder="EX.: F67742CF" required="" />
+            <button id="trackButton">
+              Rastrear pedido
+              <i class="fa-solid fa-arrow-right">
+              </i>
+            </button>
+          </form>
+          <p aria-live="polite" class="result" id="result">
+          </p>
+        </article>
+        
+        <article class="panel order-panel" hidden="" id="orderPanel">
+          <div class="order-head">
+            <div>
+              <span class="kicker">
+                PEDIDO LOCALIZADO
+              </span>
+              <div class="code" id="codeLabel">
+                #--------
+              </div>
+            </div>
+            <span class="pill" id="statusPill">
+              EM PREPARA&Ccedil;&Atilde;O
+            </span>
+          </div>
+          <div class="status" id="statusTitle">
+            Seu pedido est&aacute; sendo preparado.
+          </div>
+          <div class="substatus" id="statusSub">
+            A loja atualizar&aacute; o andamento por aqui.
+          </div>
+          
+          <div class="timeline" id="timeline">
+            <div class="step">
+              Pedido confirmado
+            </div>
+            <div class="step">
+              Em prepara&ccedil;&atilde;o
+            </div>
+            <div class="step">
+              Saiu para entrega
+            </div>
+            <div class="step">
+              Entregue
+            </div>
+          </div>
+          <section class="shipment-events" aria-live="polite">
+            <div class="shipment-events-heading"><strong>Hist&oacute;rico da entrega</strong><span>PASSO DELIVERY</span>
+            </div>
+            <div id="shipmentEvents">
+              <p>As atualiza&ccedil;&otilde;es da encomenda aparecer&atilde;o aqui.</p>
+            </div>
+          </section>
+          <div class="mapbox">
+            <div class="maphead">
+              <div>
+                <strong>
+                  Mapa de acompanhamento
+                </strong>
+                <small id="mapSubtitle">
+                  Aguardando sa&iacute;da para entrega
+                </small>
+              </div>
+              <span class="live" id="liveLabel">
+                AGUARDANDO
+              </span>
+            </div>
+            
+            <div class="map" id="map">
+              
+              <div class="map-empty" id="mapEmpty">
+                <div>
+                  <i class="fa-solid fa-location-dot">
+                  </i>
+                  <strong>
+                    Seu mapa aparecer&aacute; quando a entrega come&ccedil;ar.
+                  </strong>
+                  <br />
+                  Quando o entregador ativar o compartilhamento de GPS, a posi&ccedil;&atilde;o ser&aacute; exibida
+                  aqui.
+                </div>
+              </div>
+            </div>
+            <div class="map-meta" id="mapMeta">
+              A localiza&ccedil;&atilde;o s&oacute; &eacute; compartilhada durante a entrega e depende do GPS do
+              aparelho do entregador.
+            </div>
+          </div>
+          <p class="disclaimer">
+            A posi&ccedil;&atilde;o exibida &eacute; a &uacute;ltima localiza&ccedil;&atilde;o recebida do dispositivo
+            do entregador. A atualiza&ccedil;&atilde;o pode atrasar se o celular ficar sem sinal, com GPS desativado ou
+            com o navegador em segundo plano.
+          </p>
+        </article>
+      </section>
+      <aside class="side">
+        <div class="side-icon">
+          <i class="fa-solid fa-route">
+          </i>
+        </div>
+        <h2>
+          PASSO LABS DELIVERY
+        </h2>
+        <p>
+          Movimento com transpar&ecirc;ncia. A loja libera o pedido para entrega, o entregador ativa o GPS e voc&ecirc;
+          acompanha a posi&ccedil;&atilde;o compartilhada durante o trajeto.
+        </p>
+        <div class="side-row">
+          <small>
+            Mapa
+          </small>
+          <strong>
+            OpenStreetMap
+          </strong>
+        </div>
+        <div class="side-row">
+          <small>
+            Atualiza&ccedil;&atilde;o
+          </small>
+          <strong>
+            Autom&aacute;tica a cada 8 segundos
+          </strong>
+        </div>
+        <div class="side-row">
+          <small>
+            Privacidade
+          </small>
+          <strong>
+            GPS somente durante a entrega
+          </strong>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (() => {const $ = id => document.getElementById(id); const escapeHtml = value => String(value || '').replace(/[&<>\"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;'}[c])); const translateError = error => {const m = String(error?.message || error || '').toLowerCase(); if (/failed to fetch|network|load failed/.test(m)) return 'Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.'; if (/not found|\\b404\\b/.test(m)) return 'Pedido não encontrado. Confira o código informado.'; if (/unauthorized|\\b401\\b|jwt expired/.test(m)) return 'Sua sessão expirou. Atualize a página e tente novamente.'; return 'Não foi possível consultar o pedido agora. Tente novamente em instantes.';}; let map = null, marker = null, accuracyCircle = null, trailLine = null, trail = [], lastPoint = null, poll = null, code = ''; const labels = {pending: 'Aguardando pagamento', creating: 'Pedido em processamento', approved: 'Pagamento aprovado', paid: 'Pagamento aprovado', processing: 'Em preparação', shipped: 'Saiu para entrega', delivered: 'Pedido entregue', cancelled: 'Pedido cancelado', rejected: 'Pagamento recusado'}; function initMap(lat, lng, accuracy) {if (!map) {map = L.map('map', {scrollWheelZoom: false}).setView([lat, lng], 16); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(map); const icon = L.divIcon({className: '', html: '<div class="marker"><i class="fa-solid fa-person-walking"></i></div>', iconSize: [42, 42], iconAnchor: [21, 38]}); marker = L.marker([lat, lng], {icon}).addTo(map).bindPopup('Localização compartilhada pelo entregador'); accuracyCircle = L.circle([lat, lng], {radius: Math.max(accuracy || 30, 20), color: '#718078', weight: 1, fillColor: '#A9B99A', fillOpacity: .12}).addTo(map); trailLine = L.polyline([[lat, lng]], {color: '#718078', weight: 5, opacity: .8}).addTo(map); trail = [[lat, lng]]; setTimeout(() => map.invalidateSize(), 100)} else {marker.setLatLng([lat, lng]); accuracyCircle.setLatLng([lat, lng]); accuracyCircle.setRadius(Math.max(accuracy || 30, 20)); if (!lastPoint || L.latLng(lastPoint).distanceTo([lat, lng]) > 12) {trail.push([lat, lng]); if (trail.length > 120) trail.shift(); trailLine.setLatLngs(trail)} if (!lastPoint || L.latLng(lastPoint).distanceTo([lat, lng]) > 35) map.panTo([lat, lng], {animate: true, duration: .7})} lastPoint = [lat, lng]; $('mapEmpty').hidden = true; $('mapMeta').innerHTML = '<strong>GPS DO ENTREGADOR</strong> · Precisão aproximada de ' + (accuracy ? Math.round(accuracy) + ' m' : 'não informada') + '.'} function render(data) {$('orderPanel').hidden = false; const status = data.status || 'pending', steps = [...$('timeline').children]; $('codeLabel').textContent = '#' + (data.trackingCode || code); $('statusPill').textContent = labels[status] || status; $('statusTitle').textContent = labels[status] || 'Status atualizado'; $('statusSub').textContent = status === 'shipped' ? 'Seu pedido saiu para entrega. Acompanhe a posição compartilhada pelo entregador.' : status === 'delivered' ? 'A entrega foi concluída. Obrigado por comprar na PASSO LABS.' : 'A loja atualizará o andamento do pedido por aqui.'; const carrier = $('carrierTracking'); if (data.shippingService || data.carrierTrackingCode || data.trackingUrl || data.shippingSimulation) {const safeUrl = /^https:\/\//i.test(data.trackingUrl || '') ? data.trackingUrl : ''; carrier.hidden = false; carrier.innerHTML = (data.shippingService ? 'Modalidade: <strong>' + escapeHtml(data.shippingService) + '</strong>. ' : '') + (data.carrierTrackingCode ? 'Código: <strong>' + escapeHtml(data.carrierTrackingCode) + '</strong>. ' : '') + (safeUrl ? '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">Abrir rastreamento da transportadora ↗</a>' : '') + (data.shippingSimulation ? '<br><small>Rastreamento demonstrativo: movimentações automáticas simuladas, não oficiais dos Correios. Prazo estimado: ' + Number(data.shippingEtaDays || 0) + ' dias úteis.</small>' : '');} else {carrier.hidden = true; carrier.textContent = '';} const complete = status === 'delivered' ? 4 : status === 'shipped' ? 3 : ['processing', 'paid', 'approved'].includes(status) ? 2 : status === 'pending' ? 1 : 0; $('timeline').style.setProperty('--progress', String(complete <= 1 ? 0 : (complete - 1) / 3)); steps.forEach((step, i) => {step.classList.toggle('done', i < complete); step.classList.toggle('current', i === complete - 1 && complete > 0)}); const pos = data.trackingPosition; if (pos) {initMap(pos.lat, pos.lng, pos.accuracy); $('mapSubtitle').textContent = data.trackingSharingActive ? 'Entregador compartilhando localização' : 'Última localização recebida'; $('liveLabel').textContent = data.trackingSharingActive ? 'GPS AO VIVO' : 'ÚLTIMA POSIÇÃO'; $('liveLabel').style.color = data.trackingSharingActive ? '#A9B99A' : '#ffc66e'; $('mapMeta').innerHTML = '<strong>' + (data.trackingSharingActive ? 'LOCALIZAÇÃO ATIVA' : 'ÚLTIMA LOCALIZAÇÃO') + '</strong> · Atualizada em ' + (pos.updatedAt ? new Date(pos.updatedAt).toLocaleString('pt-BR') : 'horário não informado') + '.';} else {$('mapEmpty').hidden = false; $('mapEmpty').innerHTML = '<div><i class="fa-solid fa-location-dot"></i><strong>' + (status === 'shipped' ? 'Aguardando o GPS do entregador.' : 'Seu mapa aparecerá quando a entrega começar.') + '</strong><br>' + (status === 'shipped' ? 'O entregador ainda não compartilhou a primeira localização.' : 'Quando o pedido sair para entrega e o entregador ativar o GPS, a posição será exibida aqui.') + '</div>'; $('mapSubtitle').textContent = status === 'shipped' ? 'Aguardando primeira localização' : 'Aguardando saída para entrega'; $('liveLabel').textContent = 'AGUARDANDO'; $('liveLabel').style.color = '#91a69a'; $('mapMeta').textContent = 'O GPS só é compartilhado durante a entrega.'} if (map) setTimeout(() => map.invalidateSize(), 80)} async function renderShipmentEvents() {const host = $('shipmentEvents'); try {const response = await fetch('/api/order-status/' + encodeURIComponent(code) + '/events', {cache: 'no-store'}); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || 'Histórico indisponível'); const events = data.events || []; host.innerHTML = events.length ? events.slice().reverse().map(event => '<article class=\"shipment-event\"><strong>' + escapeHtml(event.description || event.status || 'Atualização logística') + '</strong><small>' + new Date(event.occurred_at).toLocaleString('pt-BR') + (event.location ? ' · ' + escapeHtml(event.location) : '') + '</small></article>').join('') : '<p>Nenhuma movimentação adicional registrada pela loja até o momento.</p>';} catch (_) {host.innerHTML = '<p>O histórico detalhado ficará disponível após a ativação da central logística.</p>';} } async function lookup(quiet = false) {try {const res = await fetch('/api/order-status/' + encodeURIComponent(code), {cache: 'no-store'}); const data = await res.json().catch(() => ({})); if (!res.ok) throw new Error(data.error || 'Não foi possível localizar o pedido.'); render(data); renderShipmentEvents(); if (!quiet) $('result').textContent = 'Pedido encontrado. As atualizações serão consultadas automaticamente.'; return data} catch (error) {if (!quiet) $('result').textContent = translateError(error); throw error} } $('trackForm').addEventListener('submit', async e => {e.preventDefault(); code = $('orderCode').value.trim().toUpperCase(); if (!/^[A-F0-9]{8}$/.test(code)) {$('result').textContent = 'Informe o código de 8 caracteres.'; return } const btn = $('trackButton'); btn.disabled = true; btn.textContent = 'Consultando…'; if (poll) clearInterval(poll); try {await lookup(); poll = setInterval(() => lookup(true).catch(() => { }), 8000)} catch (_) { } finally {btn.disabled = false; btn.innerHTML = 'Rastrear pedido <i class="fa-solid fa-arrow-right"></i>'} }); const preset = new URLSearchParams(location.search).get('codigo'); if (preset) {$('orderCode').value = preset; setTimeout(() => $('trackForm').requestSubmit(), 200)} })();
+  </script>
+  <script defer src="/assets/js/store-assistant.config.js?v=1"></script>
+  <script defer src="/assets/js/store-assistant.js?v=1"></script>
+</body>
+
+</html>
