@@ -91,8 +91,7 @@ button {
   border-top: 0;
   padding: 29px 5.2% 22px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 53%, rgba(23, 49, 35, .25), transparent 54%);
-  height: 100%
+  background: radial-gradient(ellipse at 50% 53%, rgba(23, 49, 35, .25), transparent 54%)
 }
 
 .pd-hero-top,
@@ -508,18 +507,12 @@ button {
 
 .pd-accordions {
   margin-top: 23px;
-  border-top: 1px solid var(--pd-line);
-  overflow: visible;
-  padding-inline: 2px;
+  border-top: 1px solid var(--pd-line)
 }
 
 .pd-accordions details {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
   border-bottom: 1px solid var(--pd-line);
-  padding: 11px 0;
-  overflow: visible;
+  padding: 11px 0
 }
 
 .pd-accordions summary {
@@ -877,7 +870,8 @@ a:focus-visible {
 .pd-gallery {
   margin: 0 12px;
   border-top: 1px solid var(--pd-line);
-  border-radius: 0 0 22px 22px
+  border-radius: 0 0 22px 22px;
+  height: 100%
 }
 
 .pd-info {
@@ -931,7 +925,7 @@ a:focus-visible {
 }
 
 .pd-accordions {
-  overflow: hidden;
+  overflow: visible;
   border-radius: 14px
 }
 
