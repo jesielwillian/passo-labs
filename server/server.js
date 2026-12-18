@@ -467,7 +467,7 @@ async function findOrder(id) {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at,tracking_code,carrier_tracking_code,tracking_url,shipping_provider,shipping_service,shipping_status,shipping_label_url,shipping_cost_cents,shipping_eta_days,shipped_at,delivered_at,tracking_lat,tracking_lng,tracking_location,tracking_updated_at,tracking_simulation_enabled,tracking_simulation_started_at,assigned_driver_id,tracking_sharing_active,tracking_accuracy,tracking_heading,tracking_speed",
+      "id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at,processing_at,tracking_code,carrier_tracking_code,tracking_url,shipping_provider,shipping_service,shipping_status,shipping_label_url,shipping_cost_cents,shipping_eta_days,shipped_at,delivered_at,tracking_lat,tracking_lng,tracking_location,tracking_updated_at,tracking_simulation_enabled,tracking_simulation_started_at,assigned_driver_id,tracking_sharing_active,tracking_accuracy,tracking_heading,tracking_speed",
     )
     .eq("id", id)
     .maybeSingle();

@@ -753,15 +753,6 @@
             await loadAll();
         }
         else {
-            if (order && order.status !== status && ["paid", "approved", "processing", "shipped", "delivered"].includes(status)) {
-                const descriptions = { paid: "Pagamento aprovado.", approved: "Pagamento aprovado.", processing: "Pedido em preparação.", shipped: "Pedido saiu para entrega.", delivered: "Pedido entregue." };
-                const { error: eventError } = await sb.from("passo_delivery_events").insert({
-                    order_id: id, event: status === "paid" ? "approved" : status,
-                    status, description: descriptions[status], source: "admin",
-                    occurred_at: now,
-                });
-                if (eventError) console.warn("Não foi possível registrar evento de rastreio:", eventError.message);
-            }
             showToast("success", "Status atualizado", status === "shipped"
                 ? "Pedido enviado. O entregador já pode ativar o GPS no portal."
                 : `Pedido atualizado para ${statusLabel(status)}.`);
