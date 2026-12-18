@@ -248,7 +248,7 @@
         ].filter((id) => favoriteNames[id]);
         $("#favoritesList").innerHTML = favoriteItems.length
             ? favoriteItems
-                .map((id) => `<div class="item-row favorite-account-row"><div><i class="fa-solid fa-heart"></i> <b>${favoriteNames[id]}</b></div><a class="pill" href="/home.html?produto=${encodeURIComponent(id)}#colecao">Ver produto <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>`)
+                .map((id) => `<div class="item-row favorite-account-row"><div><i class="fa-solid fa-heart"></i> <b>${favoriteNames[id]}</b></div><a class="pill" href="/?produto=${encodeURIComponent(id)}#colecao">Ver produto <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>`)
                 .join("")
             : '<p class="muted">Nenhum favorito salvo ainda. Toque no coração de um produto para adicioná-lo aqui.</p>';
         $("#rewardsSummary").innerHTML =
