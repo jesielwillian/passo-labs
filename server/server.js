@@ -358,18 +358,19 @@ function getOrderProductQuantity(order) {
       : [];
   if (!items.length) return 1;
   const quantity = items.reduce((total, item) => {
-    const raw = item?.qty ?? item?.quantity ?? item?.quantidade ?? item?.count ?? 1;
+    const raw =
+      item?.qty ?? item?.quantity ?? item?.quantidade ?? item?.count ?? 1;
     const parsed = Number(raw);
-    const units = Number.isFinite(parsed) && parsed > 0
-      ? Math.floor(parsed)
-      : 1;
+    const units =
+      Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1;
     return total + units;
   }, 0);
   return Math.max(1, quantity);
 }
 
 async function upsertPassoClubPoints(userId, approvedOrders) {
-  if (!userId || !Array.isArray(approvedOrders) || !approvedOrders.length) return;
+  if (!userId || !Array.isArray(approvedOrders) || !approvedOrders.length)
+    return;
   const entries = approvedOrders
     .filter((order) => order?.id)
     .map((order) => {
@@ -378,7 +379,9 @@ async function upsertPassoClubPoints(userId, approvedOrders) {
         user_id: userId,
         order_id: order.id,
         points,
-        description: `Compra ${String(order.order_number || order.id).slice(0, 8).toUpperCase()} · ${points} ${points === 1 ? "produto" : "produtos"}`,
+        description: `Compra ${String(order.order_number || order.id)
+          .slice(0, 8)
+          .toUpperCase()} · ${points} ${points === 1 ? "produto" : "produtos"}`,
       };
     });
   if (!entries.length) return;
@@ -427,7 +430,10 @@ async function awardPassoClubPointForOrder(orderId) {
   // Compras anteriores ao marco de reinício nunca são recontabilizadas,
   // mesmo que um webhook antigo seja processado depois do zeramento.
   const pointsStartAt = await getPassoClubPointsStartAt();
-  if (!order.created_at || Date.parse(order.created_at) < Date.parse(pointsStartAt)) {
+  if (
+    !order.created_at ||
+    Date.parse(order.created_at) < Date.parse(pointsStartAt)
+  ) {
     return;
   }
 
@@ -438,14 +444,21 @@ async function awardPassoClubPointForOrder(orderId) {
       await supabase.auth.admin.listUsers({ page, perPage: 1000 });
     if (usersError) throw usersError;
     const users = account?.users || [];
-    matched = users.find(
-      (user) => String(user.email || "").trim().toLowerCase() === targetEmail,
-    ) || null;
+    matched =
+      users.find(
+        (user) =>
+          String(user.email || "")
+            .trim()
+            .toLowerCase() === targetEmail,
+      ) || null;
     if (users.length < 1000) break;
   }
 
   if (!matched) {
-    console.warn("PASSO CLUB: conta não encontrada para o e-mail do pedido", targetEmail);
+    console.warn(
+      "PASSO CLUB: conta não encontrada para o e-mail do pedido",
+      targetEmail,
+    );
     return;
   }
   await upsertPassoClubPoints(matched.id, [order]);
@@ -516,7 +529,10 @@ async function resolveOrderIdentifier(identifier) {
       console.error("Ambiguous PASSO tracking code:", normalized);
       return null;
     }
-  } else if (direct.error && !["42703", "PGRST204"].includes(direct.error.code)) {
+  } else if (
+    direct.error &&
+    !["42703", "PGRST204"].includes(direct.error.code)
+  ) {
     throw direct.error;
   }
 
@@ -535,14 +551,16 @@ async function customerFromRequest(req, res) {
   const token = authorization;
   const jwtParts = token.split(".");
   const validJwtShape =
-    jwtParts.length === 3 && jwtParts.every((part) => /^[A-Za-z0-9_-]+$/.test(part));
+    jwtParts.length === 3 &&
+    jwtParts.every((part) => /^[A-Za-z0-9_-]+$/.test(part));
   if (!token || !supabase) {
     res.status(401).json({ error: "Faça login para acessar sua conta." });
     return null;
   }
   if (!validJwtShape) {
     res.status(401).json({
-      error: "Sua sessão do entregador está inválida. Entre novamente no portal.",
+      error:
+        "Sua sessão do entregador está inválida. Entre novamente no portal.",
       code: "INVALID_SESSION_TOKEN",
     });
     return null;
@@ -822,12 +840,36 @@ app.get("/api/order-status/:id/events", async (req, res) => {
     // Garante a linha do tempo básica mesmo em pedidos anteriores à implantação
     // do histórico de eventos ou quando uma transição ainda não foi registrada.
     const baseline = [
-      { status: "created", description: "Pedido confirmado.", occurred_at: order?.created_at },
-      { status: "processing", description: "Pedido em preparação.", occurred_at: order?.processing_at },
-      { status: "shipped", description: "Pedido saiu para entrega.", occurred_at: order?.shipped_at },
-      { status: "delivered", description: "Pedido entregue.", occurred_at: order?.delivered_at },
-    ].filter((event) => event.occurred_at && !events.some((saved) => saved.status === event.status));
-    res.json({ events: [...events, ...baseline].sort((a, b) => new Date(a.occurred_at) - new Date(b.occurred_at)) });
+      {
+        status: "created",
+        description: "Pedido confirmado.",
+        occurred_at: order?.created_at,
+      },
+      {
+        status: "processing",
+        description: "Pedido em preparação.",
+        occurred_at: order?.processing_at,
+      },
+      {
+        status: "shipped",
+        description: "Pedido saiu para entrega.",
+        occurred_at: order?.shipped_at,
+      },
+      {
+        status: "delivered",
+        description: "Pedido entregue.",
+        occurred_at: order?.delivered_at,
+      },
+    ].filter(
+      (event) =>
+        event.occurred_at &&
+        !events.some((saved) => saved.status === event.status),
+    );
+    res.json({
+      events: [...events, ...baseline].sort(
+        (a, b) => new Date(a.occurred_at) - new Date(b.occurred_at),
+      ),
+    });
   } catch (error) {
     console.error("PASSO DELIVERY events:", error.message);
     res.status(503).json({
@@ -977,13 +1019,23 @@ app.get("/api/driver/orders", async (req, res) => {
       .json({ error: "Não foi possível carregar suas entregas." });
   }
   const formatBrazilianPhone = (value) => {
-    let digits = String(value || "").replace(/\\D/g, "");
-    if ((digits.length === 12 || digits.length === 13) && digits.startsWith("55"))
+    let digits = String(value || "").replace(/\D/g, "");
+
+    if (
+      (digits.length === 12 || digits.length === 13) &&
+      digits.startsWith("55")
+    ) {
       digits = digits.slice(2);
-    if (digits.length === 11)
-      return digits.replace(/^(\\d{2})(\\d{5})(\\d{4})$/, "($1) $2-$3");
-    if (digits.length === 10)
-      return digits.replace(/^(\\d{2})(\\d{4})(\\d{4})$/, "($1) $2-$3");
+    }
+
+    if (digits.length === 11) {
+      return digits.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+    }
+
+    if (digits.length === 10) {
+      return digits.replace(/^(\d{2})(\d{4})(\d{4})$/, "($1) $2-$3");
+    }
+
     return value || "";
   };
   const orders = (data || []).map((o) => ({
@@ -1098,23 +1150,51 @@ app.post("/api/driver/location/stop", async (req, res) => {
       .json({ error: "Não foi possível pausar o compartilhamento." });
   }
 });
+
 app.post("/api/driver/complete", async (req, res) => {
   const user = await driverFromRequest(req, res);
   if (!user) return;
+
   const orderId = String(req.body?.orderId || "");
+
+  if (!isUuid(orderId)) {
+    return res.status(400).json({
+      error: "Identificador do pedido inválido.",
+    });
+  }
+
   try {
     const order = await driverOrderForUser(orderId, user.id);
-    if (!order)
-      return res
-        .status(403)
-        .json({ error: "Pedido não atribuído a esta conta." });
-    if (order.status === "delivered" && order.delivered_at)
-      return res.json({ success: true, alreadyDelivered: true });
-    if (order.status !== "shipped" && order.status !== "delivered")
-      return res
-        .status(409)
-        .json({ error: "Este pedido ainda não está liberado para finalização da entrega." });
+
+    if (!order) {
+      return res.status(403).json({
+        error: "Pedido não atribuído a esta conta.",
+      });
+    }
+
+    // Se já estiver entregue, retorna a confirmação sem atualizar novamente.
+    if (order.status === "delivered" && order.delivered_at) {
+      return res.json({
+        success: true,
+        alreadyDelivered: true,
+        deliveredAt: order.delivered_at,
+        order: {
+          id: orderId,
+          status: "delivered",
+          delivered_at: order.delivered_at,
+        },
+      });
+    }
+
+    if (order.status !== "shipped" && order.status !== "delivered") {
+      return res.status(409).json({
+        error:
+          "Este pedido ainda não está liberado para finalização da entrega.",
+      });
+    }
+
     const deliveredAt = now();
+
     const { data: updatedOrder, error } = await supabase
       .from("orders")
       .update({
@@ -1126,31 +1206,62 @@ app.post("/api/driver/complete", async (req, res) => {
       .eq("id", orderId)
       .eq("assigned_driver_id", user.id)
       .in("status", ["shipped", "delivered"])
-      .select("id,status,delivered_at")
+      .select("id,status,delivered_at,tracking_sharing_active")
       .maybeSingle();
+
     if (error) throw error;
+
     if (!updatedOrder) {
       const latest = await driverOrderForUser(orderId, user.id);
-      if (latest?.status === "delivered" && latest?.delivered_at)
-        return res.json({ success: true, alreadyDelivered: true });
+
+      if (latest?.status === "delivered" && latest?.delivered_at) {
+        return res.json({
+          success: true,
+          alreadyDelivered: true,
+          deliveredAt: latest.delivered_at,
+          order: {
+            id: orderId,
+            status: "delivered",
+            delivered_at: latest.delivered_at,
+          },
+        });
+      }
+
       return res.status(409).json({
-        error: "O pedido não está mais com status 'Enviado'. Atualize a lista e tente novamente.",
+        error:
+          "Não foi possível confirmar a entrega. Atualize a lista e tente novamente.",
       });
     }
+
+    // Registra o evento no histórico logístico.
     const eventResult = await supabase.from("passo_delivery_events").insert({
       order_id: orderId,
       event: "delivered",
       status: "delivered",
       description: "Entrega concluída pelo entregador PASSO LABS.",
       source: "own",
-      occurred_at: now(),
+      occurred_at: deliveredAt,
     });
-    if (eventResult.error)
+
+    if (eventResult.error) {
       console.warn("PASSO DELIVERY event (driver):", eventResult.error.message);
-    res.json({ success: true });
+    }
+
+    return res.set("Cache-Control", "no-store").json({
+      success: true,
+      alreadyDelivered: false,
+      deliveredAt: updatedOrder.delivered_at,
+      order: updatedOrder,
+    });
   } catch (error) {
-    console.error("Driver complete delivery:", error.message);
-    res.status(500).json({ error: "Não foi possível concluir a entrega." });
+    console.error("Driver complete delivery:", {
+      message: error.message,
+      code: error.code,
+    });
+
+    return res.status(500).json({
+      error: "Não foi possível concluir a entrega. Tente novamente.",
+    });
   }
 });
 app.post("/api/chatbot", async (req, res) => {

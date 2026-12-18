@@ -11,8 +11,7 @@
   </title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
     rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -547,7 +546,7 @@
       }
     }
 
-    
+
     .login-wrap {
       min-height: calc(100svh - 83px);
       padding: clamp(14px, 3vh, 28px) 0;
@@ -724,14 +723,14 @@
       }
     }
 
-    
+
     .error,
     [role="alert"],
     .toast.is-error {
       color: #ff9b9b !important;
     }
 
-    
+
     .logo,
     .brand {
       --display: "Quicksand", sans-serif;
@@ -785,100 +784,109 @@
     }
   </style>
   <link href="/assets/css/responsive.css?v=20261214-1" rel="stylesheet" />
-<style>
+  <style>
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+      textarea, select) {
+      box-sizing: border-box;
+      background: #091512;
+      border: 1px solid #315044;
+      border-radius: 14px;
+      color: #f0f7f3;
+      font-family: "Quicksand", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 49px;
+      outline: none;
+      padding: 15px 16px;
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      textarea, select):focus {
+      border-color: var(--admin-lime, #A9B99A);
+      box-shadow: 0 0 0 3px #A9B99A18;
+    }
+
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      textarea, select)::placeholder {
+      color: #718078;
+      opacity: 1;
+      font: inherit;
+    }
+
+    :where(textarea) {
+      min-height: 120px;
+      resize: vertical;
+    }
 
 
-:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
-       textarea, select) {
-  box-sizing: border-box;
-  background: #091512;
-  border: 1px solid #315044;
-  border-radius: 14px;
-  color: #f0f7f3;
-  font-family: "Quicksand", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  min-height: 49px;
-  outline: none;
-  padding: 15px 16px;
-  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-       textarea, select):focus {
-  border-color: var(--admin-lime, #A9B99A);
-  box-shadow: 0 0 0 3px #A9B99A18;
-}
-:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-       textarea, select)::placeholder {
-  color: #718078;
-  opacity: 1;
-  font: inherit;
-}
-:where(textarea) { min-height: 120px; resize: vertical; }
 
+    body .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    body .field textarea,
+    body .field select,
+    body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    body textarea,
+    body select {
+      font-family: "Quicksand", sans-serif !important;
+      font-size: 13px !important;
+      font-style: normal !important;
+      font-weight: 500 !important;
+      line-height: 1.4 !important;
+      letter-spacing: normal !important;
+      font-variant-numeric: normal;
+    }
 
+    body .field input::placeholder,
+    body .field textarea::placeholder,
+    body input::placeholder,
+    body textarea::placeholder {
+      font-family: "Quicksand", sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: normal !important;
+      opacity: 1;
+    }
+  </style>
+  <style id="placeholder-typography-sync">
+    input::placeholder,
+    textarea::placeholder {
+      font: inherit !important;
+      letter-spacing: inherit !important;
+      text-transform: inherit !important;
+      opacity: 1;
+    }
+  </style>
+  <style id="unified-input-font-weight">
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-weight: 500 !important;
+    }
 
-body .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body .field textarea,
-body .field select,
-body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
-body textarea,
-body select {
-  font-family: "Quicksand", sans-serif !important;
-  font-size: 13px !important;
-  font-style: normal !important;
-  font-weight: 500 !important;
-  line-height: 1.4 !important;
-  letter-spacing: normal !important;
-  font-variant-numeric: normal;
-}
-body .field input::placeholder,
-body .field textarea::placeholder,
-body input::placeholder,
-body textarea::placeholder {
-  font-family: "Quicksand", sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  letter-spacing: normal !important;
-  opacity: 1;
-}
+    input::placeholder,
+    textarea::placeholder {
+      font-weight: 500 !important;
+      opacity: 1;
+    }
+  </style>
+  <style id="passo-driver-interaction-polish">
+    .field input:focus {
+      border-color: #9eaa9d !important;
+      box-shadow: 0 0 0 3px rgba(158, 170, 157, .20) !important;
+    }
 
-</style>
-<style id="placeholder-typography-sync">
-
-
-input::placeholder,
-textarea::placeholder {
-  font: inherit !important;
-  letter-spacing: inherit !important;
-  text-transform: inherit !important;
-  opacity: 1;
-}
-
-</style>
-<style id="unified-input-font-weight">
-
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea,
-select {
-  font-weight: 500 !important;
-}
-input::placeholder,
-textarea::placeholder {
-  font-weight: 500 !important;
-  opacity: 1;
-}
-
-</style>
-<style id="passo-driver-interaction-polish">
-  .field input:focus { border-color:#9eaa9d !important; box-shadow:0 0 0 3px rgba(158,170,157,.20) !important; }
-  .eye, .eye:hover, .eye:focus-visible { top:calc(50% + 4px); transform:translateY(-50%) !important; transition:color .18s ease,background-color .18s ease !important; }
-</style>
+    .eye,
+    .eye:hover,
+    .eye:focus-visible {
+      top: calc(50% + 4px);
+      transform: translateY(-50%) !important;
+      transition: color .18s ease, background-color .18s ease !important;
+    }
+  </style>
 </head>
 
 <body>
-  
+
   <header class="top shell">
     <a class="brand" href="/">
       <span class="logo-mark"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span>
@@ -889,9 +897,9 @@ textarea::placeholder {
       PASSO LABS / PORTAL DO ENTREGADOR
     </span>
   </header>
-  
+
   <main class="login-wrap shell" id="loginView">
-    
+
     <section class="login-card">
       <div class="login-art">
         <div>
@@ -914,7 +922,7 @@ textarea::placeholder {
         <i class="fa-solid fa-location-crosshairs art-icon">
         </i>
       </div>
-      
+
       <form class="login-form" id="loginForm">
         <h2 id="formTitle">
           Acesso do entregador
@@ -947,7 +955,7 @@ textarea::placeholder {
             Esqueceu sua senha?
           </button>
         </div>
-        
+
         <div hidden="" id="recoveryFields">
           <label class="field">
             Nova senha
@@ -979,7 +987,7 @@ textarea::placeholder {
       </form>
     </section>
   </main>
-  
+
   <main class="dashboard shell" hidden="" id="dashboardView">
     <div class="welcome">
       <div>
@@ -1012,7 +1020,7 @@ textarea::placeholder {
         </button>
       </div>
     </div>
-    
+
     <section class="summary">
       <article class="stat">
         <span>
@@ -1039,7 +1047,7 @@ textarea::placeholder {
         </strong>
       </article>
     </section>
-    
+
     <section class="orders" id="ordersGrid">
       <div class="empty">
         <i class="fa-solid fa-box">
@@ -1113,45 +1121,133 @@ textarea::placeholder {
           try {
             headers = await authHeaders(true);
             res = await fetch(path, {...options, headers: {...headers, ...options.headers}, cache: 'no-store'});
-          } catch (_) { /* mantém a resposta 401 original */ }
+          } catch (_) { /* mantém a resposta 401 original */}
         }
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
+        if (!res.ok) {
+          throw new Error(
+            data.error ||
+            data.message ||
+            'Não foi possível concluir a operação.'
+          );
+        }
         return data;
       }
       async function verifyDriver() {try {const data = await api('/api/driver/orders'); driver = data.driver; $('driverName').textContent = driver.display_name || driver.email.split('@')[0]; $('loginView').hidden = true; $('dashboardView').hidden = false; await loadOrders(); if (poll) clearInterval(poll); poll = setInterval(() => loadOrders().catch(() => { }), 15000)} catch (error) {await sb.auth.signOut(); showLogin(); $('authMessage').textContent = translateError(error, 'Não foi possível validar seu acesso.')} }
       async function loadOrders() {const data = await api('/api/driver/orders'); orders = data.orders || []; $('activeCount').textContent = orders.filter(o => o.status === 'shipped').length; $('gpsCount').textContent = orders.filter(o => o.trackingSharingActive).length; $('syncTime').textContent = new Intl.DateTimeFormat('pt-BR', {hour: '2-digit', minute: '2-digit'}).format(new Date()); renderOrders()}
-      function formatPhone(value) {let d=String(value||'').replace(/\D/g,''); if(d.startsWith('55') && (d.length===12||d.length===13)) d=d.slice(2); d=d.slice(0,11); if(d.length<3) return d; return d.length<=10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}${d.length>6?'-'+d.slice(6):''}` : `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`}
-      function formatCep(value) {const d=String(value||'').replace(/\D/g,'').slice(0,8); return d.length>5 ? `${d.slice(0,5)}-${d.slice(5)}` : d}
-      function renderOrders() {const grid = $('ordersGrid'); if (!orders.length) {grid.innerHTML = '<div class="empty"><i class="fa-solid fa-route"></i><strong>Nenhuma entrega atribuída</strong><p>Quando a loja atribuir um pedido ao seu perfil e marcar como enviado, ele aparecerá aqui.</p></div>'; return } grid.innerHTML = orders.map(o => {const delivered = o.status === 'delivered' && Boolean(o.deliveredAt); const gps = o.trackingSharingActive; const local = watches.has(o.id); const addr = o.deliveryAddress || {}; const fullAddress = [[addr.address, addr.number].filter(Boolean).join(', '), addr.complement, addr.neighborhood, [addr.city, addr.state].filter(Boolean).join(' / '), addr.cep ? 'CEP ' + formatCep(addr.cep) : ''].filter(Boolean).join(' · '); const navUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddress); return `<article class="order"><div class="order-head"><div><span class="eyebrow">PEDIDO / ${escapeHtml(o.code)}</span><div class="code">#${escapeHtml(o.code)}</div></div><span class="pill">${delivered ? 'Entregue' : local ? 'GPS neste aparelho' : gps ? 'GPS ativo' : 'Saiu para entrega'}</span></div><div class="customer">${escapeHtml(o.customerName)}</div><div class="meta">${escapeHtml(fullAddress || [o.city, o.state].filter(Boolean).join(' / ') || 'Endereço não informado')} · ${o.itemCount} item(ns)${o.phone ? ' · ' + escapeHtml(formatPhone(o.phone)) : ''}</div>${fullAddress ? `<p style="margin:10px 0 0"><a href="${navUrl}" target="_blank" rel="noopener" style="color:var(--lime);font-size:10px;font-weight:800"><i class="fa-solid fa-diamond-turn-right"></i> Abrir rota no mapa</a></p>` : ''}<div class="gps-state ${gps ? 'active' : ''}"><i class="fa-solid ${gps ? 'fa-location-dot' : 'fa-location-crosshairs'}"></i><span>${delivered ? 'Entrega finalizada' : local ? 'Este aparelho está compartilhando sua localização.' : gps ? 'O banco recebeu GPS anteriormente. Toque em retomar para continuar.' : 'Ative o GPS para o cliente acompanhar seu trajeto.'}</span></div><div class="order-actions">${!delivered ? `<button class="primary" data-start-gps="${o.id}" ${local ? 'hidden' : ''}><i class="fa-solid fa-location-arrow"></i> ${gps ? 'Retomar GPS' : 'Ativar GPS e iniciar'}</button><button class="stop" data-stop-gps="${o.id}" ${!local && !gps ? 'hidden' : ''}><i class="fa-solid fa-pause"></i> Pausar GPS</button><button type="button" class="primary" data-complete="${o.id}" ${completing.has(o.id) ? 'disabled' : ''}><i class="fa-solid fa-check"></i> ${completing.has(o.id) ? 'Registrando entrega...' : 'Marcar como entregue'}</button>` : '<button type="button" class="secondary" disabled aria-disabled="true">Entrega concluída</button>'}</div></article>`}).join('')}
+      function formatPhone(value) {let d = String(value || '').replace(/\D/g, ''); if (d.startsWith('55') && (d.length === 12 || d.length === 13)) d = d.slice(2); d = d.slice(0, 11); if (d.length < 3) return d; return d.length <= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}${d.length > 6 ? '-' + d.slice(6) : ''}` : `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`}
+      function formatCep(value) {const d = String(value || '').replace(/\D/g, '').slice(0, 8); return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d}
+      function renderOrders() {
+        const grid = $('ordersGrid'); if (!orders.length) {grid.innerHTML = '<div class="empty"><i class="fa-solid fa-route"></i><strong>Nenhuma entrega atribuída</strong><p>Quando a loja atribuir um pedido ao seu perfil e marcar como enviado, ele aparecerá aqui.</p></div>'; return } grid.innerHTML = orders.map(o => {
+          const delivered =
+            String(o.status || '').toLowerCase() === 'delivered' ||
+            Boolean(o.deliveredAt || o.delivered_at); const gps = o.trackingSharingActive; const local = watches.has(o.id); const addr = o.deliveryAddress || {}; const fullAddress = [[addr.address, addr.number].filter(Boolean).join(', '), addr.complement, addr.neighborhood, [addr.city, addr.state].filter(Boolean).join(' / '), addr.cep ? 'CEP ' + formatCep(addr.cep) : ''].filter(Boolean).join(' · '); const navUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddress); return `<article class="order"><div class="order-head"><div><span class="eyebrow">PEDIDO / ${escapeHtml(o.code)}</span><div class="code">#${escapeHtml(o.code)}</div></div><span class="pill">${delivered ? 'Entregue' : local ? 'GPS neste aparelho' : gps ? 'GPS ativo' : 'Saiu para entrega'}</span></div><div class="customer">${escapeHtml(o.customerName)}</div><div class="meta">${escapeHtml(fullAddress || [o.city, o.state].filter(Boolean).join(' / ') || 'Endereço não informado')} · ${o.itemCount} item(ns)${o.phone ? ' · ' + escapeHtml(formatPhone(o.phone)) : ''}</div>${fullAddress ? `<p style="margin:10px 0 0"><a href="${navUrl}" target="_blank" rel="noopener" style="color:var(--lime);font-size:10px;font-weight:800"><i class="fa-solid fa-diamond-turn-right"></i> Abrir rota no mapa</a></p>` : ''}<div class="gps-state ${gps ? 'active' : ''}"><i class="fa-solid ${gps ? 'fa-location-dot' : 'fa-location-crosshairs'}"></i><span>${delivered ? 'Entrega finalizada' : local ? 'Este aparelho está compartilhando sua localização.' : gps ? 'O banco recebeu GPS anteriormente. Toque em retomar para continuar.' : 'Ative o GPS para o cliente acompanhar seu trajeto.'}</span></div><div class="order-actions">${!delivered ? `<button class="primary" data-start-gps="${o.id}" ${local ? 'hidden' : ''}><i class="fa-solid fa-location-arrow"></i> ${gps ? 'Retomar GPS' : 'Ativar GPS e iniciar'}</button><button class="stop" data-stop-gps="${o.id}" ${!local && !gps ? 'hidden' : ''}><i class="fa-solid fa-pause"></i> Pausar GPS</button><button type="button" class="primary" data-complete="${o.id}" ${completing.has(o.id) ? 'disabled' : ''}><i class="fa-solid fa-check"></i> ${completing.has(o.id) ? 'Registrando entrega...' : 'Marcar como entregue'}</button>` : '<button type="button" class="secondary" disabled aria-disabled="true">Entrega concluída</button>'}</div></article>`
+        }).join('')
+      }
       async function startGps(orderId) {
         if (!navigator.geolocation) {toast('Este dispositivo não oferece suporte a GPS no navegador.', true); return } if (!window.isSecureContext) {toast('O GPS exige conexão HTTPS. Acesse pelo domínio publicado da PASSO LABS.', true); return } if (watches.has(orderId)) return; try {if (navigator.permissions?.query) {const permission = await navigator.permissions.query({name: 'geolocation'}); if (permission.state === 'denied') {toast('A permissão de localização está bloqueada no navegador. Libere nas configurações do site.', true); return } } } catch (_) { } try {wakeLock = await navigator.wakeLock?.request('screen')} catch (_) { }
         toast('Solicitando acesso à localização…'); const watchId = navigator.geolocation.watchPosition(async pos => {const c = pos.coords, previous = lastSent.get(orderId), now = Date.now(); if (previous && now - previous.time < 5000) return; if (previous && Math.hypot((c.latitude - previous.lat) * 111320, (c.longitude - previous.lng) * 111320 * Math.cos(c.latitude * Math.PI / 180)) < 8 && now - previous.time < 12000) return; lastSent.set(orderId, {time: now, lat: c.latitude, lng: c.longitude}); try {await api('/api/driver/location', {method: 'POST', body: JSON.stringify({orderId, lat: c.latitude, lng: c.longitude, accuracy: c.accuracy, heading: c.heading, speed: c.speed})}); if (!watches.has(orderId)) {watches.set(orderId, watchId); await loadOrders()} else {const order = orders.find(o => o.id === orderId); if (order) {order.trackingSharingActive = true; renderOrders(); $('gpsCount').textContent = orders.filter(o => o.trackingSharingActive).length} } } catch (error) {toast(translateError(error), true)} }, err => {const messages = {1: 'Permita o acesso à localização para compartilhar o GPS.', 2: 'Não foi possível obter a localização. Verifique o GPS do aparelho.', 3: 'A localização demorou demais. Tente novamente.'}; toast(messages[err.code] || 'Não foi possível acessar a localização. Verifique as permissões do aparelho.', true); navigator.geolocation.clearWatch(watchId); watches.delete(orderId); api('/api/driver/location/stop', {method: 'POST', body: JSON.stringify({orderId})}).catch(() => { }); renderOrders()}, {enableHighAccuracy: true, maximumAge: 3000, timeout: 20000}); watches.set(orderId, watchId); toast('GPS ativado. Aguardando a primeira posição…')
       }
       async function stopGps(orderId) {const id = watches.get(orderId); if (id != null) navigator.geolocation.clearWatch(id); watches.delete(orderId); lastSent.delete(orderId); if (!watches.size && wakeLock) {try {await wakeLock.release()} catch (_) { } wakeLock = null} try {await api('/api/driver/location/stop', {method: 'POST', body: JSON.stringify({orderId})}); await loadOrders(); toast('Compartilhamento de GPS pausado. O cliente continuará vendo a última posição recebida.')} catch (error) {toast(translateError(error), true)} }
+
       async function complete(orderId) {
-        const button = document.querySelector(`[data-complete="${CSS.escape(orderId)}"]`);
+        const button = document.querySelector(
+          `[data-complete="${CSS.escape(orderId)}"]`
+        );
+
         if (!button || completing.has(orderId)) return;
-        if (!confirm('Confirmar que este pedido foi entregue ao cliente?')) return;
+
+        const order = orders.find(
+          o => String(o.id) === String(orderId)
+        );
+
+        if (!order) {
+          toast('Pedido não encontrado. Atualize a página.', true);
+          return;
+        }
+
+        if (!confirm('Confirmar que este pedido foi entregue ao cliente?')) {
+          return;
+        }
+
         completing.add(orderId);
+
         button.disabled = true;
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registrando entrega...';
+        button.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin"></i> Registrando entrega...';
+
         try {
           const result = await api('/api/driver/complete', {
             method: 'POST',
             body: JSON.stringify({orderId})
           });
-          if (!result?.success) throw new Error('O servidor não confirmou a entrega. Atualize a lista e tente novamente.');
-          const id = watches.get(orderId);
-          if (id != null) navigator.geolocation.clearWatch(id);
+
+          if (result?.success === false) {
+            throw new Error(
+              result.error || 'O servidor não confirmou a entrega.'
+            );
+          }
+
+          // Encerra o acompanhamento GPS deste pedido.
+          const watchId = watches.get(orderId);
+
+          if (watchId != null) {
+            navigator.geolocation.clearWatch(watchId);
+          }
+
           watches.delete(orderId);
           lastSent.delete(orderId);
-          await loadOrders();
-          toast(result.alreadyDelivered ? 'Este pedido já consta como entregue.' : 'Entrega registrada com sucesso.');
+
+          // Atualiza o pedido na tela imediatamente.
+          order.status = 'delivered';
+
+          order.deliveredAt =
+            result?.order?.delivered_at ||
+            result?.order?.deliveredAt ||
+            result?.delivered_at ||
+            result?.deliveredAt ||
+            new Date().toISOString();
+
+          order.trackingSharingActive = false;
+
+          completing.delete(orderId);
+
+          renderOrders();
+
+          $('activeCount').textContent = orders.filter(
+            o => o.status === 'shipped'
+          ).length;
+
+          $('gpsCount').textContent = orders.filter(
+            o => o.trackingSharingActive
+          ).length;
+
+          toast(
+            result?.alreadyDelivered
+              ? 'Este pedido já consta como entregue.'
+              : 'Entrega registrada com sucesso.'
+          );
+
+          // Atualiza os dados vindos do servidor.
+          try {
+            await loadOrders();
+          } catch (refreshError) {
+            console.error('Erro ao atualizar pedidos:', refreshError);
+          }
+
         } catch (error) {
-          toast(translateError(error, error.message || 'Não foi possível registrar a entrega.'), true);
+          toast(
+            translateError(
+              error,
+              error.message || 'Não foi possível registrar a entrega.'
+            ),
+            true
+          );
+
           button.disabled = false;
-          button.innerHTML = '<i class="fa-solid fa-check"></i> Tentar novamente';
+          button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Tentar novamente';
+
         } finally {
           completing.delete(orderId);
         }
