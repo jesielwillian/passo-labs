@@ -17,6 +17,15 @@
           return window.supabase.createClient(
             config.supabaseUrl,
             config.supabaseAnonKey,
+            {
+              auth: {
+                // Deve usar a mesma sessão criada em customer-account.js.
+                storageKey: "passo-customer-auth",
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true,
+              },
+            },
           );
         } catch {
           return null;
