@@ -479,6 +479,57 @@ async function awardPassoClubPointForOrder(orderId) {
   await upsertPassoClubPoints(matched.id, [order]);
 }
 
+async function updateRewardCouponForOrder(orderId, status) {
+  if (status === "approved") {
+    const { data: reservedCoupon, error: findError } = await supabase
+      .from("customer_reward_coupons")
+      .select("id")
+      .eq("reserved_order_id", orderId)
+      .is("used_at", null)
+      .maybeSingle();
+
+    if (findError) throw findError;
+
+    if (!reservedCoupon) return;
+
+    const { data: claimedCoupon, error: claimError } = await supabase
+      .from("customer_reward_coupons")
+      .update({
+        used_at: now(),
+        order_id: orderId,
+        reserved_order_id: null,
+        reserved_at: null,
+      })
+      .eq("id", reservedCoupon.id)
+      .eq("reserved_order_id", orderId)
+      .is("used_at", null)
+      .select("id")
+      .maybeSingle();
+
+    if (claimError) throw claimError;
+    if (!claimedCoupon) {
+      throw new Error(
+        "Não foi possível confirmar o consumo do cupom do pedido.",
+      );
+    }
+
+    return;
+  }
+
+  if (["rejected", "cancelled"].includes(status)) {
+    const { error } = await supabase
+      .from("customer_reward_coupons")
+      .update({
+        reserved_order_id: null,
+        reserved_at: null,
+      })
+      .eq("reserved_order_id", orderId)
+      .is("used_at", null);
+
+    if (error) throw error;
+  }
+}
+
 async function updateOrderStatus(id, remote) {
   const status = normalizeStatus(remote);
   const status_detail = safeString(
@@ -487,24 +538,33 @@ async function updateOrderStatus(id, remote) {
       "",
     120,
   );
+
   const { data: current, error: currentError } = await supabase
     .from("orders")
     .select("tracking_simulation_started_at")
     .eq("id", id)
     .maybeSingle();
+
   if (currentError) throw currentError;
+
   const patch = {
     status,
     status_detail,
     payment_reference: String(remote.id || ""),
     updated_at: now(),
   };
+
   if (status === "approved" && !current?.tracking_simulation_started_at)
     patch.tracking_simulation_started_at = now();
+
   const { error } = await supabase.from("orders").update(patch).eq("id", id);
   if (error) throw error;
+
+  await updateRewardCouponForOrder(id, status);
+
   return status;
 }
+
 async function releaseStock(orderId) {
   const { error } = await supabase.rpc("release_order_stock", {
     p_order_id: orderId,
@@ -1389,8 +1449,8 @@ app.get("/api/customer/me", async (req, res) => {
   if (!user) return;
 
   try {
-    // Recupera pontos de compras aprovadas mesmo quando o webhook não chegou
-    // ou quando o cliente criou a conta depois da compra.
+    // Recupera pontos de pedidos entregues elegíveis,
+    // mesmo quando o crédito inicial falhou ou a conta foi criada depois.
     await syncPassoClubPointsForCustomer(user);
 
     const [orders, addresses, favorites, loyalty, rewards, rewardCoupons] =
@@ -1958,13 +2018,16 @@ app.post("/api/coupons/validate", async (req, res) => {
   try {
     const { data: rewardCoupon, error } = await supabase
       .from("customer_reward_coupons")
-      .select("id,user_id,coupon_type,coupon_value,expires_at,used_at")
+      .select(
+        "id,user_id,coupon_type,coupon_value,expires_at,used_at,reserved_order_id",
+      )
       .eq("code", code)
       .maybeSingle();
     if (error) throw error;
     if (
       !rewardCoupon ||
       rewardCoupon.used_at ||
+      rewardCoupon.reserved_order_id ||
       (rewardCoupon.expires_at &&
         new Date(rewardCoupon.expires_at) < new Date())
     )
@@ -2163,7 +2226,9 @@ app.post("/api/orders", async (req, res) => {
     if (couponCode && !coupon) {
       const { data: ownedCoupon, error: couponError } = await supabase
         .from("customer_reward_coupons")
-        .select("id,user_id,coupon_type,coupon_value,expires_at,used_at")
+        .select(
+          "id,user_id,coupon_type,coupon_value,expires_at,used_at,reserved_order_id",
+        )
         .eq("code", couponCode)
         .maybeSingle();
       if (couponError) throw couponError;
@@ -2174,6 +2239,7 @@ app.post("/api/orders", async (req, res) => {
       if (
         !ownedCoupon ||
         ownedCoupon.used_at ||
+        ownedCoupon.reserved_order_id ||
         (ownedCoupon.expires_at &&
           new Date(ownedCoupon.expires_at) < new Date())
       )
@@ -2401,6 +2467,40 @@ app.post("/api/orders", async (req, res) => {
       },
       items: payloadItems,
     };
+    if (rewardCouponId) {
+      const { data: reservedCoupon, error: reserveError } = await supabase
+        .from("customer_reward_coupons")
+        .update({
+          reserved_order_id: id,
+          reserved_at: now(),
+        })
+        .eq("id", rewardCouponId)
+        .is("used_at", null)
+        .is("reserved_order_id", null)
+        .gt("expires_at", now())
+        .select("id")
+        .maybeSingle();
+
+      if (reserveError) throw reserveError;
+
+      if (!reservedCoupon) {
+        await supabase
+          .from("orders")
+          .update({
+            status: "error",
+            status_detail: "Cupom indisponível ou já reservado.",
+            updated_at: now(),
+          })
+          .eq("id", id);
+
+        await releaseStock(id);
+
+        return res.status(409).json({
+          error:
+            "Este cupom já foi utilizado, reservado ou expirou. Escolha outro cupom.",
+        });
+      }
+    }
     orderStage = "enviar pedido ao Mercado Pago";
     const mpResponse = await fetch("https://api.mercadopago.com/v1/orders", {
       method: "POST",
@@ -2428,6 +2528,24 @@ app.post("/api/orders", async (req, res) => {
         })
         .eq("id", id);
       await releaseStock(id);
+      if (rewardCouponId && !mpResponse.ok) {
+        const { error: couponReleaseError } = await supabase
+          .from("customer_reward_coupons")
+          .update({
+            reserved_order_id: null,
+            reserved_at: null,
+          })
+          .eq("id", rewardCouponId)
+          .eq("reserved_order_id", id)
+          .is("used_at", null);
+
+        if (couponReleaseError) {
+          console.error(
+            "Reward coupon release error:",
+            couponReleaseError.message,
+          );
+        }
+      }
       const providerDetails = [
         mpData.message,
         ...(Array.isArray(mpData.cause)
@@ -2465,29 +2583,9 @@ app.post("/api/orders", async (req, res) => {
       })
       .eq("id", id);
     if (updateError) throw updateError;
-    if (rewardCouponId) {
-      const { data: claimedCoupon, error: claimError } = await supabase
-        .from("customer_reward_coupons")
-        .update({ used_at: now(), order_id: id })
-        .eq("id", rewardCouponId)
-        .is("used_at", null)
-        .select("id")
-        .maybeSingle();
-      if (claimError || !claimedCoupon) {
-        await supabase
-          .from("orders")
-          .update({
-            status: "error",
-            status_detail: "Cupom já utilizado.",
-            updated_at: now(),
-          })
-          .eq("id", id);
-        await releaseStock(id);
-        return res.status(409).json({
-          error: "Este cupom acabou de ser utilizado. Escolha outro cupom.",
-        });
-      }
-    }
+
+    await updateRewardCouponForOrder(id, normalizeStatus(mpData));
+
     return res
       .status(201)
       .json({ orderId: id, checkoutUrl: mpData.checkout_url });
@@ -2498,6 +2596,36 @@ app.post("/api/orders", async (req, res) => {
       error.message,
       error.stack || "",
     );
+    if (
+      reservedOrderId &&
+      ![
+        "enviar pedido ao Mercado Pago",
+        "salvar retorno do Mercado Pago no Supabase",
+      ].includes(orderStage)
+    ) {
+      try {
+        const { error: couponReleaseError } = await supabase
+          .from("customer_reward_coupons")
+          .update({
+            reserved_order_id: null,
+            reserved_at: null,
+          })
+          .eq("reserved_order_id", reservedOrderId)
+          .is("used_at", null);
+
+        if (couponReleaseError) {
+          console.error(
+            "Reward coupon release error:",
+            couponReleaseError.message,
+          );
+        }
+      } catch (releaseError) {
+        console.error(
+          "Reward coupon release error:",
+          releaseError.message,
+        );
+      }
+    }
     if (reservedOrderId) {
       try {
         await releaseStock(reservedOrderId);
