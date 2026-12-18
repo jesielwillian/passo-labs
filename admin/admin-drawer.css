@@ -3,7 +3,6 @@
   min-height: 100dvh;
   position: relative;
 }
-
 .app .sidebar {
   -webkit-backdrop-filter: blur(24px);
   align-items: stretch;
@@ -38,11 +37,9 @@
   width: min(320px, calc(100vw - 24px));
   z-index: 1002;
 }
-
 .app.sidebar-open .sidebar {
   transform: translate3d(0, 0, 0);
 }
-
 .app .sidebar-top {
   align-items: center;
   display: flex;
@@ -53,7 +50,6 @@
   min-height: 44px;
   width: 100%;
 }
-
 .app .sidebar .brand {
   align-items: center;
   display: inline-flex;
@@ -63,7 +59,6 @@
   min-width: 0;
   white-space: nowrap;
 }
-
 .app .sidebar .sidebar-close {
   display: inline-flex;
   flex: 0 0 44px;
@@ -71,7 +66,6 @@
   margin-left: auto;
   width: 44px;
 }
-
 .app .sidebar .nav-label {
   color: var(--admin-subtle);
   display: block;
@@ -79,7 +73,6 @@
   margin: 0 10px 13px;
   white-space: normal;
 }
-
 .app .sidebar nav {
   align-items: stretch;
   display: grid;
@@ -93,7 +86,6 @@
   padding: 0;
   width: 100%;
 }
-
 .app .sidebar .nav-item {
   align-items: center;
   box-sizing: border-box;
@@ -108,18 +100,15 @@
   white-space: nowrap;
   width: 100%;
 }
-
 .app .sidebar .nav-item i {
   display: inline-flex;
   flex: 0 0 18px;
   justify-content: center;
   width: 18px;
 }
-
 .app .sidebar .nav-item .nav-count {
   margin-left: auto;
 }
-
 .app .sidebar .nav-item.active::before {
   bottom: 10px;
   height: auto;
@@ -128,7 +117,6 @@
   top: 10px;
   width: 3px;
 }
-
 .app .sidebar .sidebar-bottom {
   display: grid;
   flex: 0 0 auto;
@@ -137,12 +125,10 @@
   padding-top: 24px;
   width: 100%;
 }
-
 .app .sidebar .user-chip {
   min-width: 0;
   width: 100%;
 }
-
 .app .sidebar .user-chip strong {
   display: block;
   max-width: 100%;
@@ -150,14 +136,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .app .sidebar .back-store,
 .app .sidebar .logout {
   box-sizing: border-box;
   min-height: 44px;
   width: 100%;
 }
-
 .app .sidebar-backdrop {
   background: rgba(1, 7, 6, .78);
   border: 0;
@@ -169,13 +153,11 @@
   visibility: hidden;
   z-index: 1001;
 }
-
 .app.sidebar-open .sidebar-backdrop {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
 }
-
 .app .main {
   box-sizing: border-box;
   margin: 0 auto;
@@ -187,43 +169,35 @@
   transform: none;
   width: 100%;
 }
-
 body.admin-menu-open {
   overflow: hidden;
   overscroll-behavior: none;
 }
-
 @media (max-width: 680px) {
   .app .sidebar {
     padding-left: 16px;
     padding-right: 16px;
     width: min(320px, calc(100vw - 24px));
   }
-
   .app .sidebar-top {
     margin-bottom: 28px;
   }
-
   .app .main {
     padding: 20px 15px calc(40px + env(safe-area-inset-bottom));
   }
 }
-
 @media (max-width: 360px) {
   .app .sidebar {
     min-width: 0;
     width: calc(100vw - 18px);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-
   .app .sidebar,
 .app .sidebar-backdrop {
     transition: none;
   }
 }
-
 @media screen and (min-width: 1101px) and (hover: hover) and (pointer: fine) {
   .app .sidebar {
     -webkit-backdrop-filter: blur(22px);
@@ -253,30 +227,25 @@ body.admin-menu-open {
     width: 258px;
     z-index: 20;
   }
-
   .app .sidebar-top {
     display: block;
     margin: 0;
     min-height: 0;
     width: 100%;
   }
-
   .app .sidebar .brand {
     align-items: center;
     display: inline-flex;
     margin: 0 10px 55px;
   }
-
   .app .sidebar .sidebar-close,
 .app .topbar .sidebar-toggle {
     display: none !important;
   }
-
   .app .sidebar .nav-label {
     display: block;
     margin: 0 12px 13px;
   }
-
   .app .sidebar nav {
     align-items: stretch;
     display: grid;
@@ -288,7 +257,6 @@ body.admin-menu-open {
     padding: 0;
     width: 100%;
   }
-
   .app .sidebar .nav-item {
     align-items: center;
     display: flex;
@@ -303,7 +271,6 @@ body.admin-menu-open {
     white-space: nowrap;
     width: 100%;
   }
-
   .app .sidebar .nav-item.active::before {
     bottom: 10px;
     height: auto;
@@ -312,7 +279,6 @@ body.admin-menu-open {
     top: 10px;
     width: 3px;
   }
-
   .app .sidebar .sidebar-bottom {
     display: grid;
     flex: 0 0 auto;
@@ -321,11 +287,9 @@ body.admin-menu-open {
     padding-top: 20px;
     width: 100%;
   }
-
   .app .sidebar-backdrop {
     display: none !important;
   }
-
   .app .main {
     box-sizing: border-box;
     margin: 0 0 0 258px;
@@ -334,7 +298,6 @@ body.admin-menu-open {
     padding: 35px clamp(24px, 4vw, 66px) 70px;
     width: calc(100% - 258px);
   }
-
   .app .topbar {
     align-items: center;
     display: flex;
@@ -342,31 +305,25 @@ body.admin-menu-open {
     justify-content: space-between;
     margin-bottom: 30px;
   }
-
   .app .topbar-main-row {
     display: contents;
   }
-
   .app .topbar-heading {
     display: none;
   }
-
   .app .page-heading {
     min-width: 0;
     order: 0;
   }
-
   .app .top-actions {
     flex: 0 0 auto;
     order: 1;
   }
 }
-
 @media screen and (min-width: 1101px) and (max-width: 1250px) and (hover: hover) and (pointer: fine) {
   .app .sidebar {
     width: 225px;
   }
-
   .app .main {
     margin-left: 225px;
     padding-left: 28px;

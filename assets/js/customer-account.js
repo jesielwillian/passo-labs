@@ -714,7 +714,15 @@ console.table({
                 typeof window.supabase.createClient !== "function") {
                 throw new Error("Não foi possível carregar o serviço de autenticação. Verifique sua conexão e atualize a página.");
             }
-            client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+            client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+                auth: {
+                    // Sair da conta do cliente não encerra sessões dos outros painéis.
+                    storageKey: "passo-customer-auth",
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true,
+                },
+            });
             if (!client?.auth) {
                 client = null;
                 throw new Error("Não foi possível inicializar o acesso à sua conta. Atualize a página e tente novamente.");

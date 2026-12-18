@@ -223,6 +223,8 @@
         }
         sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
             auth: {
+                // Cada painel mantém sua própria sessão no navegador.
+                storageKey: "passo-admin-auth",
                 persistSession: true,
                 autoRefreshToken: true,
                 detectSessionInUrl: true,
