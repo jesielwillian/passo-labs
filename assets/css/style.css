@@ -8606,3 +8606,30 @@ select:-webkit-autofill:focus {
   box-shadow: none !important;
   transform: none !important;
 }
+
+/* Ação para editar a avaliação já publicada */
+.viewer-review-edit {
+  align-items: center;
+  background: rgba(169, 185, 154, .09);
+  border: 1px solid rgba(169, 185, 154, .32);
+  border-radius: 999px;
+  color: var(--accent, #a9b99a);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 9px;
+  min-height: 34px;
+  padding: 7px 13px;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.viewer-review-edit:hover {
+  background: rgba(169, 185, 154, .16);
+  border-color: var(--accent, #a9b99a);
+  transform: translateY(-1px);
+}
+.viewer-review-edit[hidden] { display: none !important; }
+.viewer-rating-editor.is-review-readonly textarea { opacity: .78; }

@@ -336,6 +336,7 @@
         }
     })());
     let userRatings = {};
+    let editingReview = false;
     const productReviews = new Map();
     async function getReviewClient() {
         return getSharedSupabaseClient();
@@ -573,7 +574,8 @@
         const reviews = productReviews.get(Number(product.id)) || [];
         const saved = Number(userRatings[product.id] || 0);
         const rating = getProductRating(product);
-        const stars = [1, 2, 3, 4, 5].map(n => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>`).join("");
+        const canEdit = !saved || editingReview;
+        const stars = [1, 2, 3, 4, 5].map(n => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" ${canEdit ? "" : "disabled"} aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>`).join("");
         $("#viewerRatingStars").innerHTML = stars;
         $("#viewerRatingValue").textContent = rating.average.toFixed(1);
         $("#viewerRatingHint").textContent = saved ? "Sua avaliação está salva na sua conta." : "Entre na sua conta e toque em uma estrela para avaliar";
@@ -582,6 +584,15 @@
         const input = $("#viewerReviewComment");
         if (input && document.activeElement !== input)
             input.value = comment?.comment || "";
+        const editButton = $("#viewerReviewEdit");
+        if (editButton) editButton.hidden = !saved;
+        const submitButton = $("#viewerReviewSubmit");
+        if (submitButton) {
+            submitButton.hidden = Boolean(saved && !editingReview);
+            submitButton.textContent = saved ? "Salvar alterações" : "Enviar avaliação";
+        }
+        const editor = $("#viewerReviewComment")?.closest(".viewer-rating-editor");
+        if (editor) editor.classList.toggle("is-review-readonly", Boolean(saved && !editingReview));
         const list = $("#viewerReviewsList");
         if (list)
             list.innerHTML = reviews.length ? reviews.map(r => {
@@ -618,7 +629,8 @@
             const result = await response.json();
             if (!response.ok)
                 throw new Error(result.error || "Não foi possível salvar sua avaliação.");
-            notify("Avaliação salva na sua conta!");
+            editingReview = false;
+            notify("Sua avaliação foi atualizada com sucesso!");
             await loadProductReviews(productId);
         }
         catch (error) {
@@ -659,6 +671,7 @@
         if (!p)
             return;
         const color = p.colors[colorIndex] || p.colors[0];
+        editingReview = false;
         viewerSelection = {
             id: p.id,
             colorIndex: p.colors.indexOf(color),
@@ -780,21 +793,44 @@
     });
     document.addEventListener("pointerover", (e) => {
         const star = e.target.closest?.(".product-rating-stars .rating-star, .rating-stars .rating-star");
-        if (!star || e.pointerType === "touch")
-            return;
+        if (!star || e.pointerType === "touch") return;
         const group = star.parentElement, stars = Array.from(group.children), index = stars.indexOf(star);
         stars.forEach((item, i) => item.classList.toggle("is-hovered", i <= index));
+        if (group.id === "viewerRatingStars") {
+            const value = Number(star.dataset.ratingStar);
+            const labels = ["", "Ruim", "Regular", "Bom", "Muito bom", "Excelente"];
+            $("#viewerRatingValue").textContent = `${value}.0`;
+            $("#viewerRatingHint").textContent = `${labels[value]} · ${value}.0 de 5`;
+        }
     });
     document.addEventListener("pointerout", (e) => {
         const group = e.target.closest?.(".product-rating-stars, .rating-stars");
         if (!group || group.contains(e.relatedTarget))
             return;
-        group
-            .querySelectorAll(".is-hovered")
-            .forEach((star) => star.classList.remove("is-hovered"));
+        group.querySelectorAll(".is-hovered").forEach((star) => star.classList.remove("is-hovered"));
+        if (group.id === "viewerRatingStars" && viewerSelection) {
+            const selected = Number(userRatings[viewerSelection.id] || 0);
+            const rating = getProductRating(viewerSelection);
+            $("#viewerRatingValue").textContent = selected ? `${selected}.0` : rating.average.toFixed(1);
+            $("#viewerRatingHint").textContent = selected
+                ? "Sua avaliação está salva na sua conta."
+                : "Entre na sua conta e toque em uma estrela para avaliar";
+        }
     });
     $("#viewerClose").addEventListener("click", closeProductViewer);
     $("#viewerReviewSubmit").addEventListener("click", submitProductReview);
+    $("#viewerReviewEdit")?.addEventListener("click", () => {
+        editingReview = true;
+        const product = products.find((item) => Number(item.id) === Number(viewerSelection.id));
+        const own = (productReviews.get(Number(viewerSelection.id)) || []).find((review) => review.is_mine);
+        if (own) {
+            userRatings[viewerSelection.id] = Number(own.rating);
+            $("#viewerReviewComment").value = own.comment || "";
+        }
+        renderViewerRating(product);
+        $("#viewerReviewComment")?.focus();
+        $("#viewerReviewSubmit")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
     $("#productViewer").addEventListener("click", (e) => {
         if (e.target.matches("[data-viewer-close]"))
             closeProductViewer();
@@ -806,7 +842,9 @@
                 star.classList.toggle("active", index < value);
                 star.setAttribute("aria-pressed", String(index < value));
             });
-            $("#viewerRatingHint").textContent = `Nota selecionada: ${value} de 5. Escreva um comentário opcional e envie.`;
+            const labels = ["", "Ruim", "Regular", "Bom", "Muito bom", "Excelente"];
+            $("#viewerRatingValue").textContent = `${value}.0`;
+            $("#viewerRatingHint").textContent = `${labels[value]} · Nota selecionada: ${value}.0 de 5. Escreva um comentário opcional e envie.`;
             return;
         }
         const colorButton = e.target.closest("[data-viewer-color]");
