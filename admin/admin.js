@@ -724,13 +724,6 @@
                     String(order.id).replace(/-/g, "").slice(0, 8).toUpperCase();
             payload.tracking_sharing_active = false;
             payload.tracking_simulation_enabled = false;
-            payload.tracking_lat = null;
-            payload.tracking_lng = null;
-            payload.tracking_location = null;
-            payload.tracking_updated_at = null;
-            payload.tracking_accuracy = null;
-            payload.tracking_heading = null;
-            payload.tracking_speed = null;
         }
         if (status === "delivered") {
             payload.delivered_at = now;
@@ -739,13 +732,6 @@
         if (["cancelled", "rejected"].includes(status)) {
             payload.tracking_sharing_active = false;
             payload.tracking_simulation_enabled = false;
-            payload.tracking_lat = null;
-            payload.tracking_lng = null;
-            payload.tracking_location = null;
-            payload.tracking_updated_at = null;
-            payload.tracking_accuracy = null;
-            payload.tracking_heading = null;
-            payload.tracking_speed = null;
         }
         const { error } = await sb.from("orders").update(payload).eq("id", id);
         if (error) {
