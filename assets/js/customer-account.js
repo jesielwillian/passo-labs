@@ -204,13 +204,13 @@
                     cancelled: "Cancelado",
                     creating: "Preparando pedido",
                     shipped: "Enviado",
+                    delivered: "Entregue",
                 }[o.status] || o.status;
                 const code = o.tracking_code || "";
-                const tracking = code
-                    ? `<div class="account-tracking"><span class="account-tracking-label">Código de rastreio</span><strong>${escapeHtml(code)}</strong><div class="account-tracking-actions"><a class="pill" href="/rastreio.html?codigo=${encodeURIComponent(code)}">Acompanhar pedido</a><button type="button" class="copy-tracking" data-copy-tracking="${escapeAttr(code)}" aria-label="Copiar código de rastreio"><i class="fa-regular fa-copy"></i> Copiar</button></div></div>`
-                    : o.tracking_url
-                        ? `<a class="pill" href="${escapeAttr(o.tracking_url)}" target="_blank" rel="noopener">Rastrear na transportadora</a>`
-                        : `<span class="muted">Código de rastreio disponível após o envio</span>`;
+                const delivered = o.status === "delivered" || Boolean(o.delivered_at);
+                const tracking = delivered
+                    ? `<span class="pill order-delivered"><i class="fa-solid fa-check"></i> Entregue</span>`
+                    : `<div class="account-tracking">${code ? `<span class="account-tracking-label">Código de rastreio</span><strong>${escapeHtml(code)}</strong>` : `<span class="account-tracking-label">Acompanhe seu pedido</span>`}<div class="account-tracking-actions"><a class="pill" href="/rastreio.html?order=${encodeURIComponent(o.id)}">Acompanhar pedido</a>${code ? `<button type="button" class="copy-tracking" data-copy-tracking="${escapeAttr(code)}" aria-label="Copiar código de rastreio"><i class="fa-regular fa-copy"></i> Copiar</button>` : ""}</div></div>`;
                 return `<div class="item-row"><div><b>${escapeHtml(String(o.id || "")
                     .replace(/-/g, "")
                     .slice(0, 8)

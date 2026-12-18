@@ -350,16 +350,29 @@ function normalizeStatus(order) {
     return "cancelled";
   return "pending";
 }
+function getOrderProductQuantity(order) {
+  if (!Array.isArray(order?.items)) return 1;
+  const quantity = order.items.reduce((total, item) => {
+    const raw = item?.qty ?? item?.quantity ?? item?.quantidade ?? 1;
+    const parsed = Number(raw);
+    return total + (Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1);
+  }, 0);
+  return Math.max(1, quantity);
+}
+
 async function upsertPassoClubPoints(userId, approvedOrders) {
   if (!userId || !Array.isArray(approvedOrders) || !approvedOrders.length) return;
   const entries = approvedOrders
     .filter((order) => order?.id)
-    .map((order) => ({
-      user_id: userId,
-      order_id: order.id,
-      points: 1,
-      description: `Compra ${String(order.order_number || order.id).slice(0, 8).toUpperCase()}`,
-    }));
+    .map((order) => {
+      const points = getOrderProductQuantity(order);
+      return {
+        user_id: userId,
+        order_id: order.id,
+        points,
+        description: `Compra ${String(order.order_number || order.id).slice(0, 8).toUpperCase()} · ${points} ${points === 1 ? "produto" : "produtos"}`,
+      };
+    });
   if (!entries.length) return;
   const { error } = await supabase
     .from("loyalty_ledger")
@@ -386,7 +399,7 @@ async function syncPassoClubPointsForCustomer(user) {
   const pointsStartAt = await getPassoClubPointsStartAt();
   const { data: approvedOrders, error } = await supabase
     .from("orders")
-    .select("id,order_number")
+    .select("id,order_number,items")
     .ilike("customer_email", user.email)
     .in("status", ["approved", "paid"])
     .gte("created_at", pointsStartAt);
@@ -397,7 +410,7 @@ async function syncPassoClubPointsForCustomer(user) {
 async function awardPassoClubPointForOrder(orderId) {
   const { data: order, error } = await supabase
     .from("orders")
-    .select("id,order_number,customer_email,created_at")
+    .select("id,order_number,items,customer_email,created_at")
     .eq("id", orderId)
     .maybeSingle();
   if (error) throw error;
@@ -1082,10 +1095,16 @@ app.post("/api/driver/complete", async (req, res) => {
   const orderId = String(req.body?.orderId || "");
   try {
     const order = await driverOrderForUser(orderId, user.id);
-    if (!order || order.status !== "shipped")
+    if (!order)
       return res
         .status(403)
-        .json({ error: "Pedido não atribuído ou fora de rota." });
+        .json({ error: "Pedido não atribuído a esta conta." });
+    if (order.status === "delivered")
+      return res.json({ success: true, alreadyDelivered: true });
+    if (order.status !== "shipped")
+      return res
+        .status(409)
+        .json({ error: "Este pedido ainda não está liberado para finalização da entrega." });
     const { error } = await supabase
       .from("orders")
       .update({
