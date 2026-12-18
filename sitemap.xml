@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>/produto.html?id=1</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=2</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=3</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=4</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=5</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=6</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=7</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/produto.html?id=8</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>/guia-de-tamanhos.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/entrega-e-frete.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/trocas-e-devolucoes.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/privacidade.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>/termos-de-uso.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+</urlset>

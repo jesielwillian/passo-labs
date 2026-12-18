@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07100f">
+  <meta name="description" content="Conheça os detalhes dos produtos PASSO LABS. Conforto, tecnologia e movimento em cada passo.">
+  <meta property="og:site_name" content="PASSO LABS">
+  <meta property="og:type" content="product">
+  <title>Produto | PASSO LABS — Move Beyond</title>
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/product-page.css">
+  <script src="assets/js/product-detail.js" defer></script>
+</head>
+<body>
+  <div class="pd-announcement">SEU PRÓXIMO PASSO COMEÇA AQUI <strong>· FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
+  <header class="pd-header">
+    <a class="pd-logo" href="/" aria-label="PASSO LABS, início"><span>PASSO</span><i>.</i></a>
+    <nav aria-label="Navegação principal"><a href="/">Loja</a><a href="/guia-de-tamanhos.html">Guia de tamanhos</a><a href="/rastreio.html">Rastrear pedido</a></nav>
+    <div class="pd-header-actions"><a href="/minha-conta.html" aria-label="Minha conta"><i class="fa-regular fa-user"></i></a><a href="/#colecao" aria-label="Voltar à coleção"><i class="fa-solid fa-bag-shopping"></i></a></div>
+  </header>
+  <main class="pd-main">
+    <div class="pd-breadcrumb"><a href="/">Início</a><span>/</span><a href="/#colecao">Coleção</a><span>/</span><span id="breadcrumbProduct">Produto</span></div>
+    <section id="productState" class="pd-state" aria-live="polite">Carregando produto...</section>
+    <section id="productContent" class="pd-product" hidden>
+      <div class="pd-gallery">
+        <div class="pd-main-image"><span class="pd-tag" id="productTag"></span><img id="mainImage" src="" alt="" fetchpriority="high"></div>
+        <div class="pd-thumbnails" id="thumbnails" aria-label="Galeria de imagens"></div>
+      </div>
+      <div class="pd-info">
+        <p class="pd-eyebrow" id="productCategory">PASSO LABS / PERFORMANCE</p>
+        <h1 id="productName"></h1>
+        <p class="pd-description" id="productDescription"></p>
+        <div class="pd-rating" id="productRating"><span>★★★★★</span><small>Carregando avaliações</small></div>
+        <div class="pd-price-row"><strong id="productPrice"></strong><del id="productOldPrice" hidden></del></div>
+        <p class="pd-stock" id="stockStatus"></p>
+        <div class="pd-option-block"><div class="pd-option-title"><strong>Cor</strong><span id="selectedColorName"></span></div><div class="pd-colors" id="colorOptions"></div></div>
+        <div class="pd-option-block"><div class="pd-option-title"><strong>Tamanho</strong><a href="/guia-de-tamanhos.html">Guia de tamanhos</a></div><div class="pd-sizes" id="sizeOptions"></div><p class="pd-size-error" id="sizeError" role="alert"></p></div>
+        <div class="pd-actions"><button class="pd-add" id="addToCart" type="button"><i class="fa-solid fa-bag-shopping"></i> ADICIONAR À SACOLA</button><button class="pd-favorite" id="favoriteButton" type="button" aria-label="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button></div>
+        <div class="pd-perks"><p><i class="fa-solid fa-truck-fast"></i> Frete grátis em compras acima de R$ 299</p><p><i class="fa-solid fa-shield-halved"></i> Pagamento processado com segurança</p><p><i class="fa-solid fa-arrow-rotate-left"></i> Consulte nossa política de trocas e devoluções</p></div>
+        <div class="pd-accordions">
+          <details open><summary>Descrição e tecnologia</summary><p id="longDescription"></p></details>
+          <details><summary>Entrega e devolução</summary><p>As opções e prazos de entrega são calculados no checkout conforme o CEP informado. Consulte <a href="/entrega-e-frete.html">entrega e frete</a> e <a href="/trocas-e-devolucoes.html">trocas e devoluções</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="pd-reviews" id="reviewsSection" hidden><div class="pd-section-heading"><div><p class="pd-eyebrow">QUEM JÁ EXPERIMENTOU</p><h2>Avaliações</h2></div><span id="reviewSummary"></span></div><div id="reviewsList" class="pd-reviews-list"></div><p class="pd-review-note">As avaliações são exibidas quando o recurso está configurado no banco de dados.</p></section>
+    <section class="pd-related" id="relatedSection" hidden><div class="pd-section-heading"><div><p class="pd-eyebrow">CONTINUE EXPLORANDO</p><h2>Você também pode gostar</h2></div><a href="/#colecao">Ver coleção <i class="fa-solid fa-arrow-right"></i></a></div><div id="relatedGrid" class="pd-related-grid"></div></section>
+  </main>
+  <footer class="pd-footer"><a class="pd-logo" href="/">PASSO<i>.</i></a><span>MOVE BEYOND. MENOS PRESSA. MAIS CAMINHO.</span><a href="/privacidade.html">Privacidade</a></footer>
+  <div class="pd-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

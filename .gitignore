@@ -1,20 +1,20 @@
-# Segredos e configurações locais
+# Credenciais e configurações locais
 .env
 .env.*
 !.env.example
 
-# Dependências e arquivos de build local
+# Dependências e metadados locais
 node_modules/
 .vercel/
+.git/
 
-# Dados locais legados
+# Sistema operacional e logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Dados locais
 server/data/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
-
-.vercel
-.env*
-
-.vercel
-.env*

@@ -128,6 +128,26 @@ app.use(
   }),
 );
 app.use(
+  "/api/products/:productId/reviews",
+  rateLimit({
+    windowMs: 60000,
+    limit: 12,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: "Muitas solicitações de avaliação. Aguarde um minuto." },
+  }),
+);
+app.use(
+  "/api/chatbot",
+  rateLimit({
+    windowMs: 60000,
+    limit: 15,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: "Limite de mensagens atingido. Tente novamente em instantes." },
+  }),
+);
+app.use(
   "/api/driver",
   rateLimit({
     windowMs: 60000,

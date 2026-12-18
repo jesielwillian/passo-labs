@@ -148,6 +148,14 @@ projeto-passo/
 | `server/shipping/` | Cálculo de frete e adaptadores de transportadoras |
 | `supabase/` | Scripts SQL de configuração e evolução do banco |
 
+## Página individual de produto
+
+A versão 1.2.0 adiciona `produto.html?id=<id>`, com galeria por cor, seleção de tamanho, favoritos, produtos relacionados, avaliações via API e adição ao carrinho no mesmo formato utilizado pelo checkout existente. Os cards da vitrine incluem um link direto para os detalhes.
+
+A página consulta `GET /api/products` para atualizar preço e estoque agregado e `GET /api/products/:productId/reviews` para avaliações. O catálogo local funciona como fallback visual quando a API não responde; a validação final de preço e estoque permanece no backend.
+
+Consulte `UPGRADE-PASSO-LABS.md` para o escopo, limitações e roteiro de configuração desta atualização.
+
 ## <img src="https://api.iconify.design/lucide/refresh-cw.svg?color=%23A3E635" width="17" height="17" alt="refresh-cw" /> Como funciona o fluxo de compra
 
 ```text
