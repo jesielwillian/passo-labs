@@ -1640,8 +1640,10 @@ html {
 .password-toggle {
   background: transparent;
   border: 0;
-  border-radius: 7px;
+  border-radius: 10px;
   color: #8fa99a;
+  isolation: isolate;
+  z-index: 0;
   cursor: pointer;
   display: grid;
   font-size: 14px;
@@ -1650,11 +1652,28 @@ html {
   place-items: center;
   position: absolute;
   right: 7px;
-  top: 21px;
+  top: 50%;
   touch-action: none;
   transform: translateY(-50%);
   transition: color .18s ease, transform .18s ease;
   width: 28px;
+}
+
+.password-toggle::before {
+  background: transparent;
+  border-radius: 10px;
+  content: "";
+  inset: 1px;
+  position: absolute;
+  transition: background .18s ease, inset .18s ease;
+  z-index: -1;
+}
+
+.password-toggle:hover::before,
+.password-toggle[aria-pressed="true"]::before,
+.password-toggle:focus-visible::before {
+  background: rgba(169, 185, 154, .12);
+  inset: 0;
 }
 
 .password-toggle:hover,

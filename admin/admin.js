@@ -74,6 +74,13 @@
             return fallback;
         return raw || fallback;
     };
+    const formatPhone = (value) => {
+        let digits = String(value || "").replace(/\D/g, "");
+        if (digits.length === 13 && digits.startsWith("55")) digits = digits.slice(2);
+        if (digits.length === 11) return digits.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+        if (digits.length === 10) return digits.replace(/^(\d{2})(\d{4})(\d{4})$/, "($1) $2-$3");
+        return value || "—";
+    };
     const money = (value) => new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency: "BRL",
@@ -322,6 +329,8 @@
         $("statRevenue").textContent = money(paid.reduce((sum, o) => sum +
             Number(o.total_cents ?? o.total ?? 0) /
                 (o.total_cents != null ? 100 : 1), 0));
+        const activeOrders = orders.filter((o) => !o.archived_at && !o.deleted_at);
+        if ($("orderCount")) $("orderCount").textContent = activeOrders.length;
         $("countPending").textContent = orders.filter((o) => o.status === "pending" || o.status === "creating").length;
         $("countProcessing").textContent = orders.filter((o) => o.status === "processing").length;
         $("countShipped").textContent = orders.filter((o) => o.status === "shipped").length;
@@ -510,7 +519,7 @@
             return;
         table.innerHTML =
             drivers
-                .map((d) => `<tr><td><strong>${escapeHtml(d.display_name)}</strong></td><td>${escapeHtml(d.email)}</td><td>${escapeHtml(d.phone || "—")}</td><td><span class="badge ${d.active ? "approved" : "inactive"}">${d.active ? "Ativo" : "Inativo"}</span></td><td><div class="driver-row-actions"><button type="button" class="admin-action-btn ${d.active ? "is-warning" : "is-success"}" data-toggle-driver="${escapeHtml(d.user_id)}" data-active="${d.active ? "false" : "true"}"><i class="fa-solid ${d.active ? "fa-user-slash" : "fa-user-check"}"></i>${d.active ? "Desativar" : "Ativar acesso"}</button><button type="button" class="admin-action-btn is-danger" data-delete-driver="${escapeHtml(d.user_id)}" data-driver-name="${escapeHtml(d.display_name)}" aria-label="Excluir ${escapeHtml(d.display_name)}"><i class="fa-solid fa-trash-can"></i> Excluir</button></div></td></tr>`)
+                .map((d) => `<tr><td><strong>${escapeHtml(d.display_name)}</strong></td><td>${escapeHtml(d.email)}</td><td>${escapeHtml(formatPhone(d.phone))}</td><td><span class="badge ${d.active ? "approved" : "inactive"}">${d.active ? "Ativo" : "Inativo"}</span></td><td><div class="driver-row-actions"><button type="button" class="admin-action-btn ${d.active ? "is-warning" : "is-success"}" data-toggle-driver="${escapeHtml(d.user_id)}" data-active="${d.active ? "false" : "true"}"><i class="fa-solid ${d.active ? "fa-user-slash" : "fa-user-check"}"></i>${d.active ? "Desativar" : "Ativar acesso"}</button><button type="button" class="admin-action-btn is-danger" data-delete-driver="${escapeHtml(d.user_id)}" data-driver-name="${escapeHtml(d.display_name)}" aria-label="Excluir ${escapeHtml(d.display_name)}"><i class="fa-solid fa-trash-can"></i> Excluir</button></div></td></tr>`)
                 .join("") ||
                 '<tr><td colspan="5" class="empty">Nenhum entregador cadastrado. Crie o primeiro acesso acima.</td></tr>';
     }
@@ -744,6 +753,15 @@
             await loadAll();
         }
         else {
+            if (order && order.status !== status && ["paid", "approved", "processing", "shipped", "delivered"].includes(status)) {
+                const descriptions = { paid: "Pagamento aprovado.", approved: "Pagamento aprovado.", processing: "Pedido em preparação.", shipped: "Pedido saiu para entrega.", delivered: "Pedido entregue." };
+                const { error: eventError } = await sb.from("passo_delivery_events").insert({
+                    order_id: id, event: status === "paid" ? "approved" : status,
+                    status, description: descriptions[status], source: "admin",
+                    occurred_at: now,
+                });
+                if (eventError) console.warn("Não foi possível registrar evento de rastreio:", eventError.message);
+            }
             showToast("success", "Status atualizado", status === "shipped"
                 ? "Pedido enviado. O entregador já pode ativar o GPS no portal."
                 : `Pedido atualizado para ${statusLabel(status)}.`);

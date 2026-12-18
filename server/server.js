@@ -754,14 +754,26 @@ app.get("/api/order-status/:id/events", async (req, res) => {
     const orderId = await resolveOrderIdentifier(String(req.params.id || ""));
     if (!orderId)
       return res.status(404).json({ error: "Pedido não encontrado." });
-    const { data, error } = await supabase
-      .from("passo_delivery_events")
-      .select("event,status,description,location,occurred_at,source")
-      .eq("order_id", orderId)
-      .order("occurred_at", { ascending: true })
-      .limit(100);
-    if (error) throw error;
-    res.json({ events: data || [] });
+    const [{ data, error }, order] = await Promise.all([
+      supabase
+        .from("passo_delivery_events")
+        .select("event,status,description,location,occurred_at,source")
+        .eq("order_id", orderId)
+        .order("occurred_at", { ascending: true })
+        .limit(100),
+      findOrder(orderId),
+    ]);
+    if (error && error.code !== "42P01") throw error;
+    const events = data || [];
+    // Garante a linha do tempo básica mesmo em pedidos anteriores à implantação
+    // do histórico de eventos ou quando uma transição ainda não foi registrada.
+    const baseline = [
+      { status: "created", description: "Pedido confirmado.", occurred_at: order?.created_at },
+      { status: "processing", description: "Pedido em preparação.", occurred_at: order?.processing_at },
+      { status: "shipped", description: "Pedido saiu para entrega.", occurred_at: order?.shipped_at },
+      { status: "delivered", description: "Pedido entregue.", occurred_at: order?.delivered_at },
+    ].filter((event) => event.occurred_at && !events.some((saved) => saved.status === event.status));
+    res.json({ events: [...events, ...baseline].sort((a, b) => new Date(a.occurred_at) - new Date(b.occurred_at)) });
   } catch (error) {
     console.error("PASSO DELIVERY events:", error.message);
     res.status(503).json({
