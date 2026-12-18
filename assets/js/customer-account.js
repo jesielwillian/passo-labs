@@ -246,6 +246,9 @@
                 ...(account.favorites || []).map((f) => Number(typeof f === "object" ? f.product_id || f.productId || f.id : f)),
             ]),
         ].filter((id) => favoriteNames[id]);
+        const clearFavoritesButton = $("#clearFavorites");
+        if (clearFavoritesButton)
+            clearFavoritesButton.hidden = favoriteItems.length === 0;
         $("#favoritesList").innerHTML = favoriteItems.length
             ? favoriteItems
                 .map((id) => `<div class="item-row favorite-account-row"><div><i class="fa-solid fa-heart"></i> <b>${favoriteNames[id]}</b></div><a class="pill" href="/?produto=${encodeURIComponent(id)}#colecao">Ver produto <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>`)
@@ -536,6 +539,49 @@ console.table({
         catch (error) {
             closeOrdersClearDialog();
             msg("#ordersClearMessage", translateError(error, "Não foi possível limpar o histórico de pedidos."));
+        }
+        finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="fa-regular fa-trash-can" aria-hidden="true"></i> Sim, limpar';
+        }
+    });
+    const favoritesClearDialog = $("#favoritesClearDialog");
+    const closeFavoritesClearDialog = () => {
+        if (favoritesClearDialog)
+            favoritesClearDialog.hidden = true;
+    };
+    $("#clearFavorites")?.addEventListener("click", () => {
+        msg("#favoritesClearMessage", "");
+        favoritesClearDialog.hidden = false;
+        $("#cancelFavoritesClear")?.focus();
+    });
+    $("#cancelFavoritesClear")?.addEventListener("click", closeFavoritesClearDialog);
+    favoritesClearDialog?.addEventListener("click", (event) => {
+        if (event.target === favoritesClearDialog)
+            closeFavoritesClearDialog();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && favoritesClearDialog && !favoritesClearDialog.hidden)
+            closeFavoritesClearDialog();
+    });
+    $("#confirmFavoritesClear")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (button.disabled)
+            return;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Limpando...';
+        try {
+            const result = await api("/api/customer/favorites", { method: "DELETE" });
+            localStorage.setItem("passo:favorites", "[]");
+            closeFavoritesClearDialog();
+            msg("#favoritesClearMessage", result.deletedCount
+                ? `${result.deletedCount} ${result.deletedCount === 1 ? "favorito removido" : "favoritos removidos"} com sucesso.`
+                : "Sua lista de favoritos já estava vazia.");
+            await load();
+        }
+        catch (error) {
+            closeFavoritesClearDialog();
+            msg("#favoritesClearMessage", translateError(error, "Não foi possível limpar os favoritos."));
         }
         finally {
             button.disabled = false;

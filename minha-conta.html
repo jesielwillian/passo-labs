@@ -1734,9 +1734,14 @@
           </section>
           
           <section class="account-panel" hidden="" id="tab-favorites">
-            <h2>
-              Meus favoritos
-            </h2>
+            <div class="orders-panel-heading">
+              <h2>Meus favoritos</h2>
+              <button class="orders-clear-button" id="clearFavorites" type="button" hidden>
+                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                Limpar favoritos
+              </button>
+            </div>
+            <p class="orders-clear-feedback" id="favoritesClearMessage" role="status" aria-live="polite" hidden></p>
             <div class="muted" id="favoritesList">
               Seus produtos favoritos sincronizados aparecer&atilde;o aqui.
             </div>
@@ -1803,6 +1808,17 @@
       </div>
     </section>
   </main>
+  <div class="orders-confirm-overlay" id="favoritesClearDialog" hidden>
+    <section class="orders-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="favoritesClearTitle" aria-describedby="favoritesClearDescription">
+      <span class="orders-confirm-icon"><i class="fa-solid fa-heart-crack" aria-hidden="true"></i></span>
+      <h2 id="favoritesClearTitle">Limpar todos os favoritos?</h2>
+      <p id="favoritesClearDescription">Todos os produtos salvos serão removidos da sua lista de favoritos. Essa ação não pode ser desfeita.</p>
+      <div class="orders-confirm-actions">
+        <button class="orders-confirm-cancel" id="cancelFavoritesClear" type="button">Manter favoritos</button>
+        <button class="orders-confirm-submit" id="confirmFavoritesClear" type="button"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Sim, limpar</button>
+      </div>
+    </section>
+  </div>
   <div class="orders-confirm-overlay" id="ordersClearDialog" hidden>
     <section class="orders-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="ordersClearTitle" aria-describedby="ordersClearDescription">
       <span class="orders-confirm-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></span>

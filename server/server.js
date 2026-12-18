@@ -1794,6 +1794,20 @@ app.post("/api/customer/favorites", async (req, res) => {
       .json({ error: "Não foi possível salvar o favorito." });
   res.json({ ok: true });
 });
+app.delete("/api/customer/favorites", async (req, res) => {
+  const user = await customerAccountFromRequest(req, res);
+  if (!user) return;
+  const { data, error } = await supabase
+    .from("customer_favorites")
+    .delete()
+    .eq("user_id", user.id)
+    .select("product_id");
+  if (error)
+    return res
+      .status(500)
+      .json({ error: "Não foi possível limpar os favoritos." });
+  res.json({ ok: true, deletedCount: data?.length || 0 });
+});
 app.delete("/api/customer/favorites/:productId", async (req, res) => {
   const user = await customerAccountFromRequest(req, res);
   if (!user) return;
