@@ -934,7 +934,189 @@
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    (() => {const $ = id => document.getElementById(id); const escapeHtml = value => String(value || '').replace(/[&<>\"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;'}[c])); const translateError = error => {const m = String(error?.message || error || '').toLowerCase(); if (/failed to fetch|network|load failed/.test(m)) return 'Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.'; if (/not found|\\b404\\b/.test(m)) return 'Pedido não encontrado. Confira o código informado.'; if (/unauthorized|\\b401\\b|jwt expired/.test(m)) return 'Sua sessão expirou. Atualize a página e tente novamente.'; return 'Não foi possível consultar o pedido agora. Tente novamente em instantes.';}; let map = null, marker = null, accuracyCircle = null, trailLine = null, trail = [], lastPoint = null, poll = null, code = ''; const labels = {pending: 'Aguardando pagamento', creating: 'Pedido em processamento', approved: 'Pagamento aprovado', paid: 'Pagamento aprovado', processing: 'Em preparação', shipped: 'Saiu para entrega', delivered: 'Pedido entregue', cancelled: 'Pedido cancelado', rejected: 'Pagamento recusado'}; function initMap(lat, lng, accuracy) {if (typeof L === 'undefined') {$('mapEmpty').hidden = false; $('mapEmpty').innerHTML = '<div><i class="fa-solid fa-map"></i><strong>Mapa indisponível no momento.</strong><br>O GPS foi recebido, mas a biblioteca do mapa não carregou. Atualize a página ou tente novamente mais tarde.</div>'; return;} if (!map) {map = L.map('map', {scrollWheelZoom: false}).setView([lat, lng], 16); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(map); const icon = L.divIcon({className: '', html: '<div class="marker"><i class="fa-solid fa-person-walking"></i></div>', iconSize: [42, 42], iconAnchor: [21, 38]}); marker = L.marker([lat, lng], {icon}).addTo(map).bindPopup('Localização compartilhada pelo entregador'); accuracyCircle = L.circle([lat, lng], {radius: Math.max(accuracy || 30, 20), color: '#718078', weight: 1, fillColor: '#A9B99A', fillOpacity: .12}).addTo(map); trailLine = L.polyline([[lat, lng]], {color: '#718078', weight: 5, opacity: .8}).addTo(map); trail = [[lat, lng]]; setTimeout(() => map.invalidateSize(), 100)} else {marker.setLatLng([lat, lng]); accuracyCircle.setLatLng([lat, lng]); accuracyCircle.setRadius(Math.max(accuracy || 30, 20)); if (!lastPoint || L.latLng(lastPoint).distanceTo([lat, lng]) > 12) {trail.push([lat, lng]); if (trail.length > 120) trail.shift(); trailLine.setLatLngs(trail)} if (!lastPoint || L.latLng(lastPoint).distanceTo([lat, lng]) > 35) map.panTo([lat, lng], {animate: true, duration: .7})} lastPoint = [lat, lng]; $('mapEmpty').hidden = true; $('mapMeta').innerHTML = '<strong>GPS DO ENTREGADOR</strong> · Precisão aproximada de ' + (accuracy ? Math.round(accuracy) + ' m' : 'não informada') + '.'} function render(data) {$('orderPanel').hidden = false; const status = data.status || 'pending', steps = [...$('timeline').children]; $('codeLabel').textContent = '#' + (data.trackingCode || code); $('statusPill').textContent = labels[status] || status; $('statusTitle').textContent = labels[status] || 'Status atualizado'; $('statusSub').textContent = status === 'shipped' ? 'Seu pedido saiu para entrega. Acompanhe a posição compartilhada pelo entregador.' : status === 'delivered' ? 'A entrega foi concluída. Obrigado por comprar na PASSO LABS.' : 'A loja atualizará o andamento do pedido por aqui.'; const carrier = $('carrierTracking'); if (data.shippingService || data.carrierTrackingCode || data.trackingUrl || data.shippingSimulation) {const safeUrl = /^https:\/\//i.test(data.trackingUrl || '') ? data.trackingUrl : ''; carrier.hidden = false; carrier.innerHTML = (data.shippingService ? 'Modalidade: <strong>' + escapeHtml(data.shippingService) + '</strong>. ' : '') + (data.carrierTrackingCode ? 'Código: <strong>' + escapeHtml(data.carrierTrackingCode) + '</strong>. ' : '') + (safeUrl ? '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">Abrir rastreamento da transportadora ↗</a>' : '') + (data.shippingSimulation ? '<br><small>Rastreamento demonstrativo: movimentações automáticas simuladas, não oficiais dos Correios. Prazo estimado: ' + Number(data.shippingEtaDays || 0) + ' dias úteis.</small>' : '');} else {carrier.hidden = true; carrier.textContent = '';} const complete = status === 'delivered' ? 4 : status === 'shipped' ? 3 : ['processing', 'paid', 'approved'].includes(status) ? 2 : status === 'pending' ? 1 : 0; $('timeline').style.setProperty('--progress', String(complete <= 1 ? 0 : (complete - 1) / 3)); steps.forEach((step, i) => {step.classList.toggle('done', i < complete); step.classList.toggle('current', i === complete - 1 && complete > 0)}); const pos = data.trackingPosition; if (pos) {initMap(pos.lat, pos.lng, pos.accuracy); $('mapSubtitle').textContent = data.trackingSharingActive ? 'Entregador compartilhando localização' : 'Última localização recebida'; $('liveLabel').textContent = data.trackingSharingActive ? 'GPS AO VIVO' : 'ÚLTIMA POSIÇÃO'; $('liveLabel').style.color = data.trackingSharingActive ? '#A9B99A' : '#ffc66e'; $('mapMeta').innerHTML = '<strong>' + (data.trackingSharingActive ? 'LOCALIZAÇÃO ATIVA' : 'ÚLTIMA LOCALIZAÇÃO') + '</strong> · Atualizada em ' + (pos.updatedAt ? new Date(pos.updatedAt).toLocaleString('pt-BR') : 'horário não informado') + '.';} else {$('mapEmpty').hidden = false; $('mapEmpty').innerHTML = '<div><i class="fa-solid fa-location-dot"></i><strong>' + (status === 'shipped' ? 'Aguardando o GPS do entregador.' : 'Seu mapa aparecerá quando a entrega começar.') + '</strong><br>' + (status === 'shipped' ? 'O entregador ainda não compartilhou a primeira localização.' : 'Quando o pedido sair para entrega e o entregador ativar o GPS, a posição será exibida aqui.') + '</div>'; $('mapSubtitle').textContent = status === 'shipped' ? 'Aguardando primeira localização' : 'Aguardando saída para entrega'; $('liveLabel').textContent = 'AGUARDANDO'; $('liveLabel').style.color = '#91a69a'; $('mapMeta').textContent = 'O GPS só é compartilhado durante a entrega.'} if (map) setTimeout(() => map.invalidateSize(), 80)} async function renderShipmentEvents() {const host = $('shipmentEvents'); try {const response = await fetch('/api/order-status/' + encodeURIComponent(code) + '/events', {cache: 'no-store'}); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || 'Histórico indisponível'); const events = data.events || []; host.innerHTML = events.length ? events.slice().reverse().map(event => '<article class=\"shipment-event\"><strong>' + escapeHtml(event.description || event.status || 'Atualização logística') + '</strong><small>' + new Date(event.occurred_at).toLocaleString('pt-BR') + (event.location ? ' · ' + escapeHtml(event.location) : '') + '</small></article>').join('') : '<p>Nenhuma movimentação adicional registrada pela loja até o momento.</p>';} catch (error) {host.innerHTML = '<p>Não foi possível carregar o histórico: ' + escapeHtml(error?.message || 'erro de conexão') + '. Atualize a página para tentar novamente.</p>';} } async function lookup(quiet = false) {try {const res = await fetch('/api/order-status/' + encodeURIComponent(code), {cache: 'no-store'}); const data = await res.json().catch(() => ({})); if (!res.ok) throw new Error(data.error || 'Não foi possível localizar o pedido.'); render(data); renderShipmentEvents(); if (!quiet) $('result').textContent = 'Pedido encontrado. As atualizações serão consultadas automaticamente.'; return data} catch (error) {if (!quiet) $('result').textContent = translateError(error); throw error} } $('trackForm').addEventListener('submit', async e => {e.preventDefault(); code = $('orderCode').value.trim().toUpperCase(); if (!/^[A-F0-9]{8}$/.test(code)) {$('result').textContent = 'Informe o código de 8 caracteres.'; return } const btn = $('trackButton'); btn.disabled = true; btn.textContent = 'Consultando…'; if (poll) clearInterval(poll); try {await lookup(); poll = setInterval(() => lookup(true).catch(() => { }), 8000)} catch (_) { } finally {btn.disabled = false; btn.innerHTML = 'Rastrear pedido <i class="fa-solid fa-arrow-right"></i>'} }); const preset = new URLSearchParams(location.search).get('codigo'); if (preset) {$('orderCode').value = preset; setTimeout(() => $('trackForm').requestSubmit(), 200)} })();
+    (() => {
+      const $ = id => document.getElementById(id);
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const labels = {
+        pending: 'Aguardando pagamento', creating: 'Pedido em processamento',
+        approved: 'Pagamento aprovado', paid: 'Pagamento aprovado',
+        processing: 'Em preparação', shipped: 'Saiu para entrega',
+        delivered: 'Pedido entregue', cancelled: 'Pedido cancelado', rejected: 'Pagamento recusado'
+      };
+      let map = null, marker = null, accuracyCircle = null, trailLine = null;
+      let trail = [], lastPoint = null, poll = null, code = '';
+
+      function showMapFallback(lat, lng) {
+        const mapHost = $('map');
+        if (!mapHost) return;
+        $('mapEmpty').hidden = true;
+        let frame = $('mapFallbackFrame');
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.id = 'mapFallbackFrame';
+          frame.title = 'Mapa da localização do entregador';
+          frame.loading = 'lazy';
+          frame.referrerPolicy = 'no-referrer';
+          frame.style.cssText = 'width:100%;height:100%;min-height:310px;border:0;display:block';
+          mapHost.appendChild(frame);
+        }
+        const d = 0.012;
+        const bbox = [lng-d, lat-d, lng+d, lat+d].join('%2C');
+        frame.src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + '%2C' + lng;
+        $('mapMeta').textContent = 'Localização GPS recebida. Mapa exibido em modo alternativo.';
+      }
+
+      function initMap(lat, lng, accuracy) {
+        try {
+          if (typeof L === 'undefined') return showMapFallback(lat, lng);
+          if (!map) {
+            map = L.map('map', {scrollWheelZoom:false}).setView([lat, lng], 16);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              maxZoom:19, attribution:'&copy; OpenStreetMap'
+            }).addTo(map);
+            const icon = L.divIcon({className:'', html:'<div class="marker"><i class="fa-solid fa-person-walking"></i></div>', iconSize:[42,42], iconAnchor:[21,38]});
+            marker = L.marker([lat,lng], {icon}).addTo(map).bindPopup('Localização compartilhada pelo entregador');
+            accuracyCircle = L.circle([lat,lng], {radius:Math.max(accuracy || 30,20), color:'#718078', weight:1, fillColor:'#A9B99A', fillOpacity:.12}).addTo(map);
+            trailLine = L.polyline([[lat,lng]], {color:'#718078', weight:5, opacity:.8}).addTo(map);
+            trail = [[lat,lng]];
+          } else {
+            marker.setLatLng([lat,lng]);
+            accuracyCircle.setLatLng([lat,lng]);
+            accuracyCircle.setRadius(Math.max(accuracy || 30,20));
+            if (!lastPoint || L.latLng(lastPoint).distanceTo([lat,lng]) > 12) {
+              trail.push([lat,lng]); if (trail.length > 120) trail.shift();
+              trailLine.setLatLngs(trail);
+            }
+            if (!lastPoint || L.latLng(lastPoint).distanceTo([lat,lng]) > 35) map.panTo([lat,lng], {animate:true, duration:.7});
+          }
+          lastPoint = [lat,lng];
+          $('mapEmpty').hidden = true;
+          const fallback = $('mapFallbackFrame'); if (fallback) fallback.remove();
+          setTimeout(() => map && map.invalidateSize(), 120);
+        } catch (error) {
+          console.error('[PASSO rastreio] Falha ao desenhar mapa:', error);
+          showMapFallback(lat, lng);
+        }
+      }
+
+      function normalizePayload(raw) {
+        const data = raw?.order || raw?.data || raw?.result || raw || {};
+        let pos = data.trackingPosition || data.tracking_position || data.position || null;
+        if (!pos && (data.tracking_lat != null || data.trackingLat != null)) {
+          pos = {lat:data.tracking_lat ?? data.trackingLat, lng:data.tracking_lng ?? data.trackingLng,
+            accuracy:data.tracking_accuracy ?? data.trackingAccuracy, updatedAt:data.tracking_updated_at ?? data.trackingUpdatedAt};
+        }
+        if (pos) pos = { ...pos, lat:Number(pos.lat ?? pos.latitude), lng:Number(pos.lng ?? pos.longitude), accuracy:Number(pos.accuracy || 0) };
+        return {...data, status:String(data.status || data.order_status || 'pending').toLowerCase(), trackingPosition:pos};
+      }
+
+      function render(raw) {
+        const data = normalizePayload(raw);
+        $('orderPanel').hidden = false;
+        const status = data.status;
+        const steps = [...$('timeline').children];
+        $('codeLabel').textContent = '#' + (data.trackingCode || data.tracking_code || code);
+        $('statusPill').textContent = labels[status] || status;
+        $('statusTitle').textContent = labels[status] || 'Status atualizado';
+        $('statusSub').textContent = status === 'shipped'
+          ? 'Seu pedido saiu para entrega. Acompanhe a posição compartilhada pelo entregador.'
+          : status === 'delivered' ? 'A entrega foi concluída. Obrigado por comprar na PASSO LABS.'
+          : 'A loja atualizará o andamento do pedido por aqui.';
+
+        const carrier = $('carrierTracking');
+        if (carrier) {
+          if (data.shippingService || data.carrierTrackingCode || data.trackingUrl || data.shippingSimulation) {
+            const safeUrl = /^https:\/\//i.test(data.trackingUrl || '') ? data.trackingUrl : '';
+            carrier.hidden = false;
+            carrier.innerHTML = (data.shippingService ? 'Modalidade: <strong>' + escapeHtml(data.shippingService) + '</strong>. ' : '') +
+              (data.carrierTrackingCode ? 'Código: <strong>' + escapeHtml(data.carrierTrackingCode) + '</strong>. ' : '') +
+              (safeUrl ? '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">Abrir rastreamento da transportadora ↗</a>' : '') +
+              (data.shippingSimulation ? '<br><small>Rastreamento demonstrativo. Prazo estimado: ' + Number(data.shippingEtaDays || 0) + ' dias úteis.</small>' : '');
+          } else { carrier.hidden = true; carrier.textContent = ''; }
+        }
+
+        const complete = status === 'delivered' ? 4 : status === 'shipped' ? 3 :
+          ['processing','paid','approved'].includes(status) ? 2 : status === 'pending' ? 1 : 0;
+        $('timeline').style.setProperty('--progress', String(complete <= 1 ? 0 : (complete - 1) / 3));
+        steps.forEach((step, i) => {
+          step.classList.toggle('done', i < complete);
+          step.classList.toggle('current', i === complete - 1 && complete > 0);
+        });
+
+        const pos = data.trackingPosition;
+        const validPosition = pos && Number.isFinite(pos.lat) && Number.isFinite(pos.lng) && Math.abs(pos.lat) <= 90 && Math.abs(pos.lng) <= 180;
+        if (validPosition) {
+          $('mapSubtitle').textContent = data.trackingSharingActive === false ? 'Última localização recebida' : 'Entregador compartilhando localização';
+          $('liveLabel').textContent = data.trackingSharingActive === false ? 'ÚLTIMA POSIÇÃO' : 'GPS AO VIVO';
+          $('liveLabel').style.color = data.trackingSharingActive === false ? '#ffc66e' : '#A9B99A';
+          $('mapMeta').innerHTML = '<strong>GPS DO ENTREGADOR</strong> · Atualizada em ' +
+            (pos.updatedAt ? escapeHtml(new Date(pos.updatedAt).toLocaleString('pt-BR')) : 'horário não informado') +
+            (pos.accuracy ? ' · Precisão aproximada de ' + Math.round(pos.accuracy) + ' m.' : '.');
+          initMap(pos.lat, pos.lng, pos.accuracy);
+        } else {
+          $('mapEmpty').hidden = false;
+          $('mapEmpty').innerHTML = '<div><i class="fa-solid fa-location-dot"></i><strong>' +
+            (status === 'shipped' ? 'Aguardando o GPS do entregador.' : 'Seu mapa aparecerá quando a entrega começar.') +
+            '</strong><br>' + (status === 'shipped' ? 'O servidor ainda não retornou coordenadas válidas para este pedido.' :
+            'Quando o pedido sair para entrega e o entregador ativar o GPS, a posição será exibida aqui.') + '</div>';
+          $('mapSubtitle').textContent = status === 'shipped' ? 'Aguardando primeira localização' : 'Aguardando saída para entrega';
+          $('liveLabel').textContent = 'AGUARDANDO'; $('liveLabel').style.color = '#91a69a';
+          $('mapMeta').textContent = 'O GPS só é compartilhado durante a entrega.';
+        }
+        if (map) setTimeout(() => map.invalidateSize(), 100);
+      }
+
+      async function renderShipmentEvents() {
+        const host = $('shipmentEvents');
+        try {
+          const response = await fetch('/api/order-status/' + encodeURIComponent(code) + '/events', {cache:'no-store'});
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'Histórico indisponível');
+          const events = data.events || [];
+          host.innerHTML = events.length ? events.slice().reverse().map(event =>
+            '<article class="shipment-event"><strong>' + escapeHtml(event.description || event.status || 'Atualização logística') +
+            '</strong><small>' + (event.occurred_at ? new Date(event.occurred_at).toLocaleString('pt-BR') : '') +
+            (event.location ? ' · ' + escapeHtml(event.location) : '') + '</small></article>').join('') :
+            '<p>Nenhuma movimentação adicional registrada pela loja até o momento.</p>';
+        } catch (error) {
+          host.innerHTML = '<p>Não foi possível carregar o histórico: ' + escapeHtml(error?.message || 'erro de conexão') + '.</p>';
+        }
+      }
+
+      async function lookup(quiet = false) {
+        try {
+          const response = await fetch('/api/order-status/' + encodeURIComponent(code), {cache:'no-store', headers:{'Accept':'application/json'}});
+          const raw = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(raw.error || 'Não foi possível localizar o pedido.');
+          render(raw);
+          renderShipmentEvents();
+          if (!quiet) $('result').textContent = 'Pedido encontrado. As atualizações serão consultadas automaticamente.';
+          return raw;
+        } catch (error) {
+          if (!quiet) $('result').textContent = 'Não foi possível consultar o pedido: ' + (error?.message || 'erro de conexão');
+          console.error('[PASSO rastreio] Erro ao consultar pedido:', error);
+          throw error;
+        }
+      }
+
+      $('trackForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        code = $('orderCode').value.trim().toUpperCase();
+        if (!/^[A-F0-9]{8}$/.test(code)) { $('result').textContent = 'Informe o código de 8 caracteres.'; return; }
+        const button = $('trackButton'); button.disabled = true; button.textContent = 'Consultando…';
+        if (poll) clearInterval(poll);
+        try { await lookup(); poll = setInterval(() => lookup(true).catch(() => {}), 8000); }
+        catch (_) { /* A mensagem já foi exibida ao usuário. */ }
+        finally { button.disabled = false; button.innerHTML = 'Rastrear pedido <i class="fa-solid fa-arrow-right"></i>'; }
+      });
+
+      const preset = new URLSearchParams(location.search).get('codigo');
+      if (preset) {
+        $('orderCode').value = preset;
+        code = preset.trim().toUpperCase();
+        setTimeout(() => $('trackForm').requestSubmit(), 150);
+      }
+    })();
   </script>
   <script defer src="/assets/js/store-assistant.config.js?v=1"></script>
   <script defer src="/assets/js/store-assistant.js?v=1"></script>
