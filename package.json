@@ -1,8 +1,8 @@
 {
   "name": "passo-labs-store",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "PASSO LABS — loja estática com API serverless, Supabase e Mercado Pago",
+  "description": "PASSO LABS — loja com estoque por variante, Supabase e Mercado Pago",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"

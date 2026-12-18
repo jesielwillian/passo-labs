@@ -5,6 +5,11 @@ import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../produto.html', import.meta.url), 'utf8');
 const script = await readFile(new URL('../assets/js/product-detail.js', import.meta.url), 'utf8');
 const storeScript = await readFile(new URL('../assets/js/app.js', import.meta.url), 'utf8');
+const css = await readFile(new URL('../assets/css/product-page.css', import.meta.url), 'utf8');
+const server = await readFile(new URL('../server/server.js', import.meta.url), 'utf8');
+const checkout = await readFile(new URL('../assets/js/checkout.js', import.meta.url), 'utf8');
+const checkoutHtml = await readFile(new URL('../checkout.html', import.meta.url), 'utf8');
+const admin = await readFile(new URL('../admin/admin.js', import.meta.url), 'utf8');
 
 test('página de produto possui estrutura acessível e carrega o módulo dedicado', () => {
   assert.match(html, /<html lang="pt-BR">/);
@@ -24,4 +29,29 @@ test('catálogo de detalhes cobre os oito produtos atuais', () => {
 
 test('cards da vitrine apontam para a página individual do produto', () => {
   assert.match(storeScript, /produto\.html\?id=\$\{p\.id\}/);
+});
+
+
+test('página de produto usa paleta sálvia e dimensões compactas', () => {
+  assert.match(css, /--pd-accent:#A9B99A/);
+  assert.match(css, /height:clamp\(340px,39vw,485px\)/);
+  assert.doesNotMatch(css, /--pd-accent:#baff00/i);
+});
+
+test('estoque por tamanho e cor é consultado e validado no servidor', () => {
+  assert.match(script, /\/api\/products\/\$\{product\.id\}\/variants/);
+  assert.match(server, /from\("product_variants"\)/);
+  assert.match(server, /inventoryMode: managedProducts\.has\(line\.id\) \? "variant" : "product"/);
+  assert.match(server, /colorIndex: item\.colorIndex, size: item\.size, inventoryMode: item\.inventoryMode/);
+});
+
+test('checkout oferece compartilhamento manual da sacola no WhatsApp', () => {
+  assert.match(checkoutHtml, /id="checkoutWhatsApp"/);
+  assert.match(checkout, /passo:cart-last-active/);
+  assert.match(checkout, /encodeURIComponent\(message\)/);
+});
+
+test('painel administrativo exibe ticket médio e alerta de estoque baixo', () => {
+  assert.match(admin, /statAov/);
+  assert.match(admin, /statLowStock/);
 });

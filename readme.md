@@ -94,6 +94,7 @@ projeto-passo/
 ├── index.html                   # Entrada principal da loja
 ├── home.html                    # Página alternativa de entrada
 ├── checkout.html                # Finalização da compra
+├── produto.html                 # Página individual de produto
 ├── minha-conta.html             # Área do cliente
 ├── pedido-status.html           # Status do pedido
 ├── rastreio.html                # Página de rastreio
@@ -122,6 +123,7 @@ projeto-passo/
 │   └── images/                  # Imagens e catálogo de produtos
 │
 ├── supabase/                    # Scripts SQL e estrutura de dados
+│   └── product-variants-inventory.sql # Estoque por cor e tamanho
 │
 ├── .env.example                 # Modelo das variáveis de ambiente
 ├── .gitignore

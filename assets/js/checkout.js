@@ -241,6 +241,15 @@
     $("#checkoutTotal").textContent = money(
       Math.max(0, subtotal - discount) + shipping,
     );
+    try {
+      localStorage.setItem("passo:cart-last-active", String(Date.now()));
+      const whatsapp = $("#checkoutWhatsApp");
+      if (whatsapp) {
+        const lines = cart.map((item) => `• ${item.name} | ${item.category} | tam. ${item.size || "—"} | qtd. ${item.qty} | ${money(item.price * item.qty)}`);
+        const message = ["Olá! Preciso de ajuda com minha sacola na PASSO LABS:", ...lines, `Subtotal: ${money(subtotal)}`, "Ainda não finalizei o pedido."].join("\n");
+        whatsapp.href = `https://wa.me/55982444013?text=${encodeURIComponent(message)}`;
+      }
+    } catch { /* O resumo e o checkout continuam funcionais sem armazenamento local. */ }
   };
   renderCheckoutSummary();
   fetch("/api/products", {

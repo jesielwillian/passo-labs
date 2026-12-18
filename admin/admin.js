@@ -365,15 +365,14 @@
     $("statProducts").textContent = products.filter((p) => p.active).length;
     $("statOrders").textContent = orders.length;
     $("statPaid").textContent = paid.length;
-    $("statRevenue").textContent = money(
-      paid.reduce(
-        (sum, o) =>
-          sum +
-          Number(o.total_cents ?? o.total ?? 0) /
-            (o.total_cents != null ? 100 : 1),
-        0,
-      ),
+    const paidRevenue = paid.reduce(
+      (sum, o) => sum + Number(o.total_cents ?? o.total ?? 0) / (o.total_cents != null ? 100 : 1),
+      0,
     );
+    $("statRevenue").textContent = money(paidRevenue);
+    if ($("statAov")) $("statAov").textContent = `Ticket médio: ${money(paid.length ? paidRevenue / paid.length : 0)}`;
+    const lowStock = products.filter((product) => product.active && Number(product.stock ?? 0) <= 5).length;
+    if ($("statLowStock")) $("statLowStock").textContent = `${lowStock} produto(s) com estoque baixo (≤ 5)`;
     const activeOrders = orders.filter((o) => !o.archived_at && !o.deleted_at);
     if ($("orderCount")) $("orderCount").textContent = activeOrders.length;
     $("countPending").textContent = orders.filter(

@@ -18,6 +18,8 @@
   let colorIndex = 0;
   let selectedSize = null;
   let stock = null;
+  let variantInventory = [];
+  let variantsManaged = false;
   let toastTimer;
   const showToast = (message) => { const toast = $("toast"); toast.textContent = message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2800); };
   const getFavorites = () => { try { const value = JSON.parse(localStorage.getItem("passo:favorites") || "[]"); return Array.isArray(value) ? value.map(Number) : []; } catch { return []; } };
@@ -33,7 +35,30 @@
     $("colorOptions").innerHTML = product.colors.map((item, index) => `<button class="pd-color" type="button" data-color="${index}" aria-label="Cor ${item[0]}" aria-pressed="${index === colorIndex}" style="--swatch:${item[1]}"><span></span></button>`).join("");
   }
   function renderSizes() {
-    $("sizeOptions").innerHTML = [34,35,36,37,38,39,40,41,42,43,44].map((size) => `<button class="pd-size" type="button" data-size="${size}" aria-pressed="${selectedSize === size}">${size}</button>`).join("");
+    const sizes = [34,35,36,37,38,39,40,41,42,43,44];
+    const available = (size) => !variantsManaged || variantInventory.some((variant) =>
+      variant.colorIndex === colorIndex && variant.size === size && variant.stock > 0
+    );
+    if (selectedSize && !available(selectedSize)) selectedSize = null;
+    $("sizeOptions").innerHTML = sizes.map((size) => {
+      const inStock = available(size);
+      return `<button class="pd-size" type="button" data-size="${size}" aria-pressed="${selectedSize === size}" ${inStock ? "" : "disabled aria-label=\"Tamanho ${size} indisponível\""}>${size}</button>`;
+    }).join("");
+  }
+  async function loadVariantInventory() {
+    try {
+      const response = await fetch(`/api/products/${product.id}/variants`, { headers:{ Accept:"application/json" } });
+      if (!response.ok) return;
+      const result = await response.json();
+      variantsManaged = Boolean(result.managed);
+      variantInventory = Array.isArray(result.variants) ? result.variants : [];
+      renderSizes();
+      if (variantsManaged) {
+        const total = variantInventory.reduce((sum, variant) => sum + Math.max(0, Number(variant.stock) || 0), 0);
+        $("stockStatus").textContent = total > 0 ? `${total} unidade(s) disponíveis nas variações` : "Sem estoque nas variações cadastradas";
+        $("addToCart").disabled = total === 0;
+      }
+    } catch { /* O checkout mantém a validação autoritativa do estoque. */ }
   }
   function renderRelated() {
     const related = catalog.filter((item) => item.id !== product.id && item.category === product.category).concat(catalog.filter((item) => item.id !== product.id && item.category !== product.category)).slice(0,4);
@@ -50,8 +75,10 @@
       if (Number.isFinite(Number(remote.stock))) stock = Number(remote.stock);
       if (remote.name) product.name = String(remote.name);
       $("productPrice").textContent = money(product.price);
-      $("stockStatus").textContent = stock === null ? "Consulte a disponibilidade no checkout." : stock > 0 ? `${stock} unidade(s) disponível(is) no estoque geral` : "Produto temporariamente indisponível";
-      $("addToCart").disabled = stock === 0;
+      if (!variantsManaged) {
+        $("stockStatus").textContent = stock === null ? "Consulte a disponibilidade no checkout." : stock > 0 ? `${stock} unidade(s) disponível(is) no estoque geral` : "Produto temporariamente indisponível";
+        $("addToCart").disabled = stock === 0;
+      }
     } catch { /* O catálogo local mantém a página navegável quando a API não está disponível. */ }
   }
   async function loadReviews() {
@@ -69,7 +96,12 @@
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char])); }
   function addToCart() {
     if (!selectedSize) { $("sizeError").textContent = "Selecione uma numeração para continuar."; $("sizeOptions").scrollIntoView({ behavior:"smooth", block:"center" }); return; }
-    if (stock === 0) { showToast("Produto sem estoque no momento."); return; }
+    if (variantsManaged) {
+      const variant = variantInventory.find((item) => item.colorIndex === colorIndex && item.size === selectedSize);
+      if (!variant || variant.stock < 1) { showToast("Esta combinação está sem estoque."); return; }
+    } else if (stock === 0) {
+      showToast("Produto sem estoque no momento."); return;
+    }
     let cart = [];
     try { const parsed = JSON.parse(localStorage.getItem("passo:cart") || "[]"); cart = Array.isArray(parsed) ? parsed : []; } catch { cart = []; }
     const item = cart.find((entry) => Number(entry.id) === product.id && Number(entry.colorIndex) === colorIndex && Number(entry.size) === selectedSize);
@@ -97,7 +129,7 @@
     const viewed = (() => { try { return JSON.parse(localStorage.getItem("passo:recently-viewed") || "[]"); } catch { return []; } })();
     localStorage.setItem("passo:recently-viewed", JSON.stringify([product.id,...viewed.filter((id) => Number(id) !== product.id)].slice(0,8)));
     $("thumbnails").addEventListener("click", (event) => { const button = event.target.closest("[data-thumb]"); if (!button) return; colorIndex = Number(button.dataset.thumb); renderGallery(); });
-    $("colorOptions").addEventListener("click", (event) => { const button = event.target.closest("[data-color]"); if (!button) return; colorIndex = Number(button.dataset.color); renderGallery(); });
+    $("colorOptions").addEventListener("click", (event) => { const button = event.target.closest("[data-color]"); if (!button) return; colorIndex = Number(button.dataset.color); selectedSize = null; renderGallery(); renderSizes(); });
     $("sizeOptions").addEventListener("click", (event) => { const button = event.target.closest("[data-size]"); if (!button) return; selectedSize = Number(button.dataset.size); $("sizeError").textContent = ""; renderSizes(); });
     $("favoriteButton").addEventListener("click", () => { const favorites = getFavorites(); const next = favorites.includes(product.id) ? favorites.filter((id) => id !== product.id) : [...favorites,product.id]; localStorage.setItem("passo:favorites",JSON.stringify(next)); setFavoriteState(); showToast(next.includes(product.id) ? "Produto adicionado aos favoritos." : "Produto removido dos favoritos."); });
     $("addToCart").addEventListener("click", addToCart);
@@ -108,6 +140,7 @@
       const script = document.createElement("script"); script.type="application/ld+json"; script.textContent=JSON.stringify(structuredData); document.head.append(script);
     });
     loadReviews();
+    loadVariantInventory();
   }
   init();
 })();
