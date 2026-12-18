@@ -925,19 +925,13 @@ a:focus-visible {
 }
 
 .pd-accordions {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  overflow: visible;
+  overflow: hidden;
+  border-radius: 14px
 }
 
 .pd-accordions details {
-  position: relative;
-  border-bottom: 1px solid var(--pd-line);
-  box-sizing: border-box;
-}
-
-.pd-accordions details::after {
-  content: none !important;
+  padding-left: 12px;
+  padding-right: 12px
 }
 
 .pd-main-image {
@@ -1127,5 +1121,22 @@ a:focus-visible {
 
   .pd-main-image img {
     transform-origin: 50% 55%
+  }
+
+  /* Correção das bordas dos accordions */
+  .pd-accordions {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .pd-accordions details {
+    border-radius: 0 !important;
+    overflow: visible;
+    border-bottom: 1px solid var(--pd-line);
+    padding: 14px 12px;
+  }
+
+  .pd-accordions details:last-child {
+    border-bottom: 1px solid var(--pd-line);
   }
 }
