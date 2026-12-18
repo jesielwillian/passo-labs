@@ -8650,3 +8650,34 @@ select:-webkit-autofill:focus {
 
 /* Link direto para a página completa do produto. */
 .product-details-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#baff00;font-size:9px;font-weight:800;letter-spacing:.13em;text-decoration:none;transition:gap .2s ease,color .2s ease}.product-details-link:hover{gap:13px;color:#fff}.product-details-link:focus-visible{outline:2px solid #baff00;outline-offset:4px;border-radius:3px}
+
+/* CTA de detalhes: acabamento discreto na cor oficial da marca */
+.product-details-link,
+.product-details-link:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 8px 13px;
+  border: 1px solid rgba(169, 185, 154, .34);
+  border-radius: 999px;
+  background: rgba(169, 185, 154, .08);
+  color: #A9B99A;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.product-details-link:hover {
+  gap: 10px;
+  border-color: rgba(169, 185, 154, .62);
+  background: rgba(169, 185, 154, .16);
+  color: #e7eee4;
+  transform: translateY(-1px);
+}
+.product-details-link:focus-visible {
+  outline: 2px solid #A9B99A;
+  outline-offset: 3px;
+}

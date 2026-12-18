@@ -9,3 +9,34 @@
 @media(max-width:700px){.pd-header{height:54px;padding:0 18px}.pd-main{width:100%}.pd-gallery{padding:23px 18px 16px}.pd-main-image{height:clamp(270px,78vw,390px)}.pd-main-image img{width:90%;height:90%}.pd-orbit{width:min(83%,340px)}.pd-info{padding:27px 20px 34px}.pd-info-heading{align-items:start;flex-direction:column;gap:9px}.pd-info h1{font-size:27px}.pd-description{margin:9px 0 18px}.pd-purchase-grid{grid-template-columns:1fr;gap:18px;padding-top:16px}.pd-buy-column{max-width:none}.pd-side-note{padding:12px}.pd-reviews,.pd-related{padding:28px 20px}.pd-related-grid{grid-template-columns:repeat(2,1fr)}.pd-reviews-list{grid-template-columns:1fr}.pd-footer{padding:15px 18px;flex-wrap:wrap}.pd-footer>span{order:3;width:100%}}
 @media(max-width:390px){.pd-hero-index{font-size:7px}.pd-main-image{height:74vw;min-height:250px}.pd-thumb{width:42px;height:39px}.pd-info h1{font-size:24px}.pd-price-row strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pd-main-image img,.pd-main-image:after{animation:none!important}.pd-main-image img{transform:rotate(-4deg)}*,*:before,*:after{transition:none!important}}
+
+/* Acabamento arredondado consistente da página de produto */
+.pd-header,.pd-gallery,.pd-info,.pd-reviews,.pd-related,.pd-side-note,
+.pd-review,.pd-related-card,.pd-accordions,.pd-accordions details,
+.pd-thumb,.pd-size,.pd-add,.pd-favorite,.pd-tag,.pd-toast {
+  border-radius: 18px;
+}
+.pd-header{margin:10px 12px 0;border:1px solid var(--pd-line)}
+.pd-gallery{margin:0 12px;border-top:1px solid var(--pd-line);border-radius:0 0 22px 22px}
+.pd-info{margin:12px;border:1px solid var(--pd-line);border-radius:22px;background:rgba(11,23,18,.34)}
+.pd-reviews,.pd-related{margin:12px;border:1px solid var(--pd-line);border-radius:22px}
+.pd-side-note{border-radius:16px}
+.pd-thumb{border-radius:12px}
+.pd-size{border-radius:10px}
+.pd-add,.pd-favorite{border-radius:14px}
+.pd-tag{border-radius:999px}
+.pd-review,.pd-related-card{border-radius:16px;overflow:hidden}
+.pd-related-card img{border-radius:11px}
+.pd-footer{margin:0 12px;border-radius:18px 18px 0 0}
+.pd-accordions{overflow:hidden;border-radius:14px}
+.pd-accordions details{padding-left:12px;padding-right:12px}
+.pd-main-image{border-radius:18px}
+.pd-color{border-radius:50%}
+.pd-color span{border-radius:50%}
+.pd-logo,.pd-back{border-radius:999px}
+@media(max-width:700px){
+  .pd-header{margin:8px 8px 0}
+  .pd-gallery{margin:0 8px;border-radius:0 0 18px 18px}
+  .pd-info,.pd-reviews,.pd-related{margin:8px;border-radius:18px}
+  .pd-footer{margin:0 8px;border-radius:16px 16px 0 0}
+}
