@@ -478,8 +478,30 @@ async function resolveOrderIdentifier(identifier) {
   const value = String(identifier || "").trim();
   if (isUuid(value)) return value;
   if (!/^[a-f0-9]{8}$/i.test(value)) return null;
+
+  // Primeiro procura o código público salvo no próprio pedido. Isso evita
+  // depender exclusivamente da RPC de código curto, que pode não existir
+  // ou estar desatualizada em bancos migrados anteriormente.
+  const normalized = value.toUpperCase();
+  const direct = await supabase
+    .from("orders")
+    .select("id")
+    .ilike("tracking_code", normalized)
+    .limit(2);
+  if (!direct.error && Array.isArray(direct.data)) {
+    const matches = direct.data.filter((row) => isUuid(row?.id));
+    if (matches.length === 1) return matches[0].id;
+    if (matches.length > 1) {
+      console.error("Ambiguous PASSO tracking code:", normalized);
+      return null;
+    }
+  } else if (direct.error && !["42703", "PGRST204"].includes(direct.error.code)) {
+    throw direct.error;
+  }
+
+  // Compatibilidade com códigos derivados dos oito primeiros caracteres do UUID.
   const { data, error } = await supabase.rpc("lookup_order_id_by_short_code", {
-    p_code: value.toUpperCase(),
+    p_code: normalized,
   });
   if (error) throw error;
   return typeof data === "string" && isUuid(data) ? data : null;
