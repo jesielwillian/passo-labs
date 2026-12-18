@@ -955,6 +955,16 @@ app.get("/api/driver/orders", async (req, res) => {
       .status(500)
       .json({ error: "Não foi possível carregar suas entregas." });
   }
+  const formatBrazilianPhone = (value) => {
+    let digits = String(value || "").replace(/\\D/g, "");
+    if ((digits.length === 12 || digits.length === 13) && digits.startsWith("55"))
+      digits = digits.slice(2);
+    if (digits.length === 11)
+      return digits.replace(/^(\\d{2})(\\d{5})(\\d{4})$/, "($1) $2-$3");
+    if (digits.length === 10)
+      return digits.replace(/^(\\d{2})(\\d{4})(\\d{4})$/, "($1) $2-$3");
+    return value || "";
+  };
   const orders = (data || []).map((o) => ({
     id: o.id,
     code:
@@ -964,7 +974,7 @@ app.get("/api/driver/orders", async (req, res) => {
     customerName: o.customer?.name || "Cliente",
     city: o.customer?.city || "",
     state: o.customer?.state || "",
-    phone: o.customer?.phone || "",
+    phone: formatBrazilianPhone(o.customer?.phone || ""),
     deliveryAddress: {
       address: o.customer?.address || "",
       number: o.customer?.number || "",

@@ -1,5 +1,18 @@
 (() => {
     const $ = (s) => document.querySelector(s);
+    const formatBrazilianPhone = (value) => {
+        let digits = String(value || "").replace(/\\D/g, "");
+        if ((digits.length === 12 || digits.length === 13) && digits.startsWith("55"))
+            digits = digits.slice(2);
+        digits = digits.slice(0, 11);
+        if (!digits) return "";
+        const ddd = digits.slice(0, 2);
+        const number = digits.slice(2);
+        if (digits.length <= 2) return `(${digits}`;
+        if (digits.length <= 6) return `(${ddd}) ${number}`;
+        if (digits.length <= 10) return `(${ddd}) ${number.slice(0, 4)}-${number.slice(4)}`;
+        return `(${ddd}) ${number.slice(0, 5)}-${number.slice(5)}`;
+    };
     const translateError = (error, fallback = "Ocorreu um erro inesperado. Tente novamente.") => {
         const raw = String(error?.message || error || "").trim();
         const normalized = raw.toLowerCase();
@@ -171,7 +184,7 @@
         catch (_) { }
         const accountPhone = $("#accountPhone");
         if (accountPhone)
-            accountPhone.value = session?.user?.user_metadata?.phone || "";
+            accountPhone.value = formatBrazilianPhone(session?.user?.user_metadata?.phone || "");
         const accountEmail = $("#accountEmail");
         if (accountEmail)
             accountEmail.value = session?.user?.email || "";
@@ -642,7 +655,7 @@ console.table({
                 phone: normalizedPhone,
             };
             localStorage.setItem("passo:customer-profile", JSON.stringify(profile));
-            $("#accountPhone").value = normalizedPhone;
+            $("#accountPhone").value = formatBrazilianPhone(normalizedPhone);
             msg("#profileMessage", "Telefone salvo na sua conta. Ele será preenchido automaticamente nos próximos pedidos.");
             $("#profileMessage").classList.remove("error");
         }
