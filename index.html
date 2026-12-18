@@ -14,52 +14,47 @@
      <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
      <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
           rel="stylesheet" />
-     
+
      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
-     
+
      <link href="assets/css/style.css?v=20261216-final-polish" rel="stylesheet" />
      <link href="/favicon.ico?v=4" rel="icon" sizes="any" />
      <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png" />
      <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
      <link href="/assets/css/responsive.css?v=20261214-2" rel="stylesheet" />
-<style id="placeholder-typography-sync">
+     <style id="placeholder-typography-sync">
+          input::placeholder,
+          textarea::placeholder {
+               font: inherit !important;
+               letter-spacing: inherit !important;
+               text-transform: inherit !important;
+               opacity: 1;
+          }
+     </style>
+     <style id="unified-input-font-weight">
+          input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+          textarea,
+          select {
+               font-weight: 500 !important;
+          }
 
-
-input::placeholder,
-textarea::placeholder {
-  font: inherit !important;
-  letter-spacing: inherit !important;
-  text-transform: inherit !important;
-  opacity: 1;
-}
-
-</style>
-<style id="unified-input-font-weight">
-
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea,
-select {
-  font-weight: 500 !important;
-}
-input::placeholder,
-textarea::placeholder {
-  font-weight: 500 !important;
-  opacity: 1;
-}
-
-</style>
+          input::placeholder,
+          textarea::placeholder {
+               font-weight: 500 !important;
+               opacity: 1;
+          }
+     </style>
 </head>
 
 <body>
-     
+
      <div class="announcement">
           SEU PRIMEIRO PASSO PARA O CONFORTO
           <strong>
                &bull; FRETE GR&Aacute;TIS ACIMA DE R$ 299
           </strong>
      </div>
-     
+
      <header class="header">
           <div class="container nav">
                <button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menu"
@@ -72,7 +67,7 @@ textarea::placeholder {
                     <span class="logo-word">PASSO</span>
                     <span class="logo-dot" aria-hidden="true">.</span>
                </a>
-               
+
                <nav aria-label="Navega&ccedil;&atilde;o principal" class="nav-links" id="navLinks">
                     <a href="#colecao">
                          T&ecirc;nis
@@ -88,7 +83,7 @@ textarea::placeholder {
                     </a>
 
                     <a href="/rastreio.html">Rastrear pedidos</a>
-        <a href="/minha-conta.html" class="account-auth-link" id="homeAccountLink"><i
+                    <a href="/minha-conta.html" class="account-auth-link" id="homeAccountLink"><i
                               class="fa-regular fa-user"></i><span id="homeAccountName">Minha conta</span></a>
                </nav>
                <div class="nav-actions">
@@ -114,9 +109,9 @@ textarea::placeholder {
                </div>
           </div>
      </header>
-     
+
      <main>
-          
+
           <section class="hero hero-tech" id="inicio">
                <div class="container">
                     <div class="hero-tech-grid">
@@ -296,7 +291,7 @@ textarea::placeholder {
           </section>
           <div aria-label="Diferenciais Passo" class="ticker">
                <div class="ticker-track" id="tickerTrack">
-                    
+
                     <div class="ticker-group">
                          <div class="ticker-item">
                               Conforto que acompanha
@@ -339,7 +334,7 @@ textarea::placeholder {
                               </i>
                          </div>
                     </div>
-                    
+
                     <div class="ticker-group">
                          <div class="ticker-item">
                               Conforto que acompanha
@@ -384,7 +379,7 @@ textarea::placeholder {
                     </div>
                </div>
           </div>
-          
+
           <section class="section" id="colecao">
                <div class="container">
                     <div class="reveal section-head">
@@ -426,7 +421,7 @@ textarea::placeholder {
                     </div>
                </div>
           </section>
-          
+
           <section class="feature-band" id="beneficios">
                <div class="container feature-grid">
                     <article class="feature reveal">
@@ -477,7 +472,7 @@ textarea::placeholder {
                     </article>
                </div>
           </section>
-          
+
           <section class="section" id="historia">
                <div class="container story">
                     <div class="reveal story-image">
@@ -536,7 +531,7 @@ textarea::placeholder {
                     </div>
                </div>
           </section>
-          
+
           <section class="newsletter" id="newsletter">
                <div class="container newsletter-inner">
                     <div>
@@ -565,7 +560,7 @@ textarea::placeholder {
                </div>
           </section>
      </main>
-     
+
      <footer class="footer">
           <div class="container">
                <div class="footer-grid">
@@ -628,7 +623,7 @@ textarea::placeholder {
                          <a href="fale-com-a-gente.html">
                               Fale com a gente
                          </a>
-</div>
+                    </div>
                     <div class="footer-col">
                          <h4>
                               Institucional
@@ -674,10 +669,10 @@ textarea::placeholder {
                </div>
           </div>
      </footer>
-     
+
      <div class="overlay" id="overlay">
      </div>
-     
+
      <aside aria-hidden="true" aria-label="Carrinho de compras" class="cart-drawer" id="cartDrawer">
           <div class="drawer-head">
                <h3>
@@ -717,7 +712,7 @@ textarea::placeholder {
                </div>
           </div>
      </aside>
-     
+
      <div aria-label="Buscar produtos" aria-modal="true" class="search-modal" id="searchModal" role="dialog">
           <div class="search-box">
                <div class="search-top">
@@ -737,8 +732,8 @@ textarea::placeholder {
                </div>
           </div>
      </div>
-     
-     
+
+
      <div aria-hidden="true" aria-label="Detalhes do produto" aria-modal="true" class="product-viewer"
           id="productViewer" role="dialog">
           <div class="product-viewer-backdrop" data-viewer-close=""></div>
@@ -750,7 +745,8 @@ textarea::placeholder {
                          <span class="viewer-topbar-kicker">PASSO / PRODUCT STUDIO</span>
                          <span class="viewer-topbar-caption">DETALHES DO PRODUTO</span>
                     </div>
-                    <button aria-label="Fechar visualização" class="product-viewer-close" id="viewerClose" type="button">
+                    <button aria-label="Fechar visualização" class="product-viewer-close" id="viewerClose"
+                         type="button">
                          <i class="fa-solid fa-xmark"></i>
                     </button>
                </header>
@@ -766,7 +762,8 @@ textarea::placeholder {
                          </div>
                          <div class="viewer-stage-foot">
                               <span class="viewer-stage-caption">VISTA PRINCIPAL</span>
-                              <span class="viewer-stage-mark"><i class="fa-solid fa-crosshairs"></i> DESIGN &amp; CONFORTO</span>
+                              <span class="viewer-stage-mark"><i class="fa-solid fa-crosshairs"></i> DESIGN &amp;
+                                   CONFORTO</span>
                          </div>
                     </section>
 
@@ -782,31 +779,40 @@ textarea::placeholder {
                               <section class="viewer-color-block" aria-label="Escolha a cor do tênis">
                                    <div class="viewer-color-head">
                                         <strong><span class="viewer-step">02</span> Escolha a cor</strong>
-                                        <span class="viewer-color-current" id="viewerColorCurrent">Cor selecionada</span>
+                                        <span class="viewer-color-current" id="viewerColorCurrent">Cor
+                                             selecionada</span>
                                    </div>
-                                   <div class="viewer-color-options" id="viewerColors" role="group" aria-label="Cores disponíveis"></div>
+                                   <div class="viewer-color-options" id="viewerColors" role="group"
+                                        aria-label="Cores disponíveis"></div>
                               </section>
                          </div>
 
                          <section class="viewer-rating-card" aria-label="Avaliação dos clientes">
                               <div class="viewer-rating-top">
-                                   <span class="viewer-rating-badge" id="viewerRatingBadge">AVALIAÇÃO DOS CLIENTES</span>
+                                   <span class="viewer-rating-badge" id="viewerRatingBadge">AVALIAÇÃO DOS
+                                        CLIENTES</span>
                                    <span class="viewer-rating-score">
                                         <i class="fa-solid fa-star"></i>
                                         <strong id="viewerRatingValue">0.0</strong>
                                    </span>
                               </div>
                               <div class="viewer-rating-main">
-                                   <div aria-label="Avalie este tênis" class="rating-stars" id="viewerRatingStars"></div>
+                                   <div aria-label="Avalie este tênis" class="rating-stars" id="viewerRatingStars">
+                                   </div>
                                    <span id="viewerRatingHint">Toque em uma estrela para avaliar</span>
                               </div>
                               <div class="viewer-rating-editor">
                                    <label for="viewerReviewComment">Comentário (opcional)</label>
-                                   <textarea id="viewerReviewComment" maxlength="1000" rows="3" placeholder="Conte o que achou deste produto..."></textarea>
-                                   <button type="button" id="viewerReviewSubmit" class="btn btn-primary">Enviar Avaliação</button>
-                                   <small>É necessário entrar em uma conta para avaliar. Você pode editar sua avaliação depois.</small>
+                                   <textarea id="viewerReviewComment" maxlength="1000" rows="3"
+                                        placeholder="Conte o que achou deste produto..."></textarea>
+                                   <button type="button" id="viewerReviewSubmit" class="btn btn-primary">Enviar
+                                        Avaliação</button>
+                                   <small>É necessário entrar em uma conta para avaliar. Você pode editar sua avaliação
+                                        depois.</small>
                               </div>
-                              <div class="viewer-reviews-list" id="viewerReviewsList" aria-live="polite"><p class="viewer-reviews-empty">Carregando avaliações...</p></div>
+                              <div class="viewer-reviews-list" id="viewerReviewsList" aria-live="polite">
+                                   <p class="viewer-reviews-empty">Carregando avaliações...</p>
+                              </div>
                               <div class="viewer-rating-foot">
                                    <i class="fa-solid fa-shield-halved"></i>
                                    Avaliações vinculadas à conta e salvas no banco de dados
@@ -820,7 +826,8 @@ textarea::placeholder {
                                         Guia de tamanhos <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                    </a>
                               </div>
-                              <div aria-label="Tamanhos disponíveis" class="viewer-size-grid" id="viewerSize" role="group"></div>
+                              <div aria-label="Tamanhos disponíveis" class="viewer-size-grid" id="viewerSize"
+                                   role="group"></div>
                               <span class="viewer-size-hint" id="viewerSizeHint">Selecione seu tamanho</span>
                          </section>
                     </section>
@@ -837,7 +844,7 @@ textarea::placeholder {
                </footer>
           </section>
      </div>
-     
+
      <div aria-live="polite" class="toast" id="toast" role="status">
           <i class="fa-circle-check fa-solid">
           </i>
@@ -849,8 +856,8 @@ textarea::placeholder {
           <i aria-hidden="true" class="fa-arrow-up fa-solid">
           </i>
      </button>
-     
-     
+
+
      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
      <script defer="" src="assets/js/app.js?v=20261216-tenis-cart">
      </script>

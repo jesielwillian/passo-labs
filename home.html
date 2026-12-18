@@ -14,52 +14,47 @@
         <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
         <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
                 rel="stylesheet" />
-        
+
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
-        
+
         <link href="assets/css/style.css?v=20261216-final-polish" rel="stylesheet" />
         <link href="/favicon.ico?v=4" rel="icon" sizes="any" />
         <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png" />
         <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
         <link href="/assets/css/responsive.css?v=20261214-2" rel="stylesheet" />
-<style id="placeholder-typography-sync">
+        <style id="placeholder-typography-sync">
+                input::placeholder,
+                textarea::placeholder {
+                        font: inherit !important;
+                        letter-spacing: inherit !important;
+                        text-transform: inherit !important;
+                        opacity: 1;
+                }
+        </style>
+        <style id="unified-input-font-weight">
+                input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+                textarea,
+                select {
+                        font-weight: 500 !important;
+                }
 
-
-input::placeholder,
-textarea::placeholder {
-  font: inherit !important;
-  letter-spacing: inherit !important;
-  text-transform: inherit !important;
-  opacity: 1;
-}
-
-</style>
-<style id="unified-input-font-weight">
-
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea,
-select {
-  font-weight: 500 !important;
-}
-input::placeholder,
-textarea::placeholder {
-  font-weight: 500 !important;
-  opacity: 1;
-}
-
-</style>
+                input::placeholder,
+                textarea::placeholder {
+                        font-weight: 500 !important;
+                        opacity: 1;
+                }
+        </style>
 </head>
 
 <body>
-        
+
         <div class="announcement">
                 SEU PRIMEIRO PASSO PARA O CONFORTO
                 <strong>
                         &bull; FRETE GR&Aacute;TIS ACIMA DE R$ 299
                 </strong>
         </div>
-        
+
         <header class="header">
                 <div class="container nav">
                         <button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menu"
@@ -73,7 +68,7 @@ textarea::placeholder {
                                 <span class="logo-word">PASSO</span>
                                 <span class="logo-dot" aria-hidden="true">.</span>
                         </a>
-                        
+
                         <nav aria-label="Navega&ccedil;&atilde;o principal" class="nav-links" id="navLinks">
                                 <a href="#colecao">
                                         T&ecirc;nis
@@ -88,10 +83,11 @@ textarea::placeholder {
                                         Novidades
                                 </a>
 
-                        
-<a href="/rastreio.html">Rastrear pedidos</a>
-        <a href="/minha-conta.html" class="account-auth-link"><i class="fa-regular fa-user" aria-hidden="true"></i><span>Minha conta</span></a>
-</nav>
+                                <a href="/rastreio.html">Rastrear pedidos</a>
+                                <a href="/minha-conta.html" class="account-auth-link" id="homeAccountLink"><i
+                                                class="fa-regular fa-user"></i><span id="homeAccountName">Minha
+                                                conta</span></a>
+                        </nav>
                         <div class="nav-actions">
                                 <button aria-label="Buscar produtos" class="icon-btn search-trigger" id="searchOpen">
                                         <i class="fa-magnifying-glass fa-solid">
@@ -115,9 +111,9 @@ textarea::placeholder {
                         </div>
                 </div>
         </header>
-        
+
         <main>
-                
+
                 <section class="hero hero-tech" id="inicio">
                         <div class="container">
                                 <div class="hero-tech-grid">
@@ -144,7 +140,9 @@ textarea::placeholder {
                                                 </h1>
                                                 <p class="hero-lead">
                                                         A pr&oacute;xima evolu&ccedil;&atilde;o do conforto chegou.
-                                                        Tecnologia de amortecimento, leveza extrema e design feito para
+                                                        Tecnologia de
+                                                        amortecimento,
+                                                        leveza extrema e design feito para
                                                         quem nunca fica parado.
                                                 </p>
                                                 <div class="hero-tech-actions">
@@ -162,21 +160,47 @@ textarea::placeholder {
                                                         </a>
                                                 </div>
                                                 <div class="hero-metrics">
-                                                        <div class="stat-item"><strong><span class="metric-counter"
-                                                                                data-count="1"
-                                                                                data-pad="2">00</span><span
-                                                                                class="stat-detail">/03</span></strong><small>DROP
-                                                                        COLLECTION</small></div>
-                                                        <div class="stat-item"><strong><span
-                                                                                class="stat-prefix">+</span><span
-                                                                                class="metric-counter"
-                                                                                data-count="28">0</span><span
-                                                                                class="stat-detail">%</span></strong><small>RETORNO
-                                                                        DE ENERGIA*</small></div>
-                                                        <div class="stat-item"><strong><span class="metric-counter"
-                                                                                data-count="24">0</span><span
-                                                                                class="stat-detail">H</span></strong><small>CONFORTO
-                                                                        CONTÍNUO</small></div>
+                                                        <div>
+                                                                <strong>
+                                                                        <span class="metric-counter" data-count="1"
+                                                                                data-pad="2">
+                                                                                00
+                                                                        </span>
+                                                                        <span>
+                                                                                /03
+                                                                        </span>
+                                                                </strong>
+                                                                <small>
+                                                                        DROP COLLECTION
+                                                                </small>
+                                                        </div>
+                                                        <div>
+                                                                <strong>
+                                                                        +
+                                                                        <span class="metric-counter" data-count="28">
+                                                                                0
+                                                                        </span>
+                                                                        <span>
+                                                                                %
+                                                                        </span>
+                                                                </strong>
+                                                                <small>
+                                                                        RETORNO DE ENERGIA*
+                                                                </small>
+                                                        </div>
+                                                        <div>
+                                                                <strong>
+                                                                        <span class="metric-counter" data-count="24">
+                                                                                0
+                                                                        </span>
+                                                                        <span>
+                                                                                H
+                                                                        </span>
+                                                                </strong>
+                                                                <small>
+                                                                        CONFORTO CONT&Iacute;NUO
+                                                                </small>
+                                                        </div>
                                                 </div>
                                         </div>
                                         <div class="hero-tech-stage" id="heroStage">
@@ -272,7 +296,7 @@ textarea::placeholder {
                 </section>
                 <div aria-label="Diferenciais Passo" class="ticker">
                         <div class="ticker-track" id="tickerTrack">
-                                
+
                                 <div class="ticker-group">
                                         <div class="ticker-item">
                                                 Conforto que acompanha
@@ -315,7 +339,7 @@ textarea::placeholder {
                                                 </i>
                                         </div>
                                 </div>
-                                
+
                                 <div class="ticker-group">
                                         <div class="ticker-item">
                                                 Conforto que acompanha
@@ -360,7 +384,7 @@ textarea::placeholder {
                                 </div>
                         </div>
                 </div>
-                
+
                 <section class="section" id="colecao">
                         <div class="container">
                                 <div class="reveal section-head">
@@ -374,7 +398,8 @@ textarea::placeholder {
                                         </div>
                                         <p>
                                                 Da caminhada leve &agrave; rotina intensa: descubra o par que combina
-                                                com o seu jeito de ir mais longe.
+                                                com o seu jeito
+                                                de ir mais longe.
                                         </p>
                                 </div>
                                 <div aria-label="Filtrar produtos" class="filters reveal" role="group">
@@ -402,7 +427,7 @@ textarea::placeholder {
                                 </div>
                         </div>
                 </section>
-                
+
                 <section class="feature-band" id="beneficios">
                         <div class="container feature-grid">
                                 <article class="feature reveal">
@@ -416,7 +441,8 @@ textarea::placeholder {
                                                 </h3>
                                                 <p>
                                                         Materiais leves e flex&iacute;veis para deixar seus passos mais
-                                                        naturais do come&ccedil;o ao fim do dia.
+                                                        naturais do
+                                                        come&ccedil;o ao fim do dia.
                                                 </p>
                                         </div>
                                 </article>
@@ -431,7 +457,8 @@ textarea::placeholder {
                                                 </h3>
                                                 <p>
                                                         Amortecimento pensado para acompanhar sua rotina com uma
-                                                        sensa&ccedil;&atilde;o macia e est&aacute;vel.
+                                                        sensa&ccedil;&atilde;o macia
+                                                        e est&aacute;vel.
                                                 </p>
                                         </div>
                                 </article>
@@ -446,13 +473,15 @@ textarea::placeholder {
                                                 </h3>
                                                 <p>
                                                         Design dur&aacute;vel, vers&aacute;til e feito para caminhar com
-                                                        voc&ecirc; por muitas hist&oacute;rias.
+                                                        voc&ecirc; por
+                                                        muitas
+                                                        hist&oacute;rias.
                                                 </p>
                                         </div>
                                 </article>
                         </div>
                 </section>
-                
+
                 <section class="section" id="historia">
                         <div class="container story">
                                 <div class="reveal story-image">
@@ -471,9 +500,12 @@ textarea::placeholder {
                                         </h2>
                                         <p>
                                                 Acreditamos que movimento n&atilde;o &eacute; sobre chegar primeiro.
-                                                &Eacute; sobre sentir o caminho, encontrar seu ritmo e
+                                                &Eacute; sobre sentir
+                                                o
+                                                caminho, encontrar seu ritmo e
                                                 transformar pequenos passos em grandes mudan&ccedil;as. A Passo nasceu
-                                                para fazer parte da sua vida real &mdash; na
+                                                para fazer
+                                                parte da sua vida real &mdash; na
                                                 rua, no parque, na viagem e em todos os recome&ccedil;os.
                                         </p>
                                         <div class="story-stats">
@@ -510,7 +542,7 @@ textarea::placeholder {
                                 </div>
                         </div>
                 </section>
-                
+
                 <section class="newsletter" id="newsletter">
                         <div class="container newsletter-inner">
                                 <div>
@@ -540,7 +572,7 @@ textarea::placeholder {
                         </div>
                 </section>
         </main>
-        
+
         <footer class="footer">
                 <div class="container">
                         <div class="footer-grid">
@@ -553,7 +585,8 @@ textarea::placeholder {
                                         </a>
                                         <p>
                                                 Menos pressa. Mais caminho. T&ecirc;nis e acess&oacute;rios para
-                                                acompanhar o movimento da sua vida.
+                                                acompanhar o movimento da
+                                                sua vida.
                                         </p>
                                         <div class="socials">
                                                 <a aria-disabled="true" aria-label="Instagram" tabindex="0">
@@ -603,7 +636,7 @@ textarea::placeholder {
                                         <a href="fale-com-a-gente.html">
                                                 Fale com a gente
                                         </a>
-</div>
+                                </div>
                                 <div class="footer-col">
                                         <h4>
                                                 Institucional
@@ -649,10 +682,10 @@ textarea::placeholder {
                         </div>
                 </div>
         </footer>
-        
+
         <div class="overlay" id="overlay">
         </div>
-        
+
         <aside aria-hidden="true" aria-label="Carrinho de compras" class="cart-drawer" id="cartDrawer">
                 <div class="drawer-head">
                         <h3>
@@ -692,7 +725,7 @@ textarea::placeholder {
                         </div>
                 </div>
         </aside>
-        
+
         <div aria-label="Buscar produtos" aria-modal="true" class="search-modal" id="searchModal" role="dialog">
                 <div class="search-box">
                         <div class="search-top">
@@ -712,100 +745,126 @@ textarea::placeholder {
                         </div>
                 </div>
         </div>
-        
-     
-     <div aria-hidden="true" aria-label="Detalhes do produto" aria-modal="true" class="product-viewer"
-          id="productViewer" role="dialog">
-          <div class="product-viewer-backdrop" data-viewer-close=""></div>
 
-          <section class="product-viewer-panel viewer-editorial" aria-labelledby="viewerName">
-               <header class="viewer-topbar">
-                    <a class="viewer-wordmark" href="index.html" aria-label="PASSO início">PASSO<span>.</span></a>
-                    <div class="viewer-topbar-center">
-                         <span class="viewer-topbar-kicker">PASSO / PRODUCT STUDIO</span>
-                         <span class="viewer-topbar-caption">DETALHES DO PRODUTO</span>
-                    </div>
-                    <button aria-label="Fechar visualização" class="product-viewer-close" id="viewerClose" type="button">
-                         <i class="fa-solid fa-xmark"></i>
-                    </button>
-               </header>
 
-               <div class="viewer-editorial-body">
-                    <section class="viewer-stage" aria-label="Imagem do produto">
-                         <div class="viewer-stage-index"><span>01</span><i></i><span>PRODUTO</span></div>
-                         <div class="viewer-stage-art">
-                              <div class="viewer-stage-orbit viewer-stage-orbit-one"></div>
-                              <div class="viewer-stage-orbit viewer-stage-orbit-two"></div>
-                              <div class="viewer-stage-glow"></div>
-                              <img alt="" id="viewerImage" src="" />
-                         </div>
-                         <div class="viewer-stage-foot">
-                              <span class="viewer-stage-caption">VISTA PRINCIPAL</span>
-                              <span class="viewer-stage-mark"><i class="fa-solid fa-crosshairs"></i> DESIGN &amp; CONFORTO</span>
-                         </div>
-                    </section>
+        <div aria-hidden="true" aria-label="Detalhes do produto" aria-modal="true" class="product-viewer"
+                id="productViewer" role="dialog">
+                <div class="product-viewer-backdrop" data-viewer-close=""></div>
 
-                    <section class="viewer-details" aria-label="Informações e compra">
-                         <div class="viewer-product-heading">
-                              <span class="product-category">PASSO COLLECTION</span>
-                              <h2 id="viewerName">Tênis</h2>
-                              <div class="viewer-meta">
-                                   <span id="viewerColor">Cor</span>
-                                   <span id="viewerPrice">R$ 0,00</span>
-                              </div>
-                              <p id="viewerDescription"></p>
-                              <section class="viewer-color-block" aria-label="Escolha a cor do tênis">
-                                   <div class="viewer-color-head">
-                                        <strong><span class="viewer-step">02</span> Escolha a cor</strong>
-                                        <span class="viewer-color-current" id="viewerColorCurrent">Cor selecionada</span>
-                                   </div>
-                                   <div class="viewer-color-options" id="viewerColors" role="group" aria-label="Cores disponíveis"></div>
-                              </section>
-                         </div>
+                <section class="product-viewer-panel viewer-editorial" aria-labelledby="viewerName">
+                        <header class="viewer-topbar">
+                                <a class="viewer-wordmark" href="index.html"
+                                        aria-label="PASSO início">PASSO<span>.</span></a>
+                                <div class="viewer-topbar-center">
+                                        <span class="viewer-topbar-kicker">PASSO / PRODUCT STUDIO</span>
+                                        <span class="viewer-topbar-caption">DETALHES DO PRODUTO</span>
+                                </div>
+                                <button aria-label="Fechar visualização" class="product-viewer-close" id="viewerClose"
+                                        type="button">
+                                        <i class="fa-solid fa-xmark"></i>
+                                </button>
+                        </header>
 
-                         <section class="viewer-rating-card" aria-label="Avaliação dos clientes">
-                              <div class="viewer-rating-top">
-                                   <span class="viewer-rating-badge" id="viewerRatingBadge">AVALIAÇÃO DOS CLIENTES</span>
-                                   <span class="viewer-rating-score">
-                                        <i class="fa-solid fa-star"></i>
-                                        <strong id="viewerRatingValue">0.0</strong>
-                                   </span>
-                              </div>
-                              <div class="viewer-rating-main">
-                                   <div aria-label="Avalie este tênis" class="rating-stars" id="viewerRatingStars"></div>
-                                   <span id="viewerRatingHint">Toque em uma estrela para avaliar</span>
-                              </div>
-                              <div class="viewer-rating-foot">
-                                   <i class="fa-solid fa-sparkles"></i>
-                                   Sua avaliação fica salva neste dispositivo
-                              </div>
-                         </section>
+                        <div class="viewer-editorial-body">
+                                <section class="viewer-stage" aria-label="Imagem do produto">
+                                        <div class="viewer-stage-index"><span>01</span><i></i><span>PRODUTO</span></div>
+                                        <div class="viewer-stage-art">
+                                                <div class="viewer-stage-orbit viewer-stage-orbit-one"></div>
+                                                <div class="viewer-stage-orbit viewer-stage-orbit-two"></div>
+                                                <div class="viewer-stage-glow"></div>
+                                                <img alt="" id="viewerImage" src="" />
+                                        </div>
+                                        <div class="viewer-stage-foot">
+                                                <span class="viewer-stage-caption">VISTA PRINCIPAL</span>
+                                                <span class="viewer-stage-mark"><i class="fa-solid fa-crosshairs"></i>
+                                                        DESIGN &amp; CONFORTO</span>
+                                        </div>
+                                </section>
 
-                         <section class="viewer-size-block" aria-label="Escolha do tamanho">
-                              <div class="viewer-size-head">
-                                   <strong><span class="viewer-step">01</span> Escolha seu tamanho</strong>
-                                   <a href="guia-de-tamanhos.html" rel="noopener" target="_blank">
-                                        Guia de tamanhos <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                   </a>
-                              </div>
-                              <div aria-label="Tamanhos disponíveis" class="viewer-size-grid" id="viewerSize" role="group"></div>
-                              <span class="viewer-size-hint" id="viewerSizeHint">Selecione seu tamanho</span>
-                         </section>
-                    </section>
-               </div>
+                                <section class="viewer-details" aria-label="Informações e compra">
+                                        <div class="viewer-product-heading">
+                                                <span class="product-category">PASSO COLLECTION</span>
+                                                <h2 id="viewerName">Tênis</h2>
+                                                <div class="viewer-meta">
+                                                        <span id="viewerColor">Cor</span>
+                                                        <span id="viewerPrice">R$ 0,00</span>
+                                                </div>
+                                                <p id="viewerDescription"></p>
+                                                <section class="viewer-color-block" aria-label="Escolha a cor do tênis">
+                                                        <div class="viewer-color-head">
+                                                                <strong><span class="viewer-step">02</span> Escolha a
+                                                                        cor</strong>
+                                                                <span class="viewer-color-current"
+                                                                        id="viewerColorCurrent">Cor selecionada</span>
+                                                        </div>
+                                                        <div class="viewer-color-options" id="viewerColors" role="group"
+                                                                aria-label="Cores disponíveis"></div>
+                                                </section>
+                                        </div>
 
-               <footer class="viewer-purchasebar">
-                    <div class="viewer-purchase-note">
-                         <span class="viewer-purchase-dot"></span>
-                         <span>PRONTO PARA ACOMPANHAR SEU RITMO?</span>
-                    </div>
-                    <button class="btn btn-dark viewer-add" disabled="" id="viewerAdd" type="button">
-                         Adicionar à sacola <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-               </footer>
-          </section>
-     </div>
-     
+                                        <section class="viewer-rating-card" aria-label="Avaliação dos clientes">
+                                                <div class="viewer-rating-top">
+                                                        <span class="viewer-rating-badge"
+                                                                id="viewerRatingBadge">AVALIAÇÃO DOS CLIENTES</span>
+                                                        <span class="viewer-rating-score">
+                                                                <i class="fa-solid fa-star"></i>
+                                                                <strong id="viewerRatingValue">0.0</strong>
+                                                        </span>
+                                                </div>
+                                                <div class="viewer-rating-main">
+                                                        <div aria-label="Avalie este tênis" class="rating-stars"
+                                                                id="viewerRatingStars"></div>
+                                                        <span id="viewerRatingHint">Toque em uma estrela para
+                                                                avaliar</span>
+                                                </div>
+                                                <div class="viewer-rating-editor">
+                                                        <label for="viewerReviewComment">Comentário (opcional)</label>
+                                                        <textarea id="viewerReviewComment" maxlength="1000" rows="3"
+                                                                placeholder="Conte o que achou deste produto..."></textarea>
+                                                        <button type="button" id="viewerReviewSubmit"
+                                                                class="btn btn-primary">Enviar Avaliação</button>
+                                                        <small>É necessário entrar em uma conta para avaliar. Você pode
+                                                                editar sua avaliação depois.</small>
+                                                </div>
+                                                <div class="viewer-reviews-list" id="viewerReviewsList"
+                                                        aria-live="polite">
+                                                        <p class="viewer-reviews-empty">Carregando avaliações...</p>
+                                                </div>
+                                                <div class="viewer-rating-foot">
+                                                        <i class="fa-solid fa-shield-halved"></i>
+                                                        Avaliações vinculadas à conta e salvas no banco de dados
+                                                </div>
+                                        </section>
+
+                                        <section class="viewer-size-block" aria-label="Escolha do tamanho">
+                                                <div class="viewer-size-head">
+                                                        <strong><span class="viewer-step">01</span> Escolha seu
+                                                                tamanho</strong>
+                                                        <a href="guia-de-tamanhos.html" rel="noopener" target="_blank">
+                                                                Guia de tamanhos <i
+                                                                        class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                        </a>
+                                                </div>
+                                                <div aria-label="Tamanhos disponíveis" class="viewer-size-grid"
+                                                        id="viewerSize" role="group"></div>
+                                                <span class="viewer-size-hint" id="viewerSizeHint">Selecione seu
+                                                        tamanho</span>
+                                        </section>
+                                </section>
+                        </div>
+
+                        <footer class="viewer-purchasebar">
+                                <div class="viewer-purchase-note">
+                                        <span class="viewer-purchase-dot"></span>
+                                        <span>PRONTO PARA ACOMPANHAR SEU RITMO?</span>
+                                </div>
+                                <button class="btn btn-dark viewer-add" disabled="" id="viewerAdd" type="button">
+                                        Adicionar à sacola <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                        </footer>
+                </section>
+        </div>
+
         <div aria-live="polite" class="toast" id="toast" role="status">
                 <i class="fa-circle-check fa-solid">
                 </i>
@@ -817,12 +876,14 @@ textarea::placeholder {
                 <i aria-hidden="true" class="fa-arrow-up fa-solid">
                 </i>
         </button>
-        
-        
+
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script defer="" src="assets/js/app.js?v=20261216-tenis-cart">
         </script>
         <script defer="" src="assets/js/input-masks.js"></script>
         <script defer="" src="assets/js/metric-counters.js"></script>
+
         <script defer src="/assets/js/store-assistant.config.js?v=1"></script>
         <script defer src="/assets/js/store-assistant.js?v=1"></script>
         <script defer src="/assets/js/mobile-menu.js?v=20261213-2"></script>
