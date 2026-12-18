@@ -524,6 +524,14 @@ button {
   list-style: none
 }
 
+.pd-accordions summary i {
+  transition: transform .5s ease;
+}
+
+.pd-accordions details[open] summary i {
+  transform: rotate(360deg);
+}
+
 .pd-accordions summary::-webkit-details-marker {
   display: none
 }
