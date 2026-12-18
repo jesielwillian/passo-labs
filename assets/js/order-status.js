@@ -151,49 +151,61 @@
             clearInterval(timer);
         }
     };
-    async function check() {
-        if (!orderId) {
-            render({
-                status: "error",
-            });
-            $("#statusDescription").textContent =
-                "Não encontramos um identificador de pedido nesta página. Consulte a sacola e tente novamente.";
-            $("#statusOrderId").textContent = "";
-            return;
+    let checking = false;
+    async function check(manual = false) {
+        if (checking) return;
+        checking = true;
+        const button = $("#checkStatus");
+        const originalLabel = "Consultar novamente";
+        if (manual) {
+            button.disabled = true;
+            button.classList.add("is-refreshing");
+            button.innerHTML = 'Atualizando... <i class="fa-solid fa-rotate fa-spin"></i>';
+            $("#statusNotice").textContent = "Estamos consultando a atualização mais recente do seu pedido...";
+            $("#statusNotice").classList.add("is-visible");
         }
         try {
+            if (!orderId) {
+                render({ status: "error" });
+                $("#statusDescription").textContent = "Não encontramos um identificador de pedido nesta página. Consulte a sacola e tente novamente.";
+                $("#statusOrderId").textContent = "";
+                return;
+            }
             const response = await fetch(`/api/order-status/${encodeURIComponent(orderId)}`, {
-                headers: {
-                    Accept: "application/json",
-                },
+                headers: { Accept: "application/json" },
                 cache: "no-store",
             });
             const order = await response.json();
-            if (!response.ok)
-                throw new Error(translateError(order.error || "Falha ao consultar pedido.", "Falha ao consultar pedido."));
+            if (!response.ok) throw new Error(translateError(order.error || "Falha ao consultar pedido.", "Falha ao consultar pedido."));
             render(order);
+            if (manual) {
+                $("#statusNotice").textContent = "Pedido atualizado! Você está vendo as informações mais recentes disponíveis.";
+                $("#statusNotice").classList.add("is-visible");
+            }
             attempts++;
-            if (["pending", "creating"].includes(order.status) &&
-                attempts < 30 &&
-                !timer) {
+            if (["pending", "creating"].includes(order.status) && attempts < 30 && !timer) {
                 timer = setInterval(async () => {
-                    if (attempts >= 30) {
-                        clearInterval(timer);
-                        timer = null;
-                        return;
-                    }
+                    if (attempts >= 30) { clearInterval(timer); timer = null; return; }
                     attempts++;
-                    await check();
+                    await check(false);
                 }, 5000);
             }
-        }
-        catch {
-            render({
-                status: "error",
-            });
+        } catch {
+            render({ status: "error" });
+            if (manual) {
+                $("#statusNotice").textContent = "Não foi possível atualizar agora. Confira sua conexão e tente novamente.";
+                $("#statusNotice").classList.add("is-visible");
+            }
+        } finally {
+            checking = false;
+            if (manual) {
+                button.disabled = false;
+                button.classList.remove("is-refreshing");
+                button.innerHTML = `${originalLabel} <i class="fa-solid fa-rotate"></i>`;
+            }
         }
     }
-    $("#checkStatus").addEventListener("click", check);
-    check();
+    $("#checkStatus").addEventListener("click", () => check(true));
+    check(false);
 })();
 

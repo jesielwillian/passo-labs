@@ -1073,8 +1073,10 @@
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(data.error || 'Histórico indisponível');
           const events = data.events || [];
+          const statusPt = {pending:'Pendente', creating:'Em processamento', paid:'Pagamento aprovado', approved:'Pagamento aprovado', processing:'Em preparação', shipped:'Saiu para entrega', delivered:'Entregue', cancelled:'Cancelado', rejected:'Pagamento recusado', error:'Erro no processamento', label_created:'Etiqueta criada', posted:'Postado', in_transit:'Em trânsito', out_for_delivery:'Saiu para entrega', exception:'Ocorrência na entrega', returned:'Devolvido'};
+          const translateEvent = (value) => String(value || 'Atualização logística').replace(/Status do pedido atualizado para ([a-z_]+)/gi, (_, status) => 'Status do pedido atualizado para ' + (statusPt[status.toLowerCase()] || status)).replace(/\b(pending|creating|paid|approved|processing|shipped|delivered|cancelled|rejected|error|label_created|posted|in_transit|out_for_delivery|exception|returned)\b/gi, (status) => statusPt[status.toLowerCase()] || status);
           host.innerHTML = events.length ? events.slice().reverse().map(event =>
-            '<article class="shipment-event"><strong>' + escapeHtml(event.description || event.status || 'Atualização logística') +
+            '<article class="shipment-event"><strong>' + escapeHtml(translateEvent(event.description || event.status)) +
             '</strong><small>' + (event.occurred_at ? new Date(event.occurred_at).toLocaleString('pt-BR') : '') +
             (event.location ? ' · ' + escapeHtml(event.location) : '') + '</small></article>').join('') :
             '<p>Nenhuma movimentação adicional registrada pela loja até o momento.</p>';

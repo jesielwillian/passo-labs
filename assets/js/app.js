@@ -961,5 +961,16 @@
         updateCart();
     })
         .catch(() => { });
+    const requestedProduct = Number(new URLSearchParams(location.search).get("produto"));
+    if (requestedProduct && products.some((product) => product.id === requestedProduct)) {
+        activeFilter = "todos";
+        showAllProducts = true;
+        renderProducts();
+        const card = $(`.product-card[data-id="${requestedProduct}"]`);
+        card?.scrollIntoView({ behavior: "smooth", block: "center" });
+        const activeColor = Number(card?.querySelector("[data-color-index].active")?.dataset.colorIndex || 0);
+        openProductViewer(requestedProduct, activeColor);
+        history.replaceState({}, "", location.pathname + location.hash);
+    }
 })();
 

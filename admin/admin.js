@@ -295,29 +295,18 @@
         ]);
         if (refresh)
             refresh.disabled = false;
-        if (p.error) {
-            console.error(p.error);
-            $("productsTable").innerHTML =
-                `<tr><td colspan="6" class="empty">${escapeHtml(p.error.message)}</td></tr>`;
-        }
-        else
-            products = p.data || [];
-        if (o.error) {
-            console.warn("Orders table may not yet be populated:", o.error.message);
-            orders = [];
-        }
-        else
-            orders = o.data || [];
-        if (m.error) {
-            console.warn("Mensagens ainda não configuradas:", m.error.message);
-            messages = [];
-        }
-        else
-            messages = m.data || [];
-        renderProducts();
-        renderOrders();
-        renderMessages();
-        renderOverview();
+        // Só substitui cada conjunto quando a consulta correspondente teve sucesso.
+        // Em falhas de rede/permissão, preserva os dados que já estavam na tela.
+        if (p.error) console.error("Falha ao atualizar produtos; mantendo os dados anteriores:", p.error);
+        else products = p.data || [];
+        if (o.error) console.warn("Falha ao atualizar pedidos; mantendo os dados anteriores:", o.error.message);
+        else orders = o.data || [];
+        if (m.error) console.warn("Falha ao atualizar mensagens; mantendo os dados anteriores:", m.error.message);
+        else messages = m.data || [];
+        if (!p.error) renderProducts();
+        if (!o.error) renderOrders();
+        if (!m.error) renderMessages();
+        if (!p.error || !o.error) renderOverview();
         await loadDrivers();
         return [p.error, o.error, m.error].filter(Boolean);
     }
@@ -507,8 +496,9 @@
             drivers = result.drivers || [];
         }
         catch (error) {
-            drivers = [];
-            console.warn("Equipe de entregadores:", translateError(error));
+            // Mantém a equipe já carregada se a atualização falhar.
+            console.warn("Equipe de entregadores; mantendo os dados anteriores:", translateError(error));
+            return;
         }
         renderOrders();
         renderDrivers();
