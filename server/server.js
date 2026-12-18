@@ -2285,7 +2285,7 @@ app.post("/api/orders", async (req, res) => {
       );
     const statusCode = error.status || (error.code ? 500 : 400);
     const publicMessage = schemaOutdated
-      ? "O banco está com a estrutura antiga. Execute o arquivo supabase/ajustes-loja-2026.sql no SQL Editor do Supabase e tente novamente."
+      ? "A estrutura da tabela orders está incompleta. Execute supabase/checkout-orders-schema-fix.sql no SQL Editor do Supabase e tente novamente."
       : missingStockRpc
         ? "A função de estoque não está instalada. Execute o arquivo supabase/vercel-production.sql no SQL Editor do Supabase."
         : error.status
