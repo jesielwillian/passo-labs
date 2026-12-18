@@ -408,24 +408,39 @@ async function getPassoClubPointsStartAt() {
 
 async function syncPassoClubPointsForCustomer(user) {
   const pointsStartAt = await getPassoClubPointsStartAt();
-  const { data: approvedOrders, error } = await supabase
+
+  const { data: deliveredOrders, error } = await supabase
     .from("orders")
     .select("id,order_number,items")
     .ilike("customer_email", user.email)
-    .in("status", ["approved", "paid", "shipped", "delivered"])
+    .eq("status", "delivered")
+    .not("delivered_at", "is", null)
     .gte("created_at", pointsStartAt);
+
   if (error) throw error;
-  await upsertPassoClubPoints(user.id, approvedOrders || []);
+
+  await upsertPassoClubPoints(user.id, deliveredOrders || []);
 }
 
 async function awardPassoClubPointForOrder(orderId) {
   const { data: order, error } = await supabase
     .from("orders")
-    .select("id,order_number,items,customer_email,created_at")
+    .select(
+      "id,order_number,items,customer_email,created_at,status,delivered_at",
+    )
     .eq("id", orderId)
     .maybeSingle();
+
   if (error) throw error;
-  if (!order?.customer_email) return;
+
+  if (
+    !order ||
+    order.status !== "delivered" ||
+    !order.delivered_at ||
+    !order.customer_email
+  ) {
+    return;
+  }
 
   // Compras anteriores ao marco de reinício nunca são recontabilizadas,
   // mesmo que um webhook antigo seja processado depois do zeramento.
@@ -488,7 +503,6 @@ async function updateOrderStatus(id, remote) {
     patch.tracking_simulation_started_at = now();
   const { error } = await supabase.from("orders").update(patch).eq("id", id);
   if (error) throw error;
-  if (status === "approved") await awardPassoClubPointForOrder(id);
   return status;
 }
 async function releaseStock(orderId) {
@@ -1000,24 +1014,46 @@ app.delete("/api/admin/drivers/:id", async (req, res) => {
   }
   return res.json({ success: true });
 });
+
 app.get("/api/driver/orders", async (req, res) => {
   const user = await driverFromRequest(req, res);
   if (!user) return;
-  const { data, error } = await supabase
-    .from("orders")
-    .select(
-      "id,order_number,status,delivered_at,customer,items,total_cents,tracking_code,shipped_at,tracking_lat,tracking_lng,tracking_updated_at,tracking_sharing_active,tracking_accuracy",
-    )
-    .eq("assigned_driver_id", user.id)
-    .in("status", ["shipped", "delivered"])
-    .order("shipped_at", { ascending: false })
-    .limit(30);
-  if (error) {
-    console.error("Driver orders:", error.message);
-    return res
-      .status(500)
-      .json({ error: "Não foi possível carregar suas entregas." });
+
+  const columns =
+    "id,order_number,status,delivered_at,customer,items,total_cents,tracking_code,shipped_at,tracking_lat,tracking_lng,tracking_updated_at,tracking_sharing_active,tracking_accuracy";
+
+  const [pendingResult, historyResult] = await Promise.all([
+    supabase
+      .from("orders")
+      .select(columns)
+      .eq("assigned_driver_id", user.id)
+      .eq("status", "shipped")
+      .order("shipped_at", { ascending: false })
+      .limit(100),
+
+    supabase
+      .from("orders")
+      .select(columns)
+      .eq("assigned_driver_id", user.id)
+      .eq("status", "delivered")
+      .not("delivered_at", "is", null)
+      .order("delivered_at", { ascending: false })
+      .limit(30),
+  ]);
+
+  if (pendingResult.error || historyResult.error) {
+    console.error(
+      "Driver orders:",
+      pendingResult.error?.message || historyResult.error?.message,
+    );
+
+    return res.status(500).json({
+      error: "Não foi possível carregar suas entregas.",
+    });
   }
+
+  const data = [...(pendingResult.data || []), ...(historyResult.data || [])];
+
   const formatBrazilianPhone = (value) => {
     let digits = String(value || "").replace(/\D/g, "");
 
@@ -1038,7 +1074,8 @@ app.get("/api/driver/orders", async (req, res) => {
 
     return value || "";
   };
-  const orders = (data || []).map((o) => ({
+
+  const orders = data.map((o) => ({
     id: o.id,
     code:
       o.tracking_code ||
@@ -1066,7 +1103,11 @@ app.get("/api/driver/orders", async (req, res) => {
     trackingUpdatedAt: o.tracking_updated_at,
     hasLocation: o.tracking_lat != null && o.tracking_lng != null,
   }));
-  res.set("Cache-Control", "no-store").json({ driver: user.driver, orders });
+
+  res.set("Cache-Control", "no-store").json({
+    driver: user.driver,
+    orders,
+  });
 });
 app.post("/api/driver/location", async (req, res) => {
   const user = await driverFromRequest(req, res);
@@ -1174,6 +1215,7 @@ app.post("/api/driver/complete", async (req, res) => {
 
     // Se já estiver entregue, retorna a confirmação sem atualizar novamente.
     if (order.status === "delivered" && order.delivered_at) {
+      await awardPassoClubPointForOrder(orderId);
       return res.json({
         success: true,
         alreadyDelivered: true,
@@ -1215,6 +1257,7 @@ app.post("/api/driver/complete", async (req, res) => {
       const latest = await driverOrderForUser(orderId, user.id);
 
       if (latest?.status === "delivered" && latest?.delivered_at) {
+        await awardPassoClubPointForOrder(orderId);
         return res.json({
           success: true,
           alreadyDelivered: true,
@@ -1246,6 +1289,9 @@ app.post("/api/driver/complete", async (req, res) => {
     if (eventResult.error) {
       console.warn("PASSO DELIVERY event (driver):", eventResult.error.message);
     }
+
+    // Credita os pontos PASSO CLUB após confirmar a entrega.
+    await awardPassoClubPointForOrder(orderId);
 
     return res.set("Cache-Control", "no-store").json({
       success: true,
