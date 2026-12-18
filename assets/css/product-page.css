@@ -931,7 +931,13 @@ a:focus-visible {
 
 .pd-accordions details {
   padding-left: 12px;
-  padding-right: 12px
+  padding-right: 12px;
+  border: 1px solid rgba(220, 232, 222, .13);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  overflow: visible;
 }
 
 .pd-main-image {
@@ -1121,48 +1127,5 @@ a:focus-visible {
 
   .pd-main-image img {
     transform-origin: 50% 55%
-  }
-
-  .pd-accordions {
-    display: block;
-    width: 100%;
-    margin-top: 23px;
-    border-top: 1px solid var(--pd-line);
-    border-radius: 0;
-    overflow: visible;
-  }
-
-  .pd-accordions details {
-    position: relative;
-    width: 100%;
-    margin: 0;
-    padding: 14px 12px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: visible;
-  }
-
-  .pd-accordions details::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 0;
-    height: 1px;
-    background: var(--pd-line);
-    pointer-events: none;
-  }
-
-  .pd-accordions summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    cursor: pointer;
-  }
-
-  .pd-accordions details p {
-    margin-bottom: 4px;
   }
 }
