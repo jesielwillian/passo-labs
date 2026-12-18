@@ -351,11 +351,19 @@ function normalizeStatus(order) {
   return "pending";
 }
 function getOrderProductQuantity(order) {
-  if (!Array.isArray(order?.items)) return 1;
-  const quantity = order.items.reduce((total, item) => {
-    const raw = item?.qty ?? item?.quantity ?? item?.quantidade ?? 1;
+  const items = Array.isArray(order?.items)
+    ? order.items
+    : Array.isArray(order?.order_items)
+      ? order.order_items
+      : [];
+  if (!items.length) return 1;
+  const quantity = items.reduce((total, item) => {
+    const raw = item?.qty ?? item?.quantity ?? item?.quantidade ?? item?.count ?? 1;
     const parsed = Number(raw);
-    return total + (Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1);
+    const units = Number.isFinite(parsed) && parsed > 0
+      ? Math.floor(parsed)
+      : 1;
+    return total + units;
   }, 0);
   return Math.max(1, quantity);
 }
@@ -401,7 +409,7 @@ async function syncPassoClubPointsForCustomer(user) {
     .from("orders")
     .select("id,order_number,items")
     .ilike("customer_email", user.email)
-    .in("status", ["approved", "paid"])
+    .in("status", ["approved", "paid", "shipped", "delivered"])
     .gte("created_at", pointsStartAt);
   if (error) throw error;
   await upsertPassoClubPoints(user.id, approvedOrders || []);
@@ -642,7 +650,7 @@ async function driverOrderForUser(orderId, driverId) {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id,status,assigned_driver_id,tracking_code,tracking_sharing_active",
+      "id,status,delivered_at,assigned_driver_id,tracking_code,tracking_sharing_active",
     )
     .eq("id", orderId)
     .eq("assigned_driver_id", driverId)
@@ -956,7 +964,7 @@ app.get("/api/driver/orders", async (req, res) => {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id,order_number,status,customer,items,total_cents,tracking_code,shipped_at,tracking_lat,tracking_lng,tracking_updated_at,tracking_sharing_active,tracking_accuracy",
+      "id,order_number,status,delivered_at,customer,items,total_cents,tracking_code,shipped_at,tracking_lat,tracking_lng,tracking_updated_at,tracking_sharing_active,tracking_accuracy",
     )
     .eq("assigned_driver_id", user.id)
     .in("status", ["shipped", "delivered"])
@@ -984,6 +992,7 @@ app.get("/api/driver/orders", async (req, res) => {
       o.tracking_code ||
       String(o.id).replace(/-/g, "").slice(0, 8).toUpperCase(),
     status: o.status,
+    deliveredAt: o.delivered_at,
     customerName: o.customer?.name || "Cliente",
     city: o.customer?.city || "",
     state: o.customer?.state || "",
@@ -1099,23 +1108,35 @@ app.post("/api/driver/complete", async (req, res) => {
       return res
         .status(403)
         .json({ error: "Pedido não atribuído a esta conta." });
-    if (order.status === "delivered")
+    if (order.status === "delivered" && order.delivered_at)
       return res.json({ success: true, alreadyDelivered: true });
-    if (order.status !== "shipped")
+    if (order.status !== "shipped" && order.status !== "delivered")
       return res
         .status(409)
         .json({ error: "Este pedido ainda não está liberado para finalização da entrega." });
-    const { error } = await supabase
+    const deliveredAt = now();
+    const { data: updatedOrder, error } = await supabase
       .from("orders")
       .update({
         status: "delivered",
-        delivered_at: now(),
+        delivered_at: deliveredAt,
         tracking_sharing_active: false,
-        updated_at: now(),
+        updated_at: deliveredAt,
       })
       .eq("id", orderId)
-      .eq("assigned_driver_id", user.id);
+      .eq("assigned_driver_id", user.id)
+      .in("status", ["shipped", "delivered"])
+      .select("id,status,delivered_at")
+      .maybeSingle();
     if (error) throw error;
+    if (!updatedOrder) {
+      const latest = await driverOrderForUser(orderId, user.id);
+      if (latest?.status === "delivered" && latest?.delivered_at)
+        return res.json({ success: true, alreadyDelivered: true });
+      return res.status(409).json({
+        error: "O pedido não está mais com status 'Enviado'. Atualize a lista e tente novamente.",
+      });
+    }
     const eventResult = await supabase.from("passo_delivery_events").insert({
       order_id: orderId,
       event: "delivered",
