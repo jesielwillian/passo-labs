@@ -506,13 +506,19 @@ button {
 }
 
 .pd-accordions {
-  margin-top: 23px;
-  border-top: 1px solid var(--pd-line)
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: visible;
 }
 
 .pd-accordions details {
+  position: relative;
   border-bottom: 1px solid var(--pd-line);
-  padding: 11px 0
+  box-sizing: border-box;
+}
+
+.pd-accordions details::after {
+  content: none !important;
 }
 
 .pd-accordions summary {
@@ -925,7 +931,7 @@ a:focus-visible {
 }
 
 .pd-accordions {
-  overflow: visible;
+  overflow: hidden;
   border-radius: 14px
 }
 
