@@ -2620,10 +2620,7 @@ app.post("/api/orders", async (req, res) => {
           );
         }
       } catch (releaseError) {
-        console.error(
-          "Reward coupon release error:",
-          releaseError.message,
-        );
+        console.error("Reward coupon release error:", releaseError.message);
       }
     }
     if (reservedOrderId) {
