@@ -11,53 +11,87 @@
   </title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap"
     rel="stylesheet" />
-  
+
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
-  
+
   <link href="assets/css/style.css?v=20261215-shipping-compact" rel="stylesheet" />
   <link href="/favicon.ico?v=4" rel="icon" sizes="any" />
   <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png" />
   <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
   <link href="/assets/css/responsive.css?v=20261214-1" rel="stylesheet" />
-<style id="placeholder-typography-sync">
+  <style id="placeholder-typography-sync">
+    input::placeholder,
+    textarea::placeholder {
+      font: inherit !important;
+      letter-spacing: inherit !important;
+      text-transform: inherit !important;
+      opacity: 1;
+    }
 
+    .checkout-whatsapp-help {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(169, 185, 154, .28);
+      border-radius: 10px;
+      color: #c6d2ba;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition: background .2s, border-color .2s
+    }
 
-input::placeholder,
-textarea::placeholder {
-  font: inherit !important;
-  letter-spacing: inherit !important;
-  text-transform: inherit !important;
-  opacity: 1;
-}
+    .checkout-whatsapp-help:hover {
+      background: rgba(169, 185, 154, .09);
+      border-color: rgba(169, 185, 154, .55)
+    }
 
-  .checkout-whatsapp-help{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;padding:12px 14px;border:1px solid rgba(169,185,154,.28);border-radius:10px;color:#c6d2ba;font-size:12px;font-weight:700;text-align:center;transition:background .2s,border-color .2s}
-  .checkout-whatsapp-help:hover{background:rgba(169,185,154,.09);border-color:rgba(169,185,154,.55)}
-  .checkout-whatsapp-help i{font-size:16px}
-</style>
-<style id="unified-input-font-weight">
+    .checkout-whatsapp-help i {
+      font-size: 16px
+    }
+  </style>
+  <style id="unified-input-font-weight">
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select {
+      font-weight: 500 !important;
+    }
 
+    input::placeholder,
+    textarea::placeholder {
+      font-weight: 500 !important;
+      opacity: 1;
+    }
+  </style>
+  <style id="passo-checkout-interaction-polish">
+    .checkout-field input:focus,
+    .checkout-field select:focus,
+    .checkout-field textarea:focus,
+    .checkout-field .custom-select-trigger:focus-visible {
+      border-color: #9eaa9d !important;
+      box-shadow: 0 0 0 3px rgba(158, 170, 157, .20) !important;
+      outline: none;
+    }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea,
-select {
-  font-weight: 500 !important;
-}
-input::placeholder,
-textarea::placeholder {
-  font-weight: 500 !important;
-  opacity: 1;
-}
+    .checkout-back {
+      background: linear-gradient(135deg, rgba(169, 185, 154, .13), rgba(169, 185, 154, .06));
+      border: 1px solid rgba(169, 185, 154, .28);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 0 16px;
+    }
 
-</style>
-<style id="passo-checkout-interaction-polish">
-  .checkout-field input:focus, .checkout-field select:focus, .checkout-field textarea:focus,
-  .checkout-field .custom-select-trigger:focus-visible { border-color:#9eaa9d !important; box-shadow:0 0 0 3px rgba(158,170,157,.20) !important; outline:none; }
-  .checkout-back { background:linear-gradient(135deg,rgba(169,185,154,.13),rgba(169,185,154,.06)); border:1px solid rgba(169,185,154,.28); border-radius:999px; min-height:40px; padding:0 16px; }
-  .checkout-back:hover { background:rgba(169,185,154,.20); border-color:rgba(169,185,154,.55); color:#f2f5ef; }
-</style>
+    .checkout-back:hover {
+      background: rgba(169, 185, 154, .20);
+      border-color: rgba(169, 185, 154, .55);
+      color: #f2f5ef;
+    }
+  </style>
 </head>
 
 <body class="checkout-page">
@@ -67,7 +101,7 @@ textarea::placeholder {
       &bull; SEU PR&Oacute;XIMO PASSO COME&Ccedil;A AQUI
     </strong>
   </div>
-  
+
   <header class="checkout-header header">
     <div class="container nav">
       <a aria-label="Passo, p&aacute;gina inicial" class="logo" href="home.html">
@@ -75,7 +109,7 @@ textarea::placeholder {
         <span class="logo-word">PASSO</span>
         <span class="logo-dot" aria-hidden="true">.</span>
       </a>
-      
+
       <a class="checkout-back" href="home.html">
         <i class="fa-arrow-left fa-solid">
         </i>
@@ -83,9 +117,9 @@ textarea::placeholder {
       </a>
     </div>
   </header>
-  
+
   <main class="checkout-main">
-    
+
     <div class="checkout-intro" id="checkoutIntro">
       <div class="checkout-eyebrow">
         PASSO CHECKOUT / 01
@@ -102,7 +136,7 @@ textarea::placeholder {
         Informe seus dados para revisar e concluir o pedido.
       </p>
     </div>
-    
+
     <div class="checkout-empty" hidden="" id="checkoutEmpty">
       <i class="fa-bag-shopping fa-solid">
       </i>
@@ -118,13 +152,13 @@ textarea::placeholder {
         </i>
       </a>
     </div>
-    
+
     <div class="checkout-layout" id="checkoutLayout">
-      
+
       <form class="checkout-form" id="checkoutForm">
         <div aria-live="polite" class="checkout-notice" id="checkoutNotice" role="status">
         </div>
-        
+
         <section class="checkout-section">
           <div class="checkout-section-title">
             <span>
@@ -158,7 +192,7 @@ textarea::placeholder {
             </div>
           </div>
         </section>
-        
+
         <section class="checkout-section">
           <div class="checkout-section-title">
             <span>
@@ -335,7 +369,7 @@ textarea::placeholder {
             Valores e prazos estimados para esta simulação; não são uma cotação oficial dos Correios.
           </small>
         </section>
-        
+
         <section class="checkout-section">
           <div class="checkout-section-title">
             <span>
@@ -406,7 +440,7 @@ textarea::placeholder {
           </div>
         </section>
       </form>
-      
+
       <aside aria-label="Resumo do pedido" class="checkout-summary">
         <h2>
           Resumo do pedido
@@ -463,7 +497,8 @@ textarea::placeholder {
           <i class="fa-solid fa-arrow-right">
           </i>
         </button>
-        <a class="checkout-whatsapp-help" id="checkoutWhatsApp" href="https://wa.me/55982444013" target="_blank" rel="noopener noreferrer">
+        <a class="checkout-whatsapp-help" id="checkoutWhatsApp" href="https://wa.me/55982444013" target="_blank"
+          rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           Precisa de ajuda? Envie sua sacola pelo WhatsApp
         </a>
@@ -475,17 +510,17 @@ textarea::placeholder {
       </aside>
     </div>
   </main>
-  
+
   <footer class="checkout-footer">
     &copy;
     <span id="checkoutYear">
     </span>
     PASSO LABS &middot; Move Beyond
   </footer>
-  
+
   <script defer="" src="assets/js/custom-select.js">
   </script>
-  
+
   <script defer="" src="assets/js/checkout.js?v=20261215-telefone-perfil">
   </script>
   <script defer="" src="assets/js/input-masks.js?v=20261215-telefone-perfil"></script>
