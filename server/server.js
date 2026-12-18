@@ -367,12 +367,29 @@ async function upsertPassoClubPoints(userId, approvedOrders) {
   if (error) throw error;
 }
 
+async function getPassoClubPointsStartAt() {
+  const { data, error } = await supabase
+    .from("passo_club_config")
+    .select("points_start_at")
+    .eq("id", 1)
+    .single();
+  if (error) throw error;
+
+  const startAt = Date.parse(data?.points_start_at || "");
+  if (!Number.isFinite(startAt)) {
+    throw new Error("Data inicial do PASSO CLUB inválida.");
+  }
+  return new Date(startAt).toISOString();
+}
+
 async function syncPassoClubPointsForCustomer(user) {
+  const pointsStartAt = await getPassoClubPointsStartAt();
   const { data: approvedOrders, error } = await supabase
     .from("orders")
     .select("id,order_number")
     .ilike("customer_email", user.email)
-    .in("status", ["approved", "paid"]);
+    .in("status", ["approved", "paid"])
+    .gte("created_at", pointsStartAt);
   if (error) throw error;
   await upsertPassoClubPoints(user.id, approvedOrders || []);
 }
@@ -380,11 +397,18 @@ async function syncPassoClubPointsForCustomer(user) {
 async function awardPassoClubPointForOrder(orderId) {
   const { data: order, error } = await supabase
     .from("orders")
-    .select("id,order_number,customer_email")
+    .select("id,order_number,customer_email,created_at")
     .eq("id", orderId)
     .maybeSingle();
   if (error) throw error;
   if (!order?.customer_email) return;
+
+  // Compras anteriores ao marco de reinício nunca são recontabilizadas,
+  // mesmo que um webhook antigo seja processado depois do zeramento.
+  const pointsStartAt = await getPassoClubPointsStartAt();
+  if (!order.created_at || Date.parse(order.created_at) < Date.parse(pointsStartAt)) {
+    return;
+  }
 
   const targetEmail = String(order.customer_email).trim().toLowerCase();
   let matched = null;
