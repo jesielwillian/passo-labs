@@ -32,6 +32,11 @@
       box-sizing: border-box
     }
 
+    /* Respeita o atributo hidden mesmo quando um componente define display:grid. */
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       background: radial-gradient(ellipse at 80% 0%, #1b3a2655, transparent 35%), var(--bg);
       color: var(--text);
@@ -476,8 +481,11 @@
     .timeline:after {
       background: linear-gradient(90deg, #8ca900, var(--lime));
       box-shadow: 0 0 12px #A9B99A50;
-      transition: width .45s ease;
-      width: calc((100% - 32px)*var(--progress))
+      right: calc(12px + 4px);
+      transform: scaleX(var(--progress));
+      transform-origin: left center;
+      transition: transform .45s ease;
+      width: auto
     }
 
     .timeline .step {
@@ -536,10 +544,6 @@
       .timeline:after {
         left: 8px;
         right: 8px
-      }
-
-      .timeline:after {
-        width: calc((100% - 16px)*var(--progress))
       }
 
       .timeline .step {
