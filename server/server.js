@@ -485,12 +485,23 @@ async function resolveOrderIdentifier(identifier) {
   return typeof data === "string" && isUuid(data) ? data : null;
 }
 async function customerFromRequest(req, res) {
-  const token = String(req.get("authorization") || "").replace(
-    /^Bearer\s+/i,
-    "",
-  );
+  // Aceita somente um token Bearer JWT bem formado. Também normaliza clientes
+  // antigos que enviaram o prefixo "Bearer" duplicado, sem registrar o token.
+  let authorization = String(req.get("authorization") || "").trim();
+  authorization = authorization.replace(/^(?:Bearer\s+)+/i, "").trim();
+  const token = authorization;
+  const jwtParts = token.split(".");
+  const validJwtShape =
+    jwtParts.length === 3 && jwtParts.every((part) => /^[A-Za-z0-9_-]+$/.test(part));
   if (!token || !supabase) {
     res.status(401).json({ error: "Faça login para acessar sua conta." });
+    return null;
+  }
+  if (!validJwtShape) {
+    res.status(401).json({
+      error: "Sua sessão do entregador está inválida. Entre novamente no portal.",
+      code: "INVALID_SESSION_TOKEN",
+    });
     return null;
   }
   const { data, error } = await supabase.auth.getUser(token);

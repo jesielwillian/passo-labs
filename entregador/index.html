@@ -1092,8 +1092,33 @@ textarea::placeholder {
       };
       function toast(msg, bad = false) {const el = $('toast'); el.textContent = msg; el.classList.toggle('bad', bad); el.hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => el.hidden = true, 5000)}
       function showLogin(recovery = false) {$('loginView').hidden = false; $('dashboardView').hidden = true; $('loginFields').hidden = recovery; $('recoveryFields').hidden = !recovery; $('formTitle').textContent = recovery ? 'Crie uma nova senha' : 'Acesso do entregador'; $('formSubtitle').textContent = recovery ? 'Defina sua nova senha para voltar à área de entregas.' : 'Use o e-mail e a senha cadastrados pela equipe PASSO LABS.'; $('authMessage').textContent = ''}
-      function authHeaders() {return sb.auth.getSession().then(({data}) => ({Authorization: `Bearer ${data.session?.access_token || ''}`, 'Content-Type': 'application/json'}))}
-      async function api(path, options = {}) {const headers = await authHeaders(); const res = await fetch(path, {...options, headers: {...headers, ...options.headers}, cache: 'no-store'}); const data = await res.json().catch(() => ({})); if (!res.ok) throw new Error(data.error || 'Não foi possível concluir a operação.'); return data}
+      async function authHeaders(forceRefresh = false) {
+        let result = forceRefresh ? await sb.auth.refreshSession() : await sb.auth.getSession();
+        if (result.error) throw result.error;
+        let token = result.data?.session?.access_token || '';
+        const validJwt = value => value.split('.').length === 3 && value.split('.').every(part => /^[A-Za-z0-9_-]+$/.test(part));
+        if (!validJwt(token) && !forceRefresh) {
+          result = await sb.auth.refreshSession();
+          if (result.error) throw result.error;
+          token = result.data?.session?.access_token || '';
+        }
+        if (!validJwt(token)) throw new Error('Sua sessão expirou ou está inválida. Entre novamente no portal do entregador.');
+        return {Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'};
+      }
+      async function api(path, options = {}) {
+        let headers = await authHeaders();
+        let res = await fetch(path, {...options, headers: {...headers, ...options.headers}, cache: 'no-store'});
+        // Recupera uma sessão expirada/inconsistente uma única vez antes de pedir novo login.
+        if (res.status === 401) {
+          try {
+            headers = await authHeaders(true);
+            res = await fetch(path, {...options, headers: {...headers, ...options.headers}, cache: 'no-store'});
+          } catch (_) { /* mantém a resposta 401 original */ }
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
+        return data;
+      }
       async function verifyDriver() {try {const data = await api('/api/driver/orders'); driver = data.driver; $('driverName').textContent = driver.display_name || driver.email.split('@')[0]; $('loginView').hidden = true; $('dashboardView').hidden = false; await loadOrders(); if (poll) clearInterval(poll); poll = setInterval(() => loadOrders().catch(() => { }), 15000)} catch (error) {await sb.auth.signOut(); showLogin(); $('authMessage').textContent = translateError(error, 'Não foi possível validar seu acesso.')} }
       async function loadOrders() {const data = await api('/api/driver/orders'); orders = data.orders || []; $('activeCount').textContent = orders.filter(o => o.status === 'shipped').length; $('gpsCount').textContent = orders.filter(o => o.trackingSharingActive).length; $('syncTime').textContent = new Intl.DateTimeFormat('pt-BR', {hour: '2-digit', minute: '2-digit'}).format(new Date()); renderOrders()}
       function renderOrders() {const grid = $('ordersGrid'); if (!orders.length) {grid.innerHTML = '<div class="empty"><i class="fa-solid fa-route"></i><strong>Nenhuma entrega atribuída</strong><p>Quando a loja atribuir um pedido ao seu perfil e marcar como enviado, ele aparecerá aqui.</p></div>'; return } grid.innerHTML = orders.map(o => {const delivered = o.status === 'delivered'; const gps = o.trackingSharingActive; const local = watches.has(o.id); const addr = o.deliveryAddress || {}; const fullAddress = [[addr.address, addr.number].filter(Boolean).join(', '), addr.complement, addr.neighborhood, [addr.city, addr.state].filter(Boolean).join(' / '), addr.cep ? 'CEP ' + addr.cep : ''].filter(Boolean).join(' · '); const navUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddress); return `<article class="order"><div class="order-head"><div><span class="eyebrow">PEDIDO / ${escapeHtml(o.code)}</span><div class="code">#${escapeHtml(o.code)}</div></div><span class="pill">${delivered ? 'Entregue' : local ? 'GPS neste aparelho' : gps ? 'GPS ativo' : 'Saiu para entrega'}</span></div><div class="customer">${escapeHtml(o.customerName)}</div><div class="meta">${escapeHtml(fullAddress || [o.city, o.state].filter(Boolean).join(' / ') || 'Endereço não informado')} · ${o.itemCount} item(ns)${o.phone ? ' · ' + escapeHtml(o.phone) : ''}</div>${fullAddress ? `<p style="margin:10px 0 0"><a href="${navUrl}" target="_blank" rel="noopener" style="color:var(--lime);font-size:10px;font-weight:800"><i class="fa-solid fa-diamond-turn-right"></i> Abrir rota no mapa</a></p>` : ''}<div class="gps-state ${gps ? 'active' : ''}"><i class="fa-solid ${gps ? 'fa-location-dot' : 'fa-location-crosshairs'}"></i><span>${delivered ? 'Entrega finalizada' : local ? 'Este aparelho está compartilhando sua localização.' : gps ? 'O banco recebeu GPS anteriormente. Toque em retomar para continuar.' : 'Ative o GPS para o cliente acompanhar seu trajeto.'}</span></div><div class="order-actions">${!delivered ? `<button class="primary" data-start-gps="${o.id}" ${local ? 'hidden' : ''}><i class="fa-solid fa-location-arrow"></i> ${gps ? 'Retomar GPS' : 'Ativar GPS e iniciar'}</button><button class="stop" data-stop-gps="${o.id}" ${!local && !gps ? 'hidden' : ''}><i class="fa-solid fa-pause"></i> Pausar GPS</button><button class="secondary" data-complete="${o.id}"><i class="fa-solid fa-check"></i> Finalizar entrega</button>` : '<button class="secondary" disabled>Entrega concluída</button>'}</div></article>`}).join('')}
