@@ -3263,7 +3263,7 @@ a:focus-visible {
 
   .product-grid {
     gap: 22px 11px;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
   }
 
   .product-image {
