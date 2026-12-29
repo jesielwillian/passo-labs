@@ -588,6 +588,7 @@ img {
 .product-name-row {
   align-items: flex-start;
   display: flex;
+  flex-direction: column;
   gap: 8px;
   justify-content: flex-start;
   margin: 7px 0;
@@ -4909,7 +4910,7 @@ a:focus-visible {
 
   .product-name-row .rating.rating-trigger {
     align-self: flex-start;
-    gap: 14px !important;
+    gap: 5px !important;
     margin-left: 0;
   }
 
