@@ -4846,7 +4846,7 @@ a:focus-visible {
 .product-name-row .rating.rating-trigger {
   -webkit-appearance: none;
   align-items: center;
-  align-self: flex-end;
+  align-self: flex-start;
   appearance: none;
   background: transparent;
   border: 0;
