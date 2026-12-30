@@ -3100,3 +3100,47 @@ input:disabled {
     text-align: left;
   }
 }
+
+/* Correção definitiva: avaliação começa na margem esquerda do painel no desktop */
+@media screen and (min-width: 761px) {
+  .product-viewer-panel .viewer-editorial-body .viewer-details > .viewer-rating-card,
+  .product-viewer-panel .viewer-details .viewer-rating-card {
+    display: block !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    float: none !important;
+    position: relative !important;
+    inset-inline: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 18px 0 !important;
+    text-align: left !important;
+  }
+
+  .product-viewer-panel .viewer-details .viewer-rating-card,
+  .product-viewer-panel .viewer-details .viewer-rating-card * {
+    text-align: left !important;
+  }
+
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-rating-top,
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-rating-main {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-rating-score {
+    margin-left: auto !important;
+  }
+
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-rating-editor,
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-reviews-list,
+  .product-viewer-panel .viewer-details .viewer-rating-card .viewer-rating-foot {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
