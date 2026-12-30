@@ -4326,3 +4326,43 @@ body .field textarea:focus {
   font-weight: 500;
   outline: none;
 }
+/* Ajustes mobile: catálogo em coluna única e ação Editar sempre legível. */
+@media (max-width: 680px) {
+  #productsView .product-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #productsView .product-card-actions [data-edit] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  #productsView .product-card-actions [data-edit] i {
+    display: inline-block !important;
+  }
+
+  #productsView .product-card-actions [data-edit] {
+    font-size: 12px !important;
+  }
+
+  #adminRoot input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  #adminRoot select,
+  #adminRoot textarea,
+  body.admin-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body.admin-page select,
+  body.admin-page textarea {
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body select,
+  body textarea {
+    font-size: 11px !important;
+  }
+}
