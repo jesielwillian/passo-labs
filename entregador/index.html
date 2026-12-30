@@ -905,6 +905,21 @@
       opacity: 1;
     }
   </style>
+  <style id="mobile-driver-input-font-size">
+    @media screen and (max-width: 720px) {
+
+      body .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      body .field textarea,
+      body .field select {
+        font-size: 11px !important;
+      }
+
+      body .field input::placeholder,
+      body .field textarea::placeholder {
+        font-size: 11px !important;
+      }
+    }
+  </style>
   <style id="passo-driver-interaction-polish">
     .field input:focus {
       border-color: #9eaa9d !important;

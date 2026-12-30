@@ -3069,8 +3069,10 @@ input:disabled {
     transition: none;
   }
 }
+
 /* Padronização tipográfica dos campos em telas mobile. */
 @media (max-width: 767px) {
+
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea,
