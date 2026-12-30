@@ -4856,7 +4856,7 @@ a:focus-visible {
   display: inline-flex;
   flex: 0 0 auto;
   flex-wrap: nowrap;
-  margin-left: auto;
+  margin-left: 0;
   padding: 3px 0;
   text-align: left;
   white-space: nowrap;
