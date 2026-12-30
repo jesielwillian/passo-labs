@@ -4326,7 +4326,6 @@ body .field textarea:focus {
   font-weight: 500;
   outline: none;
 }
-
 /* Ajustes mobile: catálogo em coluna única e ação Editar sempre legível. */
 @media (max-width: 680px) {
   #productsView .product-cards {
@@ -4361,7 +4360,6 @@ body .field textarea:focus {
 }
 
 @media (max-width: 767px) {
-
   body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   body select,
   body textarea {
