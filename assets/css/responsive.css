@@ -3069,3 +3069,34 @@ input:disabled {
     transition: none;
   }
 }
+/* Avaliações alinhadas à esquerda no desktop */
+@media (min-width: 701px) {
+  .viewer-details > .viewer-rating-card,
+  .viewer-details .viewer-rating-card {
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .viewer-details .viewer-rating-top,
+  .viewer-details .viewer-rating-main {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .viewer-details .viewer-rating-main {
+    align-items: flex-start;
+  }
+
+  .viewer-details .viewer-rating-main > #viewerRatingStars,
+  .viewer-details .viewer-rating-main > #viewerRatingHint,
+  .viewer-details .viewer-review-edit,
+  .viewer-details .viewer-rating-editor,
+  .viewer-details .viewer-reviews-list,
+  .viewer-details .viewer-rating-foot {
+    margin-left: 0;
+    text-align: left;
+  }
+}
