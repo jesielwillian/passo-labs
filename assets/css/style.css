@@ -8939,6 +8939,7 @@ select:-webkit-autofill:focus {
 
 .search-top .search-clear i {
   font-size: 18px;
+  margin-left: 20px;
 }
 
 .search-top #searchClose i {
@@ -9016,6 +9017,10 @@ select:-webkit-autofill:focus {
 .search-top:focus-within {
   border-color: #557a35 !important;
   box-shadow: none !important;
+}
+
+.search-top .search-input-wrap input {
+  font-size: 17px !important;
 }
 
 .search-top .search-input-wrap,
