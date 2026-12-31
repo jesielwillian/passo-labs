@@ -249,16 +249,42 @@
   padding: 25px;
 }
 
-.career-card .big-icon,
-.contact-card .big-icon {
-  background: #eef2e9;
+.career-card .big-icon {
+  align-items: center;
+  background: rgba(153, 237, 37, 0.10);
+  border: 1px solid rgba(153, 237, 37, 0.34);
   border-radius: 14px;
-  color: #506246;
+  box-shadow: 0 0 18px rgba(153, 237, 37, 0.07);
+  color: #99ed25;
   display: grid;
   height: 46px;
   margin-bottom: 20px;
   place-items: center;
   width: 46px;
+}
+
+.career-card .big-icon i {
+  color: inherit;
+  font-size: 18px;
+}
+
+.contact-card .big-icon {
+  align-items: center;
+  background: rgba(153, 237, 37, 0.10);
+  border: 1px solid rgba(153, 237, 37, 0.34);
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(153, 237, 37, 0.07);
+  color: #99ed25;
+  display: grid;
+  height: 46px;
+  margin-bottom: 20px;
+  place-items: center;
+  width: 46px;
+}
+
+.contact-card .big-icon i {
+  color: inherit;
+  font-size: 18px;
 }
 
 .career-card h3,

@@ -4191,7 +4191,7 @@ textarea::placeholder {
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(:disabled):not([aria-disabled="true"]):hover {
+:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(.custom-select-trigger):not(:disabled):not([aria-disabled="true"]):hover {
   box-shadow: 0 7px 18px rgba(18, 38, 29, .12);
   transform: translateY(-2px);
 }

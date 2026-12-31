@@ -8398,7 +8398,7 @@ textarea::placeholder {
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(:disabled):not([aria-disabled="true"]):hover {
+:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(.custom-select-trigger):not(:disabled):not([aria-disabled="true"]):hover {
   box-shadow: 0 7px 18px rgba(18, 38, 29, .12);
   transform: translateY(-2px);
 }
@@ -8601,7 +8601,7 @@ select:-webkit-autofill:focus {
     border-color .18s ease, color .18s ease, opacity .18s ease !important;
 }
 
-:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(:disabled):not([aria-disabled="true"]):hover {
+:where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(.custom-select-trigger):not(:disabled):not([aria-disabled="true"]):hover {
   filter: none !important;
 }
 
@@ -9033,4 +9033,247 @@ select:-webkit-autofill:focus {
   border-radius: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
+}
+
+/* =========================================================
+   CARRINHO — identidade visual PASSO LABS
+   ========================================================= */
+.cart-drawer {
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  box-shadow: -24px 0 70px rgba(0, 0, 0, .38);
+  color: var(--ink);
+}
+
+.drawer-head {
+  background: linear-gradient(135deg, #151b14 0%, #0d120e 100%);
+  border-bottom: 1px solid var(--line);
+  min-height: 82px;
+  padding: 22px 24px;
+}
+
+.drawer-head h3 {
+  align-items: baseline;
+  color: var(--ink);
+  display: flex;
+  gap: 9px;
+}
+
+.drawer-head h3 span {
+  color: var(--lime);
+  font: 600 12px var(--font);
+  letter-spacing: .02em;
+}
+
+.drawer-head .icon-btn {
+  background: #20291d;
+  border: 1px solid #3a4a31;
+  color: var(--ink);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.drawer-head .icon-btn:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--passo-sage-ink);
+}
+
+.drawer-body {
+  background: radial-gradient(ellipse at top right, rgba(153, 237, 37, .055), transparent 48%), var(--paper);
+  padding: 12px 24px 24px;
+  scrollbar-color: #405333 #101510;
+  scrollbar-width: thin;
+}
+
+.empty-cart {
+  align-content: center;
+  display: grid;
+  justify-items: center;
+  min-height: 300px;
+  padding: 48px 18px;
+}
+
+.empty-cart i {
+  align-items: center;
+  background: rgba(153, 237, 37, .09);
+  border: 1px solid rgba(153, 237, 37, .22);
+  border-radius: 22px;
+  color: var(--lime);
+  display: flex;
+  font-size: 30px;
+  height: 76px;
+  justify-content: center;
+  margin-bottom: 22px;
+  width: 76px;
+}
+
+.empty-cart h4 {
+  color: var(--ink);
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.empty-cart p {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 245px;
+}
+
+.cart-item {
+  align-items: center;
+  border: 1px solid #273126;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #151b14, #0e130f);
+  gap: 13px;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  margin: 12px 0;
+  padding: 13px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.cart-item:hover {
+  border-color: #536b3b;
+  transform: translateY(-1px);
+}
+
+.cart-item img {
+  background: #20291d;
+  border: 1px solid #34432b;
+  border-radius: 13px;
+  height: 76px;
+  padding: 6px;
+  width: 76px;
+}
+
+.cart-item h4 {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 5px;
+}
+
+.cart-item small {
+  color: #a8b3a2;
+  display: block;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.cart-item .price {
+  color: var(--lime);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.qty-controls {
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.qty-controls button {
+  background: #20291d;
+  border: 1px solid #435536;
+  color: var(--ink);
+  font-size: 15px;
+  height: 27px;
+  transition: background .2s ease, color .2s ease;
+  width: 27px;
+}
+
+.qty-controls button:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #10170d;
+}
+
+.qty-controls span {
+  color: var(--ink);
+  font-size: 12px;
+  min-width: 12px;
+  text-align: center;
+}
+
+.remove-item {
+  background: rgba(255, 117, 98, .07);
+  border-color: rgba(255, 117, 98, .18);
+  color: #ff8d7c;
+  height: 32px;
+  width: 32px;
+}
+
+.remove-item:hover {
+  background: rgba(255, 117, 98, .16);
+  border-color: rgba(255, 117, 98, .4);
+  color: #ffad9f;
+}
+
+.drawer-foot {
+  background: #111710;
+  border-top: 1px solid #34402f;
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, .18);
+  padding: 20px 24px max(22px, env(safe-area-inset-bottom));
+}
+
+.subtotal {
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.subtotal strong {
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -.04em;
+}
+
+.shipping-note {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 17px;
+}
+
+.drawer-foot .btn {
+  align-items: center;
+  background: var(--lime);
+  border: 1px solid var(--lime);
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(153, 237, 37, .13);
+  color: #10170d;
+  display: flex;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 52px;
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.drawer-foot .btn:hover {
+  background: #b8fa55;
+  box-shadow: 0 10px 28px rgba(153, 237, 37, .22);
+  color: #10170d;
+  transform: translateY(-1px);
+}
+
+.drawer-foot .btn i {
+  margin-left: 9px;
+}
+
+.drawer-foot .secure-note {
+  color: #899685;
+  font-size: 10px;
+  margin-top: 14px;
+}
+
+.drawer-foot .secure-note i {
+  color: var(--lime);
+  margin-right: 4px;
+}
+
+@media (max-width: 480px) {
+  .drawer-head { min-height: 72px; padding: 18px 19px; }
+  .drawer-body { padding: 8px 16px 20px; }
+  .cart-item { gap: 10px; grid-template-columns: 66px minmax(0, 1fr) auto; padding: 10px; }
+  .cart-item img { height: 66px; width: 66px; }
+  .drawer-foot { padding-left: 19px; padding-right: 19px; }
 }
