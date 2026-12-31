@@ -32,9 +32,9 @@ test('cards da vitrine apontam para a página individual do produto', () => {
 });
 
 
-test('página de produto usa paleta sálvia e dimensões compactas', () => {
-  assert.match(css, /--pd-accent:#A9B99A/);
-  assert.match(css, /height:clamp\(300px,49vw,425px\)/);
+test('página de produto usa a paleta atual e dimensões compactas', () => {
+  assert.match(css, /--pd-accent:\s*#99ed25/i);
+  assert.match(css, /height:\s*clamp\(300px,\s*49vw,\s*425px\)/);
   assert.match(css, /@keyframes shoe-float/);
   assert.match(css, /rotate\(-5deg\)/);
   assert.match(css, /pd-orbit/);

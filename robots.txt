@@ -3,4 +3,5 @@ Allow: /
 Disallow: /admin/
 Disallow: /entregador/
 Disallow: /api/
-Sitemap: /sitemap.xml
+
+Sitemap: https://passo-labs.vercel.app/sitemap.xml

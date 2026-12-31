@@ -8892,7 +8892,33 @@ select:-webkit-autofill:focus {
   color: var(--lime);
 }
 
+.search-input-wrap {
+  align-items: center;
+  border: 1px solid #344b36;
+  border-radius: 15px;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 12px 0 15px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.search-input-wrap:focus-within {
+  border-color: #557a35;
+  box-shadow: 0 0 0 3px rgba(153, 237, 37, .08);
+}
+
+.search-top .search-input-wrap input {
+  border: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 0;
+}
+
 .search-top .search-clear {
+  color: #b8c6ae;
+  flex: 0 0 28px;
+  height: 30px;
   opacity: 0;
   pointer-events: none;
   transform: scale(.85);
@@ -8902,6 +8928,11 @@ select:-webkit-autofill:focus {
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);
+}
+
+.search-top .search-clear:hover,
+.search-top .search-clear:focus-visible {
+  color: var(--lime);
 }
 
 .search-top .search-clear i {
