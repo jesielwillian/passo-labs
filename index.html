@@ -724,8 +724,11 @@ textarea::placeholder {
                     <i class="fa-magnifying-glass fa-solid">
                     </i>
                     <input autocomplete="off" id="searchInput" placeholder="Busque seu pr&oacute;ximo t&ecirc;nis..."
-                         type="search" />
-                    <button aria-label="Fechar busca" id="searchClose">
+                         type="text" />
+                    <button aria-label="Limpar busca" class="search-clear" id="searchClear" type="button" title="Limpar busca">
+                         <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+                    </button>
+                    <button aria-label="Fechar busca" id="searchClose" type="button">
                          <i class="fa-solid fa-xmark">
                          </i>
                     </button>

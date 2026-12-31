@@ -593,10 +593,19 @@
     document.body.classList.add("locked");
     setTimeout(() => $("#searchInput").focus(), 50);
     renderSearch("");
+    updateSearchClear();
   }
   function closeSearch() {
     $("#searchModal").classList.remove("active");
     document.body.classList.remove("locked");
+  }
+  function updateSearchClear() {
+    const clearButton = $("#searchClear");
+    if (!clearButton) return;
+    const hasValue = Boolean($("#searchInput").value);
+    clearButton.classList.toggle("is-visible", hasValue);
+    clearButton.tabIndex = hasValue ? 0 : -1;
+    clearButton.setAttribute("aria-hidden", String(!hasValue));
   }
   function renderSearch(q) {
     const term = q.trim().toLocaleLowerCase("pt-BR");
@@ -1017,9 +1026,17 @@
   });
   $("#searchOpen").addEventListener("click", openSearch);
   $("#searchClose").addEventListener("click", closeSearch);
-  $("#searchInput").addEventListener("input", (e) =>
-    renderSearch(e.target.value),
-  );
+  $("#searchInput").addEventListener("input", (e) => {
+    renderSearch(e.target.value);
+    updateSearchClear();
+  });
+  $("#searchClear").addEventListener("click", () => {
+    const input = $("#searchInput");
+    input.value = "";
+    renderSearch("");
+    updateSearchClear();
+    input.focus();
+  });
   $("#searchResults").addEventListener("click", (e) => {
     const result = e.target.closest("[data-search-product]");
     if (!result) return;

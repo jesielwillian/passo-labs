@@ -1201,7 +1201,7 @@ img {
   background: transparent;
   border: 0;
   flex: 1;
-  font: 600 clamp(20px, 4vw, 30px) var(--display);
+  font: 600 clamp(16px, 3vw, 24px) var(--display);
   min-width: 0;
   outline: 0;
 }
@@ -8867,4 +8867,108 @@ select:-webkit-autofill:focus {
 #favoritesJump.favorites-trigger.has-favorites:hover > i,
 #favoritesJump.favorites-trigger.has-favorites:focus-visible > i {
   color: #b8fa55 !important;
+}
+
+
+/* Busca: controles e resultados alinhados à paleta escura da PASSO LABS */
+.search-top {
+  border-bottom: 2px solid var(--lime);
+  gap: 13px;
+}
+
+.search-top > button {
+  align-items: center;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 30px;
+  height: 34px;
+  justify-content: center;
+  transition: color .2s ease, opacity .2s ease, transform .2s ease;
+}
+
+.search-top > button:hover,
+.search-top > button:focus-visible {
+  color: var(--lime);
+}
+
+.search-top .search-clear {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.85);
+}
+
+.search-top .search-clear.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.search-top .search-clear i {
+  font-size: 18px;
+}
+
+.search-top #searchClose i {
+  font-size: 21px;
+}
+
+.search-results {
+  gap: 9px;
+  max-height: min(56vh, 480px);
+  overflow-y: auto;
+  padding: 1px 2px 4px 0;
+  scrollbar-color: #344b36 transparent;
+}
+
+.search-result {
+  background: linear-gradient(110deg, #101a14 0%, #142219 100%);
+  border: 1px solid #263b2b;
+  border-radius: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 66px;
+  padding: 10px 12px;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  width: 100%;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: linear-gradient(110deg, #17271b 0%, #1b2d20 100%);
+  border-color: #557a35;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.search-result img {
+  background: radial-gradient(circle at 50% 35%, #294234 0%, #14231a 72%);
+  border: 1px solid #304b37;
+  box-shadow: 0 4px 12px #0005;
+}
+
+.search-result strong {
+  color: #f1f5ec;
+}
+
+.search-result small {
+  color: #a9b99f;
+}
+
+.search-result .price {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.search-hint {
+  color: #9ba99a;
+}
+
+@media (max-width: 600px) {
+  .search-modal {
+    padding: 10vh 18px 24px;
+  }
+
+  .search-result {
+    min-height: 62px;
+  }
 }
