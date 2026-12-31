@@ -8806,17 +8806,47 @@ select:-webkit-autofill:focus {
   color: #ffffff;
 }
 
-/* Favoritos no cabeçalho: manter o hover verde também quando há itens salvos. */
+
+/* Correção final: favorito do cabeçalho e área clicável do botão de sacola. */
+.favorites-trigger.has-favorites {
+  color: #b8fa55;
+}
+
+.favorites-trigger.has-favorites > i {
+  color: #b8fa55;
+}
+
 .favorites-trigger.has-favorites:hover,
-.favorites-trigger.has-favorites:focus-visible,
-.favorites-trigger.has-favorites.icon-btn:hover,
-.favorites-trigger.has-favorites.icon-btn:focus-visible {
-  background: #68c900;
-  border-color: #68c900;
-  color: #102014;
+.favorites-trigger.has-favorites:focus-visible {
+  background: #b8fa55;
+  border-color: #b8fa55;
+  color: #173321;
 }
 
 .favorites-trigger.has-favorites:hover > i,
 .favorites-trigger.has-favorites:focus-visible > i {
+  color: #173321;
+}
+
+/* O botão inteiro recebe o hover e permanece interativo durante a transição. */
+.product-card .quick-add {
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.product-card:hover .quick-add,
+.product-card:focus-within .quick-add,
+.product-image:hover .quick-add,
+.product-card .quick-add:hover,
+.product-card .quick-add:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.product-card .quick-add:hover,
+.product-card .quick-add:focus-visible {
+  background: #b8fa55;
+  border-color: #b8fa55;
   color: #102014;
 }
