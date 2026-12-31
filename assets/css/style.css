@@ -8755,3 +8755,53 @@ select:-webkit-autofill:focus {
   box-shadow: 0 0 0 3px rgba(153, 237, 37, .13) !important;
   outline: none;
 }
+
+/* Favoritos: estados com contraste consistente no catálogo e no cabeçalho. */
+.favorites-trigger,
+.favorites-trigger.icon-btn {
+  background: #14251a;
+  border-color: #42613d;
+  color: #b8fa55;
+}
+
+.favorites-trigger:hover,
+.favorites-trigger:focus-visible,
+.favorites-trigger.icon-btn:hover,
+.favorites-trigger.icon-btn:focus-visible {
+  background: #29452b;
+  border-color: #8edb48;
+  color: #d5ff9b;
+}
+
+.favorites-trigger.has-favorites,
+.favorites-trigger.has-favorites > i,
+.favorites-trigger:hover > i {
+  color: #d5ff9b;
+}
+
+.favorites-count {
+  background: #ffb547;
+  border-color: #14251a;
+  color: #172014;
+  box-shadow: 0 0 0 1px #ffb54755;
+}
+
+.favorite-btn {
+  background: #173321;
+  border: 1px solid #527a43;
+  color: #b8fa55;
+}
+
+.favorite-btn:hover,
+.favorite-btn:focus-visible {
+  background: #b8fa55;
+  border-color: #b8fa55;
+  color: #102014;
+}
+
+.favorite-btn.active,
+.favorite-btn.active:hover {
+  background: #ff8a65;
+  border-color: #ff8a65;
+  color: #25130e;
+}

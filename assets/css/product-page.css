@@ -1137,3 +1137,24 @@ a:focus-visible {
     transform-origin: 50% 55%
   }
 }
+/* Favorito da página de produto: contraste claro entre repouso e seleção. */
+.pd-favorite {
+  background: #173321;
+  border-color: #527a43;
+  color: #b8fa55;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.pd-favorite:hover,
+.pd-favorite:focus-visible {
+  background: #b8fa55;
+  border-color: #b8fa55;
+  color: #102014;
+}
+
+.pd-favorite.active,
+.pd-favorite.active:hover {
+  background: #ff8a65;
+  border-color: #ff8a65;
+  color: #25130e;
+}
