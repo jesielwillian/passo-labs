@@ -2231,6 +2231,19 @@ a:focus-visible {
   display: none;
 }
 
+/* Botão de favoritos: superfície verde integrada à identidade visual. */
+.favorites-trigger {
+  background: #20351d;
+  border-color: #526b3d;
+  color: #b8fa55;
+}
+
+.favorites-trigger:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #090c0a;
+}
+
 .favorites-trigger.has-favorites {
   color: var(--orange);
 }
