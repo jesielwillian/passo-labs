@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1, viewport-fit=cover" name="viewport" />
-  <meta content="#07100f" name="theme-color" />
+  <meta content="#090c0a" name="theme-color" />
   <meta content="Portal seguro de entregadores PASSO LABS." name="description" />
   <title>
     &Aacute;rea do entregador &middot; PASSO LABS
@@ -17,15 +17,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --amber: #ffc66e;
-      --bg: #07100f;
-      --lime: #A9B99A;
-      --line: #294536;
-      --muted: #91a69a;
-      --panel: #0d1b15;
-      --panel2: #11231a;
+      --amber: #b8fa55;
+      --bg: #090c0a;
+      --lime: #99ed25;
+      --line: #34402f;
+      --muted: #a8b3a2;
+      --panel: #151915;
+      --panel2: #1b2119;
       --red: #ff7777;
-      --text: #eff7f1;
+      --text: #f3f7ef;
       color-scheme: dark;
       font-family: 'Quicksand', sans-serif
     }
@@ -35,7 +35,7 @@
     }
 
     body {
-      background: radial-gradient(ellipse at 80% 0%, #1c392655, transparent 38%), var(--bg);
+      background: radial-gradient(ellipse at 80% 0%, #15191555, transparent 38%), var(--bg);
       color: var(--text);
       margin: 0;
       min-height: 100vh;
@@ -77,7 +77,7 @@
     .mark {
       background: var(--lime);
       border-radius: 12px 12px 12px 4px;
-      color: #07100f;
+      color: #090c0a;
       display: grid;
       height: 36px;
       place-items: center;
@@ -99,7 +99,7 @@
     }
 
     .login-card {
-      background: linear-gradient(135deg, #12251b, #0b1712 70%);
+      background: linear-gradient(135deg, #1b2119, #111511 70%);
       border: 1px solid var(--line);
       border-radius: 28px;
       box-shadow: 0 30px 100px #0006;
@@ -110,7 +110,7 @@
     }
 
     .login-art {
-      background: radial-gradient(circle at 90% 70%, #A9B99A20, transparent 36%), linear-gradient(145deg, #182f21, #0d1b15);
+      background: radial-gradient(circle at 90% 70%, #99ed2520, transparent 36%), linear-gradient(145deg, #1b2119, #151915);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -147,7 +147,7 @@
 
     .art-icon {
       align-self: flex-end;
-      color: #A9B99A1c;
+      color: #99ed251c;
       font-size: 120px;
       transform: rotate(-12deg)
     }
@@ -181,8 +181,8 @@
     }
 
     .field input {
-      background: #07100f;
-      border: 1px solid #385444;
+      background: #090c0a;
+      border: 1px solid #26351d;
       border-radius: 12px;
       color: var(--text);
       height: 50px;
@@ -194,7 +194,7 @@
 
     .field input:focus {
       border-color: var(--lime);
-      box-shadow: 0 0 0 3px #A9B99A18
+      box-shadow: 0 0 0 3px #99ed2518
     }
 
     .password {
@@ -225,7 +225,7 @@
 
     .eye:hover,
     .eye:focus-visible {
-      background: #A9B99A18;
+      background: #99ed2518;
       color: var(--lime);
       outline: none;
       transform: translateY(-50%);
@@ -235,7 +235,7 @@
       background: var(--lime);
       border: 0;
       border-radius: 999px;
-      color: #07100f;
+      color: #090c0a;
       font-size: 12px;
       font-weight: 800;
       height: 50px;
@@ -244,8 +244,8 @@
     }
 
     .primary:hover {
-      background: #A9B99A;
-      box-shadow: 0 10px 22px #A9B99A1f;
+      background: #99ed25;
+      box-shadow: 0 10px 22px #99ed251f;
       transform: translateY(-2px)
     }
 
@@ -257,7 +257,7 @@
     .link-btn {
       background: none;
       border: 0;
-      color: #A9B99A;
+      color: #99ed25;
       font-size: 11px;
       font-weight: 600;
       padding: 16px 0 0;
@@ -326,7 +326,7 @@
     }
 
     .stat {
-      background: #0c1913;
+      background: #111511;
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 17px
@@ -351,7 +351,7 @@
     }
 
     .order {
-      background: linear-gradient(145deg, #102219, #0a1510);
+      background: linear-gradient(145deg, #102219, #090c0a);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 20px
@@ -370,7 +370,7 @@
 
     .pill {
       align-items: center;
-      border: 1px solid #A9B99A40;
+      border: 1px solid #99ed2540;
       border-radius: 999px;
       color: var(--lime);
       display: inline-flex;
@@ -404,7 +404,7 @@
 
     .gps-state {
       align-items: center;
-      background: #07100f;
+      background: #090c0a;
       border-radius: 12px;
       color: #a9baaf;
       display: flex;
@@ -444,7 +444,7 @@
     }
 
     .empty {
-      border: 1px dashed #365341;
+      border: 1px dashed #26351d;
       border-radius: 18px;
       color: var(--muted);
       grid-column: 1/-1;
@@ -503,7 +503,7 @@
     }
 
     .toast {
-      background: #12251b;
+      background: #1b2119;
       border: 1px solid var(--line);
       border-radius: 14px;
       bottom: 20px;
@@ -639,7 +639,7 @@
     #forgotButton {
       background: transparent;
       border: 0;
-      color: #A9B99A;
+      color: #99ed25;
       display: block;
       font-size: 11px;
       font-weight: 700;
@@ -652,14 +652,14 @@
     }
 
     #forgotButton:hover {
-      color: #A9B99A;
+      color: #99ed25;
       transform: translateX(-2px);
     }
 
     .welcome-actions .secondary {
       align-items: center;
       background: #102019;
-      border: 1px solid #45634f;
+      border: 1px solid #34402f;
       border-radius: 13px;
       color: #dce7df;
       display: inline-flex;
@@ -672,7 +672,7 @@
     }
 
     .welcome-actions .secondary:hover {
-      background: #A9B99A12;
+      background: #99ed2512;
       border-color: var(--lime);
       color: var(--lime);
       transform: translateY(-1px)
@@ -784,9 +784,9 @@
     .brand-mark,
     .mark {
       align-items: center;
-      background: var(--lime, #A9B99A);
+      background: var(--lime, #99ed25);
       border-radius: 11px 11px 11px 4px;
-      color: #07100f;
+      color: #090c0a;
       display: grid;
       flex: 0 0 36px;
       font-size: 16px;
@@ -824,10 +824,10 @@
     :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
       textarea, select) {
       box-sizing: border-box;
-      background: #091512;
-      border: 1px solid #315044;
+      background: #090c0a;
+      border: 1px solid #26351d;
       border-radius: 14px;
-      color: #f0f7f3;
+      color: #f3f7ef;
       font-family: "Quicksand", sans-serif;
       font-size: 13px;
       font-weight: 500;
@@ -839,8 +839,8 @@
 
     :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
       textarea, select):focus {
-      border-color: var(--admin-lime, #A9B99A);
-      box-shadow: 0 0 0 3px #A9B99A18;
+      border-color: var(--admin-lime, #99ed25);
+      box-shadow: 0 0 0 3px #99ed2518;
     }
 
     :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -921,7 +921,7 @@
   </style>
   <style id="passo-driver-interaction-polish">
     .field input:focus {
-      border-color: #9eaa9d !important;
+      border-color: #99ed25 !important;
       box-shadow: 0 0 0 3px rgba(158, 170, 157, .20) !important;
     }
 
@@ -931,6 +931,76 @@
       top: calc(50% + 4px);
       transform: translateY(-50%) !important;
       transition: color .18s ease, background-color .18s ease !important;
+    }
+  </style>
+  <style id="passo-driver-admin-login-theme">
+    /* Identidade visual alinhada ao login administrativo e ao restante da loja. */
+    .login-card {
+      align-items: center;
+      background: linear-gradient(145deg, #112019, #111511 70%);
+      border: 1px solid rgba(176, 205, 185, .11);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(5, 10, 5, .28);
+      gap: clamp(28px, 5vw, 64px);
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 54px);
+      width: min(100%, 900px);
+    }
+
+    .login-art {
+      background: transparent;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .login-art h1 { line-height: 1.18; }
+    .login-art h1 em { color: #99ed25; }
+    .login-art .eyebrow { color: #a8b3a2; }
+    .login-art p { color: #a8b3a2; }
+    .login-art .art-icon { color: #99ed25; opacity: .8; }
+
+    .login-form {
+      background: rgba(4, 12, 8, .38);
+      border: 1px solid rgba(176, 205, 185, .11);
+      border-radius: 20px;
+      min-width: 0;
+      padding: 26px;
+    }
+
+    .login-form h2 { color: #f3f7ef; }
+    .login-form .sub, .login-form .secure { color: #a8b3a2; }
+    .login-form .field { color: #f3f7ef; }
+    .login-form .field input {
+      background: #090c0a;
+      border-color: #34402f;
+      color: #f3f7ef;
+    }
+    .login-form .field input:focus {
+      border-color: #99ed25 !important;
+      box-shadow: 0 0 0 3px rgba(153, 237, 37, .16) !important;
+    }
+    .login-form .field input::placeholder { color: #a8b3a2; }
+    .login-form .primary {
+      background: #99ed25;
+      color: #090c0a;
+      font-weight: 800;
+    }
+    .login-form .primary:hover { background: #b8fa55; }
+    .login-form .link-btn { color: #99ed25; }
+    .login-form .secure i { color: #99ed25; }
+
+    @media (max-width: 760px) {
+      .login-wrap { min-height: calc(100svh - 83px); }
+      .login-card {
+        gap: 24px;
+        grid-template-columns: 1fr;
+        padding: clamp(22px, 5vw, 32px);
+        width: min(100%, 520px);
+      }
+      .login-art { min-height: 0; }
+      .login-art .art-icon { display: none; }
+      .login-form { padding: 22px; }
     }
   </style>
 </head>

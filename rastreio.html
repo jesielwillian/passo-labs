@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1, viewport-fit=cover" name="viewport" />
-  <meta content="#07100f" name="theme-color" />
+  <meta content="#090c0a" name="theme-color" />
   <meta content="Acompanhe a localiza&ccedil;&atilde;o do seu pedido PASSO LABS em tempo real." name="description" />
   <title>
     Rastrear pedido &middot; PASSO LABS
@@ -19,12 +19,12 @@
   <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07100f;
-      --lime: #A9B99A;
-      --line: #294536;
-      --muted: #91a69a;
-      --panel: #0d1b15;
-      --text: #eff7f1;
+      --bg: #090c0a;
+      --lime: #99ed25;
+      --line: #34402f;
+      --muted: #a8b3a2;
+      --panel: #151915;
+      --text: #f3f7ef;
       color-scheme: dark;
       font-family: 'Quicksand', sans-serif
     }
@@ -39,7 +39,7 @@
     }
 
     body {
-      background: radial-gradient(ellipse at 80% 0%, #1b3a2655, transparent 35%), var(--bg);
+      background: radial-gradient(ellipse at 80% 0%, #15191555, transparent 35%), var(--bg);
       color: var(--text);
       margin: 0
     }
@@ -128,7 +128,7 @@
 
     .panel,
     .side {
-      background: linear-gradient(145deg, #102219, #0a1510);
+      background: linear-gradient(145deg, #102219, #090c0a);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 22px
@@ -154,7 +154,7 @@
     }
 
     .form input {
-      background: #07100f;
+      background: #090c0a;
       border: 1px solid #3a5845;
       border-radius: 11px;
       color: var(--text);
@@ -174,7 +174,7 @@
       background: var(--lime);
       border: 0;
       border-radius: 999px;
-      color: #07100f;
+      color: #090c0a;
       cursor: pointer;
       font-size: 11px;
       font-weight: 800;
@@ -205,7 +205,7 @@
     }
 
     .pill {
-      border: 1px solid #A9B99A44;
+      border: 1px solid #99ed2544;
       border-radius: 99px;
       color: var(--lime);
       font-size: 9px;
@@ -256,7 +256,7 @@
 
     .step.done:before {
       background: var(--lime);
-      box-shadow: 0 0 0 4px #A9B99A1a
+      box-shadow: 0 0 0 4px #99ed251a
     }
 
     .mapbox {
@@ -332,7 +332,7 @@
     }
 
     .side-icon {
-      background: #A9B99A17;
+      background: #99ed2517;
       border-radius: 13px;
       color: var(--lime);
       display: grid;
@@ -380,7 +380,7 @@
       border: 3px solid #f2ffd1;
       border-radius: 50% 50% 50% 8px;
       box-shadow: 0 5px 20px #0009;
-      color: #07100f;
+      color: #090c0a;
       display: grid;
       height: 42px;
       place-items: center;
@@ -475,13 +475,13 @@
     }
 
     .timeline:before {
-      background: #294536;
+      background: #34402f;
       right: calc(12px + 4px)
     }
 
     .timeline:after {
       background: linear-gradient(90deg, #8ca900, var(--lime));
-      box-shadow: 0 0 12px #A9B99A50;
+      box-shadow: 0 0 12px #99ed2550;
       right: calc(12px + 4px);
       transform: scaleX(var(--progress));
       transform-origin: left center;
@@ -500,9 +500,9 @@
     }
 
     .timeline .step:before {
-      background: #0d1b15;
-      border: 3px solid #294536;
-      box-shadow: 0 0 0 4px #0d1b15;
+      background: #151915;
+      border: 3px solid #34402f;
+      box-shadow: 0 0 0 4px #151915;
       height: 13px;
       left: 50%;
       top: 0;
@@ -518,7 +518,7 @@
     .timeline .step.done:before {
       background: var(--lime);
       border-color: var(--lime);
-      box-shadow: 0 0 0 4px #A9B99A20, 0 0 14px #A9B99A50
+      box-shadow: 0 0 0 4px #99ed2520, 0 0 14px #99ed2550
     }
 
     .timeline .step.current {
@@ -526,9 +526,9 @@
     }
 
     .timeline .step.current:before {
-      background: #0d1b15;
+      background: #151915;
       border-color: var(--lime);
-      box-shadow: 0 0 0 5px #A9B99A25, 0 0 18px #A9B99A80;
+      box-shadow: 0 0 0 5px #99ed2525, 0 0 18px #99ed2580;
       height: 17px;
       top: -2px;
       width: 17px
@@ -568,7 +568,7 @@
     .tracking-account-link {
       align-items: center;
       background: #102019;
-      border: 1px solid #45634f;
+      border: 1px solid #34402f;
       border-radius: 999px;
       color: #dce7df;
       display: inline-flex;
@@ -578,7 +578,7 @@
     }
 
     .tracking-account-link:hover {
-      background: #A9B99A12;
+      background: #99ed2512;
       border-color: var(--lime);
       color: var(--lime)
     }
@@ -601,9 +601,9 @@
     .brand-mark,
     .mark {
       align-items: center;
-      background: var(--lime, #A9B99A);
+      background: var(--lime, #99ed25);
       border-radius: 11px 11px 11px 4px;
-      color: #07100f;
+      color: #090c0a;
       display: grid;
       flex: 0 0 36px;
       font-size: 16px;
@@ -643,7 +643,7 @@
     }
 
     .carrier-tracking a {
-      color: #A9B99A;
+      color: #99ed25;
       font-weight: 700;
       text-decoration: none
     }
@@ -669,7 +669,7 @@
     }
 
     .shipment-events-heading span {
-      color: #A9B99A;
+      color: #99ed25;
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 1.4px
@@ -687,7 +687,7 @@
     }
 
     .shipment-event:before {
-      background: #A9B99A;
+      background: #99ed25;
       border: 3px solid #142018;
       border-radius: 50%;
       content: "";
@@ -705,7 +705,7 @@
     }
 
     .shipment-event small {
-      color: #91a69a;
+      color: #a8b3a2;
       display: block;
       font-size: 10px;
       margin-top: 4px
@@ -977,7 +977,7 @@
             }).addTo(map);
             const icon = L.divIcon({className:'', html:'<div class="marker"><i class="fa-solid fa-person-walking"></i></div>', iconSize:[42,42], iconAnchor:[21,38]});
             marker = L.marker([lat,lng], {icon}).addTo(map).bindPopup('Localização compartilhada pelo entregador');
-            accuracyCircle = L.circle([lat,lng], {radius:Math.max(accuracy || 30,20), color:'#718078', weight:1, fillColor:'#A9B99A', fillOpacity:.12}).addTo(map);
+            accuracyCircle = L.circle([lat,lng], {radius:Math.max(accuracy || 30,20), color:'#718078', weight:1, fillColor:'#99ed25', fillOpacity:.12}).addTo(map);
             trailLine = L.polyline([[lat,lng]], {color:'#718078', weight:5, opacity:.8}).addTo(map);
             trail = [[lat,lng]];
           } else {
@@ -1049,7 +1049,7 @@
         if (validPosition) {
           $('mapSubtitle').textContent = data.trackingSharingActive === false ? 'Última localização recebida' : 'Entregador compartilhando localização';
           $('liveLabel').textContent = data.trackingSharingActive === false ? 'ÚLTIMA POSIÇÃO' : 'GPS AO VIVO';
-          $('liveLabel').style.color = data.trackingSharingActive === false ? '#ffc66e' : '#A9B99A';
+          $('liveLabel').style.color = data.trackingSharingActive === false ? '#b8fa55' : '#99ed25';
           $('mapMeta').innerHTML = '<strong>GPS DO ENTREGADOR</strong> · Atualizada em ' +
             (pos.updatedAt ? escapeHtml(new Date(pos.updatedAt).toLocaleString('pt-BR')) : 'horário não informado') +
             (pos.accuracy ? ' · Precisão aproximada de ' + Math.round(pos.accuracy) + ' m.' : '.');
@@ -1061,7 +1061,7 @@
             '</strong><br>' + (status === 'shipped' ? 'O servidor ainda não retornou coordenadas válidas para este pedido.' :
             'Quando o pedido sair para entrega e o entregador ativar o GPS, a posição será exibida aqui.') + '</div>';
           $('mapSubtitle').textContent = status === 'shipped' ? 'Aguardando primeira localização' : 'Aguardando saída para entrega';
-          $('liveLabel').textContent = 'AGUARDANDO'; $('liveLabel').style.color = '#91a69a';
+          $('liveLabel').textContent = 'AGUARDANDO'; $('liveLabel').style.color = '#a8b3a2';
           $('mapMeta').textContent = 'O GPS só é compartilhado durante a entrega.';
         }
         if (map) setTimeout(() => map.invalidateSize(), 100);
