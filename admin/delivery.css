@@ -1017,8 +1017,8 @@
   padding: 0 17px;
   border: 1px solid rgba(169, 193, 154, .24);
   border-radius: 10px;
-  background: linear-gradient(135deg, #b4cf9b, #8eaf76);
-  color: #142016;
+  background: var(--admin-lime);
+  color: #08100b;
   font-size: 11px;
   font-weight: 800;
   box-shadow: 0 6px 18px rgba(137, 174, 108, .13);
@@ -1048,7 +1048,7 @@
 }
 
 #logisticsView .logistics-empty-state i {
-  color: #b8fa55;
+  color: #08100b;
   font-size: 25px;
 }
 
