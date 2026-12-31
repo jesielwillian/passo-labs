@@ -38,9 +38,7 @@
   outline-offset: 3px;
 }
 
-.passo-float-btn i {
-  font-size: 18px;
-}
+.passo-float-btn i {font-size: 18px;}
 
 .passo-chat-launch {
   background: #99ed25;
@@ -57,9 +55,7 @@
   border-color: #BDCCB1;
 }
 
-.passo-chat-launch i {
-  font-size: 20px;
-}
+.passo-chat-launch i {font-size: 20px;}
 
 .passo-chat-launch::after {
   background: #4cbd78;
@@ -73,22 +69,18 @@
   width: 8px;
 }
 
-.passo-back-top {
-  bottom: 24px;
+.passo-back-top {bottom: 24px;
   opacity: 0;
   pointer-events: none;
   position: fixed;
   right: 24px;
   transform: translateY(8px);
-  visibility: hidden;
-}
+  visibility: hidden;}
 
-.passo-back-top.is-visible {
-  opacity: 1;
+.passo-back-top.is-visible {opacity: 1;
   pointer-events: auto;
   transform: none;
-  visibility: visible;
-}
+  visibility: visible;}
 
 .passo-chat-panel {
   background: #151915;
@@ -112,11 +104,9 @@
   width: min(390px, calc(100vw - 32px));
 }
 
-.passo-chat-panel.is-open {
-  opacity: 1;
+.passo-chat-panel.is-open {opacity: 1;
   transform: none;
-  visibility: visible;
-}
+  visibility: visible;}
 
 .passo-chat-head {
   align-items: center;
@@ -150,12 +140,10 @@
   letter-spacing: .01em;
 }
 
-.passo-chat-head-copy span {
-  color: #b3c7ba;
+.passo-chat-head-copy span {color: #b3c7ba;
   display: block;
   font-size: 11px;
-  margin-top: 3px;
-}
+  margin-top: 3px;}
 
 .passo-chat-close {
   background: #ffffff0b;
@@ -190,10 +178,8 @@
   white-space: pre-wrap;
 }
 
-.passo-chat-message.bot {
-  align-self: flex-start;
-  border-top-left-radius: 5px;
-}
+.passo-chat-message.bot {align-self: flex-start;
+  border-top-left-radius: 5px;}
 
 .passo-chat-message.user {
   align-self: flex-end;
@@ -253,9 +239,7 @@
   padding: 0 13px;
 }
 
-.passo-chat-input::placeholder {
-  color: #82968a;
-}
+.passo-chat-input::placeholder {color: #82968a;}
 
 .passo-chat-input:focus {
   border-color: rgba(184, 250, 85, .65);
@@ -274,10 +258,8 @@
   width: 44px;
 }
 
-.passo-chat-send:disabled {
-  cursor: wait;
-  opacity: .55;
-}
+.passo-chat-send:disabled {cursor: wait;
+  opacity: .55;}
 
 .passo-chat-foot {
   background: #0d1b14;
@@ -320,10 +302,8 @@
     left: 14px;
   }
 
-  .passo-back-top {
-    bottom: 14px;
-    right: 14px;
-  }
+  .passo-back-top {bottom: 14px;
+  right: 14px;}
 
   .passo-float-btn {
     border-radius: 16px;
@@ -366,15 +346,11 @@ textarea::placeholder {
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select,
-textarea {
-  font-weight: 500 !important;
-}
+textarea {font-weight: 500 !important;}
 
 input::placeholder,
-textarea::placeholder {
-  font-weight: 500 !important;
-  opacity: 1;
-}
+textarea::placeholder {font-weight: 500 !important;
+  opacity: 1;}
 
 .passo-chat-send,
 .passo-chat-suggestion {
@@ -400,4 +376,19 @@ textarea::placeholder {
   background: rgba(169, 185, 154, .18);
   border-color: #99ed25;
   color: #F0F4EC;
+}
+
+/* Selects e opções: sem animações, transições ou deslocamentos. */
+:where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
+  animation: none !important;
+  transition: none !important;
+}
+
+:where(select, option, .custom-select-trigger, .custom-select-option, .select-chevron, .admin-floating-select-menu, .admin-floating-select-menu *):hover,
+:where(select, .custom-select-trigger, .custom-select-option, .select-chevron):focus,
+:where(select, .custom-select-trigger, .custom-select-option, .select-chevron):focus-visible,
+:where(.custom-select-trigger, .custom-select-option, .select-chevron):active {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
 }

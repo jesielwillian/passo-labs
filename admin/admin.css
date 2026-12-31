@@ -4193,7 +4193,7 @@ textarea::placeholder {
 
 :where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(.custom-select-trigger):not(:disabled):not([aria-disabled="true"]):hover {
   box-shadow: 0 7px 18px rgba(18, 38, 29, .12);
-  transform: none;
+  transform: translateY(-2px);
 }
 
 :where(button, .btn, [role="button"], input[type="button"], input[type="submit"], input[type="reset"], a.button, a.btn):not(:disabled):not([aria-disabled="true"]):active {
@@ -4373,50 +4373,91 @@ body .field textarea:focus {
     font-size: 11px !important;
   }
 }
+
 /* =========================================================
    PALETA SEMÂNTICA DOS BOTÕES DO PAINEL ADMINISTRATIVO
    Cada ação possui uma cor própria, mantendo contraste.
    ========================================================= */
 
 /* Navegação e ações principais */
-.app .sidebar .nav-item { background: transparent; border: 1px solid transparent; color: var(--admin-subtle); }
-.app .sidebar .nav-item:hover { background: rgba(104, 201, 0, .10); color: #c8f58b; }
-.app .sidebar .nav-item.active { background: linear-gradient(110deg, rgba(104, 201, 0, .22), rgba(104, 201, 0, .08)); border-color: rgba(153, 237, 37, .28); color: #b8fa55; }
-.app .sidebar .logout { background: rgba(220, 70, 70, .12); border: 1px solid rgba(248, 113, 113, .28); color: #ff9292; }
-.app .sidebar .logout:hover { background: rgba(220, 70, 70, .22); border-color: #f87171; color: #ffd0d0; }
+.app .sidebar .nav-item {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--admin-subtle);
+}
+
+.app .sidebar .nav-item:hover {
+  background: rgba(104, 201, 0, .10);
+  color: #c8f58b;
+}
+
+.app .sidebar .nav-item.active {
+  background: linear-gradient(110deg, rgba(104, 201, 0, .22), rgba(104, 201, 0, .08));
+  border-color: rgba(153, 237, 37, .28);
+  color: #b8fa55;
+}
+
+.app .sidebar .logout {
+  background: rgba(220, 70, 70, .12);
+  border: 1px solid rgba(248, 113, 113, .28);
+  color: #ff9292;
+}
+
+.app .sidebar .logout:hover {
+  background: rgba(220, 70, 70, .22);
+  border-color: #f87171;
+  color: #ffd0d0;
+}
 
 /* Botões principais: criar, salvar e atualizar */
-#newProduct, #createDriverButton, #saveProduct, #loginSubmit,
-#refreshLogistics, .login-card .btn[type="submit"] {
+#newProduct,
+#createDriverButton,
+#saveProduct,
+#loginSubmit,
+#refreshLogistics,
+.login-card .btn[type="submit"] {
   background: linear-gradient(135deg, #b8fa55, #68c900);
   border-color: #99ed25;
   color: #14200d;
 }
-#newProduct:hover, #createDriverButton:hover, #saveProduct:hover,
-#loginSubmit:hover, #refreshLogistics:hover, .login-card .btn[type="submit"]:hover {
+
+#newProduct:hover,
+#createDriverButton:hover,
+#saveProduct:hover,
+#loginSubmit:hover,
+#refreshLogistics:hover,
+.login-card .btn[type="submit"]:hover {
   background: linear-gradient(135deg, #d0ff8a, #8be52b);
   color: #10190a;
 }
 
 /* Ações secundárias e edição */
-.btn-light, .product-card-actions .btn, #chooseProductImage {
+.btn-light,
+.product-card-actions .btn,
+#chooseProductImage {
   background: #183044;
   border-color: #315b78;
   color: #a9dcff;
 }
-.btn-light:hover, .product-card-actions .btn:hover, #chooseProductImage:hover {
+
+.btn-light:hover,
+.product-card-actions .btn:hover,
+#chooseProductImage:hover {
   background: #214765;
   border-color: #5aa8d8;
   color: #e0f3ff;
 }
 
 /* Ações positivas: confirmar, ativar e salvar */
-.admin-action-btn.is-success, .admin-action-btn[data-save-logistics] {
+.admin-action-btn.is-success,
+.admin-action-btn[data-save-logistics] {
   background: rgba(34, 197, 94, .15);
   border-color: rgba(74, 222, 128, .48);
   color: #86efac;
 }
-.admin-action-btn.is-success:hover, .admin-action-btn[data-save-logistics]:hover {
+
+.admin-action-btn.is-success:hover,
+.admin-action-btn[data-save-logistics]:hover {
   background: rgba(34, 197, 94, .27);
   border-color: #4ade80;
   color: #dcfce7;
@@ -4428,6 +4469,7 @@ body .field textarea:focus {
   border-color: rgba(251, 191, 36, .45);
   color: #fcd34d;
 }
+
 .admin-action-btn.is-warning:hover {
   background: rgba(245, 158, 11, .25);
   border-color: #fbbf24;
@@ -4435,14 +4477,19 @@ body .field textarea:focus {
 }
 
 /* Exclusão e ações destrutivas */
-.admin-action-btn.is-danger, .btn-delete-message, .icon-button.delete,
+.admin-action-btn.is-danger,
+.btn-delete-message,
+.icon-button.delete,
 #removeProductImage {
   background: rgba(239, 68, 68, .14);
   border-color: rgba(248, 113, 113, .45);
   color: #fca5a5;
 }
-.admin-action-btn.is-danger:hover, .btn-delete-message:hover,
-.icon-button.delete:hover, #removeProductImage:hover {
+
+.admin-action-btn.is-danger:hover,
+.btn-delete-message:hover,
+.icon-button.delete:hover,
+#removeProductImage:hover {
   background: rgba(239, 68, 68, .27);
   border-color: #f87171;
   color: #fee2e2;
@@ -4454,6 +4501,7 @@ body .field textarea:focus {
   border-color: rgba(148, 163, 184, .38);
   color: #cbd5e1;
 }
+
 .admin-action-btn.is-neutral:hover {
   background: rgba(139, 156, 174, .24);
   border-color: #94a3b8;
@@ -4466,19 +4514,24 @@ body .field textarea:focus {
   border: 1px solid rgba(56, 189, 248, .35);
   color: #7dd3fc;
 }
-.order-delivery-toggle:hover, .order-delivery-toggle.is-open {
+
+.order-delivery-toggle:hover,
+.order-delivery-toggle.is-open {
   background: rgba(14, 165, 233, .22);
   border-color: #38bdf8;
   color: #e0f2fe;
 }
 
 /* Fechar e controles compactos */
-.icon-button, .sidebar-close {
+.icon-button,
+.sidebar-close {
   background: rgba(148, 163, 184, .10);
   border-color: rgba(148, 163, 184, .25);
   color: #cbd5e1;
 }
-.icon-button:hover, .sidebar-close:hover {
+
+.icon-button:hover,
+.sidebar-close:hover {
   background: rgba(148, 163, 184, .20);
   border-color: #94a3b8;
   color: #fff;
@@ -4490,8 +4543,24 @@ body .field textarea:focus {
   border-color: rgba(153, 237, 37, .32);
   color: #b8fa55;
 }
+
 .stock-step-button:hover {
   background: rgba(104, 201, 0, .24);
   border-color: #99ed25;
   color: #eaffd1;
+}
+
+/* Selects e opções: sem animações, transições ou deslocamentos. */
+:where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
+  animation: none !important;
+  transition: none !important;
+}
+
+:where(select, option, .custom-select-trigger, .custom-select-option, .select-chevron, .admin-floating-select-menu, .admin-floating-select-menu *):hover,
+:where(select, .custom-select-trigger, .custom-select-option, .select-chevron):focus,
+:where(select, .custom-select-trigger, .custom-select-option, .select-chevron):focus-visible,
+:where(.custom-select-trigger, .custom-select-option, .select-chevron):active {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
 }

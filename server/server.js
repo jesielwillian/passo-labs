@@ -156,7 +156,9 @@ app.use(
     limit: 15,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { error: "Limite de mensagens atingido. Tente novamente em instantes." },
+    message: {
+      error: "Limite de mensagens atingido. Tente novamente em instantes.",
+    },
   }),
 );
 app.use(
@@ -293,13 +295,17 @@ async function buildItems(input) {
     const missingVariantsTable =
       variantError.code === "42P01" ||
       variantError.code === "PGRST205" ||
-      /product_variants.*(does not exist|schema cache|could not find)/i.test(String(variantError.message || ""));
+      /product_variants.*(does not exist|schema cache|could not find)/i.test(
+        String(variantError.message || ""),
+      );
     if (!missingVariantsTable)
       throw new Error("Não foi possível validar o estoque por tamanho e cor.");
   } else {
     variants = variantRows || [];
   }
-  const managedProducts = new Set(variants.map((variant) => Number(variant.product_id)));
+  const managedProducts = new Set(
+    variants.map((variant) => Number(variant.product_id)),
+  );
   return normalized.map((line) => {
     const product = catalog.get(line.id);
     if (!product)
@@ -310,13 +316,17 @@ async function buildItems(input) {
     if (!Number.isSafeInteger(price) || price < 0)
       throw new Error(`Preço inválido cadastrado para ${product.name}.`);
     if (managedProducts.has(line.id)) {
-      const variant = variants.find((item) =>
-        Number(item.product_id) === line.id &&
-        Number(item.color_index) === line.colorIndex &&
-        Number(item.size) === line.size && item.active !== false
+      const variant = variants.find(
+        (item) =>
+          Number(item.product_id) === line.id &&
+          Number(item.color_index) === line.colorIndex &&
+          Number(item.size) === line.size &&
+          item.active !== false,
       );
       if (!variant || Number(variant.stock) < line.qty)
-        throw new Error(`A combinação de cor e tamanho de ${product.name} não possui estoque suficiente.`);
+        throw new Error(
+          `A combinação de cor e tamanho de ${product.name} não possui estoque suficiente.`,
+        );
     } else if (Number(product.stock) < line.qty) {
       throw new Error(
         `${product.name} não possui estoque suficiente para a quantidade solicitada.`,
@@ -2036,7 +2046,8 @@ app.get("/api/products", async (_req, res) => {
     );
 });
 app.get("/api/products/:productId/variants", async (req, res) => {
-  if (!supabase) return res.status(503).json({ error: "Estoque indisponível." });
+  if (!supabase)
+    return res.status(503).json({ error: "Estoque indisponível." });
   const productId = Number(req.params.productId);
   if (!Number.isInteger(productId) || productId < 1 || productId > 10000)
     return res.status(400).json({ error: "Produto inválido." });
@@ -2048,14 +2059,27 @@ app.get("/api/products/:productId/variants", async (req, res) => {
     .order("color_index")
     .order("size");
   if (error) {
-    const missing = error.code === "42P01" || error.code === "PGRST205" || /product_variants.*(does not exist|schema cache|could not find)/i.test(String(error.message || ""));
+    const missing =
+      error.code === "42P01" ||
+      error.code === "PGRST205" ||
+      /product_variants.*(does not exist|schema cache|could not find)/i.test(
+        String(error.message || ""),
+      );
     if (missing) return res.json({ managed: false, variants: [] });
-    return res.status(503).json({ error: "Não foi possível consultar as variações." });
+    return res
+      .status(503)
+      .json({ error: "Não foi possível consultar as variações." });
   }
-  return res.set("Cache-Control", "public, max-age=20, stale-while-revalidate=60").json({
-    managed: (data || []).length > 0,
-    variants: (data || []).map((variant) => ({ colorIndex: Number(variant.color_index), size: Number(variant.size), stock: Number(variant.stock) })),
-  });
+  return res
+    .set("Cache-Control", "public, max-age=20, stale-while-revalidate=60")
+    .json({
+      managed: (data || []).length > 0,
+      variants: (data || []).map((variant) => ({
+        colorIndex: Number(variant.color_index),
+        size: Number(variant.size),
+        stock: Number(variant.stock),
+      })),
+    });
 });
 app.get("/api/health", async (_req, res) => {
   let databaseOk = false;
@@ -2458,7 +2482,13 @@ app.post("/api/orders", async (req, res) => {
     }
     orderStage = "reservar estoque no Supabase";
     const { error: stockError } = await supabase.rpc("reserve_product_stock", {
-      p_items: items.map((item) => ({ id: item.id, qty: item.qty, colorIndex: item.colorIndex, size: item.size, inventoryMode: item.inventoryMode })),
+      p_items: items.map((item) => ({
+        id: item.id,
+        qty: item.qty,
+        colorIndex: item.colorIndex,
+        size: item.size,
+        inventoryMode: item.inventoryMode,
+      })),
     });
     if (stockError) {
       await supabase
