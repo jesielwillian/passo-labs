@@ -8845,3 +8845,26 @@ select:-webkit-autofill:focus {
     right: 7px;
   }
 }
+
+
+/* Correção definitiva do ícone de favoritos no cabeçalho.
+   Mantém o coração verde-limão mesmo com favorito ativo e durante o hover. */
+#favoritesJump.favorites-trigger,
+#favoritesJump.favorites-trigger:hover,
+#favoritesJump.favorites-trigger:focus-visible,
+#favoritesJump.favorites-trigger.has-favorites,
+#favoritesJump.favorites-trigger.has-favorites:hover,
+#favoritesJump.favorites-trigger.has-favorites:focus-visible {
+  background: #14251a !important;
+  border-color: #68c900 !important;
+  color: #b8fa55 !important;
+}
+
+#favoritesJump.favorites-trigger > i,
+#favoritesJump.favorites-trigger:hover > i,
+#favoritesJump.favorites-trigger:focus-visible > i,
+#favoritesJump.favorites-trigger.has-favorites > i,
+#favoritesJump.favorites-trigger.has-favorites:hover > i,
+#favoritesJump.favorites-trigger.has-favorites:focus-visible > i {
+  color: #b8fa55 !important;
+}
