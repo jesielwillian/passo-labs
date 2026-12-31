@@ -548,7 +548,7 @@ a {
 
 .welcome {
   align-items: center;
-  background: radial-gradient(circle at 82% 45%, rgba(169, 185, 154, .11), transparent 25%), linear-gradient(110deg, #17291e, #f3f7ef 58%, #0d1913);
+  background: radial-gradient(circle at 78% 18%, rgba(169, 185, 154, .17), transparent 25%), radial-gradient(circle at 100% 100%, rgba(78, 132, 99, .2), transparent 38%), linear-gradient(120deg, #101d17 0%, #07100c 72%);
   border: 1px solid rgba(169, 185, 154, .16);
   border-radius: 23px;
   display: flex;
@@ -4326,6 +4326,7 @@ body .field textarea:focus {
   font-weight: 500;
   outline: none;
 }
+
 /* Ajustes mobile: catálogo em coluna única e ação Editar sempre legível. */
 @media (max-width: 680px) {
   #productsView .product-cards {
@@ -4360,6 +4361,7 @@ body .field textarea:focus {
 }
 
 @media (max-width: 767px) {
+
   body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   body select,
   body textarea {
