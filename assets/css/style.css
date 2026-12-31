@@ -8663,7 +8663,29 @@ select:-webkit-autofill:focus {
 }
 
 /* Link direto para a página completa do produto. */
-.product-details-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#baff00;font-size:9px;font-weight:800;letter-spacing:.13em;text-decoration:none;transition:gap .2s ease,color .2s ease}.product-details-link:hover{gap:13px;color:#fff}.product-details-link:focus-visible{outline:2px solid #baff00;outline-offset:4px;border-radius:3px}
+.product-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: #baff00;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-decoration: none;
+  transition: gap .2s ease, color .2s ease
+}
+
+.product-details-link:hover {
+  gap: 13px;
+  color: #fff
+}
+
+.product-details-link:focus-visible {
+  outline: 2px solid #baff00;
+  outline-offset: 4px;
+  border-radius: 3px
+}
 
 /* CTA de detalhes: acabamento discreto na cor oficial da marca */
 .product-details-link,
@@ -8684,6 +8706,7 @@ select:-webkit-autofill:focus {
   text-decoration: none;
   transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
+
 .product-details-link:hover {
   gap: 10px;
   border-color: rgba(169, 185, 154, .62);
@@ -8691,6 +8714,7 @@ select:-webkit-autofill:focus {
   color: #e7eee4;
   transform: translateY(-1px);
 }
+
 .product-details-link:focus-visible {
   outline: 2px solid #99ed25;
   outline-offset: 3px;
@@ -8702,32 +8726,48 @@ select:-webkit-autofill:focus {
   border-color: #465b36;
   color: #b8fa55;
 }
+
 .icon-btn svg,
-.icon-btn i { color: inherit; }
+.icon-btn i {
+  color: inherit;
+}
+
 .filter-btn {
   background: #1b2119;
   border-color: #465b36;
   color: #cbd8bf;
 }
+
 .filter-btn:hover,
 .filter-btn.active {
   background: #99ed25;
   border-color: #99ed25;
   color: #090c0a;
 }
+
 .btn-light {
   background: #26351d;
   border: 1px solid #465b36;
   color: #e7eee1;
 }
+
 .btn-light:hover {
   background: #34402f;
   border-color: #68c900;
   color: #f3f7ef;
 }
-.color-dot { border-color: #465b36; }
-.color-dot.active { outline-color: #99ed25; }
-:root { --passo-focus-ring: rgba(153, 237, 37, .22); }
+
+.color-dot {
+  border-color: #465b36;
+}
+
+.color-dot.active {
+  outline-color: #99ed25;
+}
+
+:root {
+  --passo-focus-ring: rgba(153, 237, 37, .22);
+}
 
 /* Newsletter: campo integrado à identidade verde-escura */
 .newsletter-form input,
@@ -8768,15 +8808,15 @@ select:-webkit-autofill:focus {
 .favorites-trigger:focus-visible,
 .favorites-trigger.icon-btn:hover,
 .favorites-trigger.icon-btn:focus-visible {
-  background: #29452b;
-  border-color: #8edb48;
-  color: #d5ff9b;
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #090c0a;
 }
 
 .favorites-trigger.has-favorites,
-.favorites-trigger.has-favorites > i,
-.favorites-trigger:hover > i {
-  color: #d5ff9b;
+.favorites-trigger.has-favorites>i,
+.favorites-trigger:hover>i {
+  color: #090c0a;
 }
 
 .favorites-count {
@@ -8803,5 +8843,5 @@ select:-webkit-autofill:focus {
 .favorite-btn.active:hover {
   background: #ff8a65;
   border-color: #ff8a65;
-  color: #25130e;
+  color: #ffffff;
 }
