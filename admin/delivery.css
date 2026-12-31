@@ -78,7 +78,7 @@
 }
 
 #logisticsView .delivery-stats article {
-  background: radial-gradient(circle at 78% 18%, rgba(169, 185, 154, .17), transparent 25%), radial-gradient(circle at 100% 100%, rgba(78, 132, 99, .2), transparent 38%), linear-gradient(120deg, #101d17 0%, #07100c 72%);
+  background: linear-gradient(120deg, #101d17 0%, #07100c 72%);
   border: 1px solid rgba(184, 250, 85, .07);
   border-radius: 14px;
   min-width: 0;
