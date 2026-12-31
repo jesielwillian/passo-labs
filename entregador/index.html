@@ -907,6 +907,7 @@
   </style>
   <style id="mobile-driver-input-font-size">
     @media screen and (max-width: 720px) {
+
       body .field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
       body .field textarea,
       body .field select {
@@ -954,11 +955,26 @@
       padding: 0;
     }
 
-    .login-art h1 { line-height: 1.18; }
-    .login-art h1 em { color: #99ed25; }
-    .login-art .eyebrow { color: #a8b3a2; }
-    .login-art p { color: #a8b3a2; }
-    .login-art .art-icon { color: #99ed25; opacity: .8; }
+    .login-art h1 {
+      line-height: 1.18;
+    }
+
+    .login-art h1 em {
+      color: #99ed25;
+    }
+
+    .login-art .eyebrow {
+      color: #a8b3a2;
+    }
+
+    .login-art p {
+      color: #a8b3a2;
+    }
+
+    .login-art .art-icon {
+      color: #99ed25;
+      opacity: .8;
+    }
 
     .login-form {
       background: rgba(4, 12, 8, .38);
@@ -968,39 +984,75 @@
       padding: 26px;
     }
 
-    .login-form h2 { color: #f3f7ef; }
-    .login-form .sub, .login-form .secure { color: #a8b3a2; }
-    .login-form .field { color: #f3f7ef; }
+    .login-form h2 {
+      color: #f3f7ef;
+    }
+
+    .login-form .sub,
+    .login-form .secure {
+      color: #a8b3a2;
+    }
+
+    .login-form .field {
+      color: #f3f7ef;
+    }
+
     .login-form .field input {
       background: #090c0a;
       border-color: #34402f;
       color: #f3f7ef;
     }
+
     .login-form .field input:focus {
       border-color: #99ed25 !important;
       box-shadow: 0 0 0 3px rgba(153, 237, 37, .16) !important;
     }
-    .login-form .field input::placeholder { color: #a8b3a2; }
+
+    .login-form .field input::placeholder {
+      color: #a8b3a2;
+    }
+
     .login-form .primary {
       background: #99ed25;
       color: #090c0a;
       font-weight: 800;
     }
-    .login-form .primary:hover { background: #b8fa55; }
-    .login-form .link-btn { color: #99ed25; }
-    .login-form .secure i { color: #99ed25; }
+
+    .login-form .primary:hover {
+      background: #b8fa55;
+    }
+
+    .login-form .link-btn {
+      color: #99ed25;
+    }
+
+    .login-form .secure i {
+      color: #99ed25;
+    }
 
     @media (max-width: 760px) {
-      .login-wrap { min-height: calc(100svh - 83px); }
+      .login-wrap {
+        min-height: calc(100svh - 83px);
+      }
+
       .login-card {
         gap: 24px;
         grid-template-columns: 1fr;
         padding: clamp(22px, 5vw, 32px);
         width: min(100%, 520px);
       }
-      .login-art { min-height: 0; }
-      .login-art .art-icon { display: none; }
-      .login-form { padding: 22px; }
+
+      .login-art {
+        min-height: 0;
+      }
+
+      .login-art .art-icon {
+        display: none;
+      }
+
+      .login-form {
+        padding: 22px;
+      }
     }
   </style>
 </head>
@@ -1116,10 +1168,7 @@
         </span>
         <h1>
           Ol&aacute;,
-          <span id="driverName" style="color:var(--lime)">
-            entregador
-          </span>
-          .
+          <span id="driverName" style="color:var(--lime)">entregador</span>.
         </h1>
         <p>
           Estas s&atilde;o as entregas atribu&iacute;das &agrave; sua conta. Quando um pedido for enviado pela loja,
