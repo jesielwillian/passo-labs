@@ -9005,3 +9005,27 @@ select:-webkit-autofill:focus {
     min-height: 62px;
   }
 }
+
+/* Busca: um único contorno externo, mais espesso */
+.search-top {
+  border: 2px solid #344b36 !important;
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.search-top:focus-within {
+  border-color: #557a35 !important;
+  box-shadow: none !important;
+}
+
+.search-top .search-input-wrap,
+.search-top .search-input-wrap:focus-within,
+.search-top .search-input-wrap input,
+.search-top .search-input-wrap input:focus,
+.search-top .search-input-wrap input:focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
