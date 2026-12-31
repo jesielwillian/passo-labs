@@ -8807,46 +8807,41 @@ select:-webkit-autofill:focus {
 }
 
 
-/* Correção final: favorito do cabeçalho e área clicável do botão de sacola. */
-.favorites-trigger.has-favorites {
-  color: #b8fa55;
+/* Correção de camada: o botão Adicionar à sacola deve ficar acima da imagem. */
+.product-image {
+  isolation: isolate;
 }
 
-.favorites-trigger.has-favorites > i {
-  color: #b8fa55;
-}
-
-.favorites-trigger.has-favorites:hover,
-.favorites-trigger.has-favorites:focus-visible {
-  background: #b8fa55;
-  border-color: #b8fa55;
-  color: #173321;
-}
-
-.favorites-trigger.has-favorites:hover > i,
-.favorites-trigger.has-favorites:focus-visible > i {
-  color: #173321;
-}
-
-/* O botão inteiro recebe o hover e permanece interativo durante a transição. */
-.product-card .quick-add {
-  box-sizing: border-box;
+.product-image > img {
   pointer-events: none;
 }
 
-.product-card:hover .quick-add,
-.product-card:focus-within .quick-add,
-.product-image:hover .quick-add,
-.product-card .quick-add:hover,
-.product-card .quick-add:focus-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
+.product-image > .quick-add {
+  bottom: 12px;
+  left: 12px;
+  position: absolute;
+  right: 12px;
+  z-index: 5;
 }
 
-.product-card .quick-add:hover,
-.product-card .quick-add:focus-visible {
-  background: #b8fa55;
-  border-color: #b8fa55;
-  color: #102014;
+.product-image > .product-image-actions {
+  z-index: 6;
+}
+
+.product-image > .quick-add:not(:disabled) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.product-image > .quick-add:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .product-image > .quick-add {
+    bottom: 7px;
+    left: 7px;
+    right: 7px;
+  }
 }
