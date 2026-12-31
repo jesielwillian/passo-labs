@@ -12,7 +12,7 @@
 #logisticsView .delivery-hero {
   align-items: center;
   background: radial-gradient(ellipse at 86% 12%, rgba(169, 185, 154, .14), transparent 38%),
-    linear-gradient(125deg, #102019 0%, #07100d 76%);
+    linear-gradient(125deg, #102019 0%, #090c0a 76%);
   border: 1px solid rgba(169, 185, 154, .18);
   border-radius: 20px;
   display: flex;
@@ -45,7 +45,7 @@
 }
 
 #logisticsView .delivery-hero p {
-  color: #a6b7aa;
+  color: #b8fa55;
   font-size: 13px;
   line-height: 1.65;
   margin: 0;
@@ -78,15 +78,15 @@
 }
 
 #logisticsView .delivery-stats article {
-  background: linear-gradient(145deg, #102018, #0b1510);
-  border: 1px solid rgba(255, 255, 255, .07);
+  background: linear-gradient(145deg, #f3f7ef, #111511);
+  border: 1px solid rgba(184, 250, 85, .07);
   border-radius: 14px;
   min-width: 0;
   padding: 17px;
 }
 
 #logisticsView .delivery-stats small {
-  color: #93a69a;
+  color: #a8b3a2;
   display: block;
   font-size: 11px;
   line-height: 1.5;
@@ -139,7 +139,7 @@
 }
 
 #logisticsView .delivery-provider-note span {
-  color: #a6b7aa;
+  color: #b8fa55;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -176,7 +176,7 @@
 
 #logisticsView .delivery-event-summary,
 #logisticsView .delivery-table td:first-child small {
-  color: #93a69a;
+  color: #a8b3a2;
   display: block;
   font-size: 10px;
   line-height: 1.5;
@@ -186,10 +186,10 @@
 
 #logisticsView .delivery-table input,
 #logisticsView .delivery-table select {
-  background: #09140e;
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: #0d120e;
+  border: 1px solid rgba(184, 250, 85, .14);
   border-radius: 8px;
-  color: #eaf2e9;
+  color: #f3f7ef;
   display: block;
   font: inherit;
   margin: 0 0 7px;
@@ -282,9 +282,9 @@
   border: 1px solid rgba(154, 180, 160, .22);
   border-radius: 11px;
   background: #0c1912;
-  color: #edf5ee;
+  color: #f3f7ef;
   font: 500 12px/1.45 "Quicksand", sans-serif;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+  box-shadow: inset 0 1px 0 rgba(184, 250, 85, .025);
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
 
@@ -310,7 +310,7 @@
 }
 
 #logisticsView .logistics-field select option {
-  color: #edf5ee;
+  color: #f3f7ef;
   background: #0c1912;
 }
 
@@ -335,7 +335,7 @@
 #logisticsView .delivery-track-link:hover {
   background: rgba(169, 185, 154, .19);
   border-color: rgba(169, 185, 154, .55);
-  color: #f2f5ef;
+  color: #f3f7ef;
 }
 
 #logisticsView [data-logistics-code],
@@ -394,8 +394,8 @@
 }
 
 #logisticsView .delivery-table select option {
-  background: #09140e;
-  color: #eaf2e9;
+  background: #0d120e;
+  color: #f3f7ef;
 }
 
 #logisticsView .delivery-hero {
@@ -416,7 +416,7 @@
 
 #logisticsView .delivery-kicker {
   align-items: center;
-  color: #A9B99A;
+  color: #99ed25;
   display: flex;
   font-size: 10px;
   font-weight: 800;
@@ -452,16 +452,16 @@
   align-items: center;
   gap: 7px;
   padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid rgba(184, 250, 85, .1);
   border-radius: 99px;
-  background: rgba(255, 255, 255, .045);
+  background: rgba(184, 250, 85, .045);
   color: #c2d0c5;
   font-size: 10px;
   font-weight: 700;
 }
 
 #logisticsView .delivery-hero-tags i {
-  color: #A9B99A;
+  color: #99ed25;
 }
 
 #logisticsView .delivery-hero-aside {
@@ -481,7 +481,7 @@
   border: 1px solid rgba(169, 185, 154, .25);
   border-radius: 26px;
   background: linear-gradient(145deg, rgba(169, 185, 154, .15), rgba(169, 185, 154, .025));
-  color: #A9B99A;
+  color: #99ed25;
   font-size: 32px;
   box-shadow: 0 0 45px rgba(169, 185, 154, .08);
 }
@@ -489,7 +489,7 @@
 #logisticsView .delivery-status-pill {
   background: rgba(169, 185, 154, .07);
   border-color: rgba(169, 185, 154, .22);
-  color: #C6D2BA;
+  color: #b8fa55;
 }
 
 #logisticsView .delivery-status-dot {
@@ -497,7 +497,7 @@
   height: 7px;
   flex: 0 0 7px;
   border-radius: 50%;
-  background: #A9B99A;
+  background: #99ed25;
   box-shadow: 0 0 0 4px rgba(169, 185, 154, .1);
 }
 
@@ -524,7 +524,7 @@
 
 #logisticsView .delivery-section-heading p {
   margin: 0;
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 11px;
 }
 
@@ -551,7 +551,7 @@
   gap: 13px;
   min-width: 0;
   padding: 17px;
-  border: 1px solid var(--admin-border, rgba(0, 0, 0, .08));
+  border: 1px solid var(--admin-border, rgba(5, 10, 5, .08));
   border-radius: 15px;
   background: var(--admin-card, #fff);
   box-shadow: 0 7px 22px rgba(15, 35, 22, .035);
@@ -574,7 +574,7 @@
 }
 
 #logisticsView .delivery-stat-card small {
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 10px;
   font-weight: 700;
 }
@@ -587,14 +587,14 @@
 }
 
 #logisticsView .delivery-stat-foot {
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   display: block;
   font-size: 9px;
 }
 
 #logisticsView .delivery-stat-total .delivery-stat-icon {
   background: rgba(169, 185, 154, .17);
-  color: #263D32;
+  color: #171b17;
 }
 
 #logisticsView .delivery-panel {
@@ -614,7 +614,7 @@
 }
 
 #logisticsView .delivery-panel-head h3 i {
-  color: #91A985;
+  color: #68c900;
   font-size: 16px;
 }
 
@@ -650,12 +650,12 @@
 }
 
 #logisticsView .delivery-provider-note strong {
-  color: var(--admin-text, #26362b);
+  color: var(--admin-text, #26351d);
   font-size: 11px;
 }
 
 #logisticsView .delivery-provider-note span {
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 10px;
   line-height: 1.55;
 }
@@ -685,18 +685,18 @@
 }
 
 #logisticsView .delivery-table-heading strong {
-  color: var(--admin-text, #26362b);
+  color: var(--admin-text, #26351d);
   font-size: 12px;
 }
 
 #logisticsView .delivery-table-heading small {
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 10px;
   margin-top: 3px;
 }
 
 #logisticsView .delivery-table-heading>span {
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 9px;
 }
 
@@ -706,7 +706,7 @@
 }
 
 #logisticsView .delivery-table-wrap {
-  border: 1px solid var(--admin-border, rgba(0, 0, 0, .08));
+  border: 1px solid var(--admin-border, rgba(5, 10, 5, .08));
   border-radius: 12px;
   margin: 0 20px;
   width: calc(100% - 40px);
@@ -734,12 +734,12 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px 20px;
-  color: var(--admin-muted, #89958d);
+  color: var(--admin-muted, #a8b3a2);
   font-size: 10px;
 }
 
 #logisticsView .delivery-table-footer i {
-  color: #91A985;
+  color: #68c900;
 }
 
 @media (max-width:900px) {
@@ -830,13 +830,13 @@
   border: 1px solid rgba(164, 190, 169, .16);
   border-radius: 17px;
   background: linear-gradient(145deg, #101f17 0%, #0b1711 72%);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .025);
+  box-shadow: 0 12px 30px rgba(5, 10, 5, .14), inset 0 1px 0 rgba(184, 250, 85, .025);
   transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 #logisticsView .logistics-order-card:hover {
   border-color: rgba(169, 193, 154, .34);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .035);
+  box-shadow: 0 16px 34px rgba(5, 10, 5, .2), inset 0 1px 0 rgba(184, 250, 85, .035);
   transform: translateY(-1px);
 }
 
@@ -992,7 +992,7 @@
 }
 
 #logisticsView .logistics-last-event i {
-  color: #C6D2BA;
+  color: #b8fa55;
 }
 
 #logisticsView .logistics-last-event strong {
@@ -1048,7 +1048,7 @@
 }
 
 #logisticsView .logistics-empty-state i {
-  color: #C6D2BA;
+  color: #b8fa55;
   font-size: 25px;
 }
 
@@ -1122,7 +1122,7 @@
 }
 
 #logisticsView .delivery-orders-heading>div>strong {
-  color: #edf5ee;
+  color: #f3f7ef;
   display: block;
   font-size: 15px;
   font-weight: 800;

@@ -11,7 +11,7 @@
   background: rgba(7, 16, 15, .985);
   border: 0;
   border-right: 1px solid var(--admin-line-strong);
-  box-shadow: 24px 0 64px rgba(0, 0, 0, .46);
+  box-shadow: 24px 0 64px rgba(5, 10, 5, .46);
   box-sizing: border-box;
   display: flex;
   flex: 0 0 auto;

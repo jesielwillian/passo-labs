@@ -15,7 +15,7 @@
   border: 1px solid #456354;
   border-radius: 14px;
   box-shadow: 0 12px 32px #0008;
-  color: #eff7f1;
+  color: #f3f7ef;
   cursor: pointer;
   display: grid;
   height: 50px;
@@ -26,7 +26,7 @@
 
 .passo-float-btn:hover {
   background: #183326;
-  border-color: #A9B99A;
+  border-color: #99ed25;
   transform: translateY(-3px);
 }
 
@@ -34,7 +34,7 @@
 .passo-chat-send:focus-visible,
 .passo-chat-suggestion:focus-visible,
 .passo-float-btn:focus-visible {
-  outline: 2px solid #A9B99A;
+  outline: 2px solid #99ed25;
   outline-offset: 3px;
 }
 
@@ -43,10 +43,10 @@
 }
 
 .passo-chat-launch {
-  background: #A9B99A;
-  border-color: #A9B99A;
+  background: #99ed25;
+  border-color: #99ed25;
   border-radius: 14px;
-  color: #07100f;
+  color: #090c0a;
   height: 50px;
   position: relative;
   width: 50px;
@@ -63,7 +63,7 @@
 
 .passo-chat-launch::after {
   background: #4cbd78;
-  border: 2px solid #A9B99A;
+  border: 2px solid #99ed25;
   border-radius: 50%;
   content: "";
   height: 8px;
@@ -91,12 +91,12 @@
 }
 
 .passo-chat-panel {
-  background: #0b1712;
+  background: #151915;
   border: 1px solid #365345;
   border-radius: 24px;
   bottom: 82px;
   box-shadow: 0 24px 80px #000b;
-  color: #eff7f1;
+  color: #f3f7ef;
   display: flex;
   flex-direction: column;
   height: min(570px, calc(100dvh - 190px));
@@ -128,9 +128,9 @@
 }
 
 .passo-chat-avatar {
-  background: #A9B99A;
+  background: #99ed25;
   border-radius: 14px;
-  color: #07100f;
+  color: #090c0a;
   display: grid;
   flex: 0 0 40px;
   font-size: 17px;
@@ -161,7 +161,7 @@
   background: #ffffff0b;
   border: 1px solid #ffffff25;
   border-radius: 11px;
-  color: #eff7f1;
+  color: #f3f7ef;
   cursor: pointer;
   height: 34px;
   width: 34px;
@@ -197,14 +197,14 @@
 
 .passo-chat-message.user {
   align-self: flex-end;
-  background: #A9B99A;
-  border-color: #A9B99A;
+  background: #99ed25;
+  border-color: #99ed25;
   border-top-right-radius: 5px;
   color: #0a160f;
 }
 
 .passo-chat-message a {
-  color: #A9B99A;
+  color: #99ed25;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -228,8 +228,8 @@
 }
 
 .passo-chat-suggestion:hover {
-  border-color: #A9B99A;
-  color: #A9B99A;
+  border-color: #99ed25;
+  color: #99ed25;
 }
 
 .passo-chat-form {
@@ -241,10 +241,10 @@
 }
 
 .passo-chat-input {
-  background: #07100f;
+  background: #090c0a;
   border: 1px solid #365345;
   border-radius: 13px;
-  color: #eff7f1;
+  color: #f3f7ef;
   flex: 1;
   font: 13px var(--font, "Quicksand", sans-serif);
   height: 44px;
@@ -258,15 +258,15 @@
 }
 
 .passo-chat-input:focus {
-  border-color: rgba(255, 255, 255, .65);
-  box-shadow: 0 0 0 3px #A9B99A1c;
+  border-color: rgba(184, 250, 85, .65);
+  box-shadow: 0 0 0 3px #99ed251c;
 }
 
 .passo-chat-send {
-  background: #A9B99A;
+  background: #99ed25;
   border: 0;
   border-radius: 13px;
-  color: #07100f;
+  color: #090c0a;
   cursor: pointer;
   flex: 0 0 44px;
   font-size: 15px;
@@ -384,20 +384,20 @@ textarea::placeholder {
 }
 
 .passo-chat-send {
-  background: linear-gradient(135deg, #B8C7AA, #91A789);
-  color: #17251C;
+  background: linear-gradient(135deg, #b8fa55, #68c900);
+  color: #1b2119;
   box-shadow: 0 5px 16px rgba(117, 145, 112, .16);
 }
 
 .passo-chat-send:hover {
-  background: linear-gradient(135deg, #CAD6C0, #A9B99A);
-  border-color: #D0DBC8;
+  background: linear-gradient(135deg, #b8fa55, #99ed25);
+  border-color: #b8fa55;
   box-shadow: 0 8px 22px rgba(117, 145, 112, .22);
-  color: #142219;
+  color: #151b13;
 }
 
 .passo-chat-suggestion:hover {
   background: rgba(169, 185, 154, .18);
-  border-color: #A9B99A;
+  border-color: #99ed25;
   color: #F0F4EC;
 }

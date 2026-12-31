@@ -2726,7 +2726,7 @@ textarea {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior-y: contain;
-    scrollbar-color: #91A985 #17231c !important;
+    scrollbar-color: #68c900 #1b2119 !important;
     scrollbar-gutter: stable;
     scrollbar-width: thin !important;
     width: min(520px, calc(100vw - 16px)) !important;
@@ -2738,18 +2738,18 @@ textarea {
   }
 
   .product-viewer .product-viewer-panel.viewer-editorial::-webkit-scrollbar-track {
-    background: #17231c !important;
+    background: #1b2119 !important;
     border-radius: 8px;
   }
 
   .product-viewer .product-viewer-panel.viewer-editorial::-webkit-scrollbar-thumb {
-    background: #91A985 !important;
-    border: 1px solid #17231c;
+    background: #68c900 !important;
+    border: 1px solid #1b2119;
     border-radius: 8px;
   }
 
   .product-viewer .product-viewer-panel.viewer-editorial>.viewer-topbar {
-    background: #0b1511 !important;
+    background: #111511 !important;
     flex: 0 0 58px !important;
     min-height: 58px !important;
     position: sticky !important;
@@ -2783,7 +2783,7 @@ textarea {
   }
 
   .product-viewer .product-viewer-panel.viewer-editorial>.viewer-purchasebar {
-    background: #0b1511 !important;
+    background: #111511 !important;
     bottom: 0 !important;
     flex: 0 0 auto !important;
     position: sticky !important;
@@ -2829,7 +2829,7 @@ textarea {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior-y: contain;
-    scrollbar-color: #91A985 #17231c !important;
+    scrollbar-color: #68c900 #1b2119 !important;
     scrollbar-gutter: stable;
     scrollbar-width: thin !important;
   }
@@ -2840,13 +2840,13 @@ textarea {
   }
 
   .product-viewer .viewer-editorial-body::-webkit-scrollbar-track {
-    background: #17231c !important;
+    background: #1b2119 !important;
     border-radius: 8px;
   }
 
   .product-viewer .viewer-editorial-body::-webkit-scrollbar-thumb {
-    background: #91A985 !important;
-    border: 1px solid #17231c;
+    background: #68c900 !important;
+    border: 1px solid #1b2119;
     border-radius: 8px;
   }
 
