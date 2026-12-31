@@ -78,7 +78,7 @@
 }
 
 #logisticsView .delivery-stats article {
-  background: linear-gradient(145deg, #f3f7ef, #111511);
+  background: radial-gradient(circle at 78% 18%, rgba(169, 185, 154, .17), transparent 25%), radial-gradient(circle at 100% 100%, rgba(78, 132, 99, .2), transparent 38%), linear-gradient(120deg, #101d17 0%, #07100c 72%);
   border: 1px solid rgba(184, 250, 85, .07);
   border-radius: 14px;
   min-width: 0;
@@ -1188,15 +1188,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
 /* PASSO DELIVERY: todos os blocos e campos em uma única coluna no mobile. */
 @media (max-width: 767px) {
+
   #logisticsView .delivery-stats,
   #logisticsView .logistics-order-body {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  #logisticsView .logistics-order-body > .logistics-field,
-  #logisticsView .logistics-order-body > .logistics-field-wide {
+  #logisticsView .logistics-order-body>.logistics-field,
+  #logisticsView .logistics-order-body>.logistics-field-wide {
     grid-column: 1 / -1 !important;
     width: 100%;
   }
