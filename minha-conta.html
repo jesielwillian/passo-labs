@@ -227,32 +227,18 @@
       place-items: center;
       position: absolute;
       right: 9px;
-      top: 5px !important;
-      transition: color .18s ease, transform .18s ease;
+      top: 50% !important;
+      transform: translateY(-50%);
+      transition: color .18s ease, background-color .18s ease;
       width: 38px;
-    }
-
-    .password-toggle::before {
-      background: transparent;
-      border-radius: 10px;
-      content: "";
-      inset: 1px;
-      position: absolute;
-      transition: background .18s ease, inset .18s ease;
-      z-index: -1;
     }
 
     .password-toggle:hover,
     .password-toggle:focus-visible {
+      background: #99ed2518;
       color: var(--lime);
       outline: none;
-      transform: scale(1.08);
-    }
-
-    .password-toggle:hover::before,
-    .password-toggle:focus-visible::before {
-      background: #A9B99A18;
-      inset: 2px;
+      transform: translateY(-50%);
     }
 
     .action {
@@ -1678,8 +1664,8 @@
     .password-wrap .password-toggle,
     .password-wrap .password-toggle:hover,
     .password-wrap .password-toggle:focus-visible {
-      top: 6px;
-      transform: none;
+      top: 50% !important;
+      transform: translateY(-50%);
       transition: color .18s ease, background-color .18s ease;
     }
 

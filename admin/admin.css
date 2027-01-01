@@ -1656,39 +1656,19 @@ html {
   top: 50%;
   touch-action: none;
   transform: translateY(-50%);
-  transition: color .18s ease, transform .18s ease;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: color .18s ease, background-color .18s ease;
   width: 28px;
 }
 
-.password-toggle::before {
-  background: transparent;
-  border-radius: 10px;
-  content: "";
-  inset: 1px;
-  position: absolute;
-  transition: background .18s ease, inset .18s ease;
-  z-index: -1;
-}
-
-.password-toggle:hover::before,
-.password-toggle[aria-pressed="true"]::before,
-.password-toggle:focus-visible::before {
-  background: rgba(169, 185, 154, .12);
-  inset: 0;
-}
-
 .password-toggle:hover,
-.password-toggle[aria-pressed="true"] {
-  background: rgba(169, 185, 154, .12);
-  color: var(--admin-lime);
-  transform: translateY(-50%) scale(1.08);
-}
-
+.password-toggle[aria-pressed="true"],
 .password-toggle:focus-visible {
-  background: rgba(169, 185, 154, .12);
+  background: #99ed2518;
   color: var(--admin-lime);
-  outline: 2px solid var(--admin-lime);
-  outline-offset: 3px;
+  outline: none;
+  transform: translateY(-50%);
 }
 
 .nav-count {
@@ -2703,17 +2683,18 @@ td .admin-custom-select>.custom-select-trigger {
   place-items: center;
   position: absolute;
   right: 5px;
-  top: 5px;
-  transition: color .18s ease, transform .18s ease;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: color .18s ease, background-color .18s ease;
   width: 32px;
 }
 
 .driver-password-toggle:focus-visible,
 .driver-password-toggle:hover {
-  background: rgba(169, 185, 154, .12);
+  background: #99ed2518;
   color: var(--admin-lime);
   outline: none;
-  transform: scale(1.08);
+  transform: translateY(-50%);
 }
 
 .driver-form-message {
