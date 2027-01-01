@@ -3118,3 +3118,59 @@ input:disabled {
   color: #b8fa55;
   color: #090c0a;
 }
+
+/* Mobile/tablet navigation: account action follows the Passo visual system. */
+@media (max-width: 1100px) {
+  .header .nav-links a.account-auth-link {
+    align-items: center;
+    align-self: stretch;
+    background: linear-gradient(135deg, rgba(153, 237, 37, .14), rgba(153, 237, 37, .07));
+    border: 1px solid rgba(153, 237, 37, .42);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+    color: var(--white, #f3f7ef);
+    display: flex;
+    gap: 11px;
+    justify-content: flex-start;
+    margin: 10px 0 3px;
+    min-height: 50px;
+    padding: 11px 14px;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    width: 100%;
+  }
+
+  .header .nav-links a.account-auth-link i {
+    align-items: center;
+    background: rgba(153, 237, 37, .13);
+    border: 1px solid rgba(153, 237, 37, .24);
+    border-radius: 10px;
+    color: var(--lime, #99ed25);
+    display: inline-flex;
+    flex: 0 0 30px;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+  }
+
+  .header .nav-links a.account-auth-link:hover,
+  .header .nav-links a.account-auth-link:focus-visible,
+  .header .nav-links a.account-auth-link:active {
+    background: rgba(153, 237, 37, .19);
+    border-color: var(--lime, #99ed25);
+    color: var(--lime, #99ed25);
+    box-shadow: 0 0 0 3px rgba(153, 237, 37, .08);
+    outline: none;
+  }
+
+  .header .nav-links a.account-auth-link:last-child {
+    border-bottom: 1px solid rgba(153, 237, 37, .42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-links a.account-auth-link,
+  .header .nav-links a.account-auth-link i {
+    transition: none;
+  }
+}
