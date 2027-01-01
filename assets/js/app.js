@@ -1112,7 +1112,8 @@
   $("#year").textContent = new Date().getFullYear();
   const scrollDiscover = $("#scrollDiscover"),
     backToTop = $("#backToTop"),
-    reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)"),
+    desktopViewport = window.matchMedia("(min-width: 1025px)");
   scrollDiscover?.addEventListener("click", () => {
     const target = $(".ticker");
     if (!target) return;
@@ -1122,15 +1123,29 @@
       behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   });
-  const updateBackToTop = () =>
-    backToTop?.classList.toggle("is-visible", window.scrollY > 320);
+  const updateBackToTop = () => {
+    if (!backToTop) return;
+
+    const enabled = desktopViewport.matches;
+    backToTop.hidden = !enabled;
+    backToTop.setAttribute("aria-hidden", String(!enabled));
+    backToTop.tabIndex = enabled ? 0 : -1;
+    backToTop.classList.toggle(
+      "is-visible",
+      enabled && window.scrollY > 320,
+    );
+  };
+
   window.addEventListener("scroll", updateBackToTop, { passive: true });
-  backToTop?.addEventListener("click", () =>
+  desktopViewport.addEventListener("change", updateBackToTop);
+  backToTop?.addEventListener("click", () => {
+    if (!desktopViewport.matches) return;
+
     window.scrollTo({
       top: 0,
       behavior: reducedMotion.matches ? "auto" : "smooth",
-    }),
-  );
+    });
+  });
   updateBackToTop();
   renderProducts();
   updateCart();

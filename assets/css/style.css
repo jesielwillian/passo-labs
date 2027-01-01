@@ -222,10 +222,14 @@ img {
 }
 
 
-/* O botão voltar ao topo fica disponível somente em desktops. */
-@media (max-width: 1024px) {
+/* O botão voltar ao topo existe visualmente apenas no desktop. */
+.back-to-top {
+  display: none !important;
+}
+
+@media (min-width: 1025px) {
   .back-to-top {
-    display: none !important;
+    display: flex !important;
   }
 }
 
@@ -3483,13 +3487,6 @@ a:focus-visible {
 
   .footer-bottom>.footer-copyright>span {
     white-space: nowrap;
-  }
-
-  .back-to-top {
-    bottom: 18px;
-    height: 42px;
-    right: 18px;
-    width: 42px;
   }
 
   .checkout-intro h1 {
