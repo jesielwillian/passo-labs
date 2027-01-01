@@ -4560,3 +4560,35 @@ body .field textarea:focus {
   scale: none !important;
   transition: color .18s ease, background-color .18s ease !important;
 }
+
+
+/* Botão Editar dos cards de produtos — identidade visual Passo Labs */
+#productsView .product-card-actions [data-edit] {
+  background: rgba(153, 237, 37, .08);
+  border: 1px solid rgba(153, 237, 37, .38);
+  color: var(--admin-lime, #99ed25);
+  box-shadow: none;
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+#productsView .product-card-actions [data-edit]:hover {
+  background: linear-gradient(135deg, #d0ff8a, #99ed25);
+  border-color: #99ed25;
+  color: #10190a;
+  box-shadow: 0 8px 20px rgba(153, 237, 37, .16);
+  transform: translateY(-2px);
+}
+
+#productsView .product-card-actions [data-edit]:focus-visible {
+  outline: 2px solid #d0ff8a;
+  outline-offset: 3px;
+}
+
+#productsView .product-card-actions [data-edit]:active {
+  transform: translateY(0);
+}
