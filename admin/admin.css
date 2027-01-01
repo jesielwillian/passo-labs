@@ -1641,54 +1641,32 @@ html {
 .password-toggle {
   background: transparent;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   color: #8fa99a;
   cursor: pointer;
   display: grid;
   font-size: 14px;
-  height: 28px;
-  isolation: isolate;
+  height: 36px;
   padding: 0;
   place-items: center;
   position: absolute;
   right: 7px;
-  top: 50%;
-  touch-action: none;
+  top: calc(50% + 4px);
   transform: translateY(-50%);
-  transition: color .18s ease, transform .18s ease;
-  width: 28px;
-  z-index: 0;
+  transition: color .18s ease, background-color .18s ease;
+  width: 36px;
+  z-index: 1;
 }
 
-.password-toggle::before {
-  background: transparent;
-  border-radius: 10px;
-  content: "";
-  inset: 1px;
-  position: absolute;
-  transition: background .18s ease, inset .18s ease;
-  z-index: -1;
-}
 
-.password-toggle:hover::before,
-.password-toggle[aria-pressed="true"]::before,
-.password-toggle:focus-visible::before {
-  background: rgba(169, 185, 154, .12);
-  inset: 0;
-}
 
 .password-toggle:hover,
-.password-toggle[aria-pressed="true"] {
-  background: rgba(169, 185, 154, .12);
-  color: var(--admin-lime);
-  transform: translateY(-50%);
-}
-
+.password-toggle[aria-pressed="true"],
 .password-toggle:focus-visible {
-  background: rgba(169, 185, 154, .12);
+  background: #99ed2518;
   color: var(--admin-lime);
-  outline: 2px solid var(--admin-lime);
-  outline-offset: 3px;
+  outline: none;
+  transform: translateY(-50%);
 }
 
 .nav-count {
@@ -2695,25 +2673,26 @@ td .admin-custom-select>.custom-select-trigger {
 .driver-password-toggle {
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   color: var(--admin-muted);
   cursor: pointer;
   display: grid;
-  height: 32px;
+  height: 36px;
   place-items: center;
   position: absolute;
-  right: 5px;
-  top: 5px;
-  transition: color .18s ease, transform .18s ease;
-  width: 32px;
+  right: 7px;
+  top: calc(50% + 4px);
+  transform: translateY(-50%);
+  transition: color .18s ease, background-color .18s ease;
+  width: 36px;
 }
 
 .driver-password-toggle:focus-visible,
 .driver-password-toggle:hover {
-  background: rgba(169, 185, 154, .12);
+  background: #99ed2518;
   color: var(--admin-lime);
   outline: none;
-  transform: scale(1.08);
+  transform: translateY(-50%);
 }
 
 .driver-form-message {
@@ -4272,15 +4251,14 @@ textarea::placeholder {
 }
 
 .password-toggle,
-.driver-password-toggle,
 .password-toggle:hover,
 .password-toggle:focus-visible,
+.driver-password-toggle,
 .driver-password-toggle:hover,
 .driver-password-toggle:focus-visible {
-  top: 50% !important;
+  top: calc(50% + 4px) !important;
   bottom: auto !important;
   transform: translateY(-50%) !important;
-  transition: color .18s ease, background-color .18s ease !important;
 }
 
 body input:focus,

@@ -218,44 +218,27 @@
     .password-toggle {
       background: transparent;
       border: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       color: #8fa99a;
       cursor: pointer;
       display: grid;
       font-size: 14px;
-      height: 28px;
-      isolation: isolate;
+      height: 36px;
       padding: 0;
       place-items: center;
       position: absolute;
       right: 7px;
-      top: 50%;
+      top: calc(50% + 4px);
       touch-action: none;
       transform: translateY(-50%);
-      transition: color .18s ease, transform .18s ease;
-      width: 28px;
-      z-index: 0;
-    }
-
-    .password-toggle::before {
-      background: transparent;
-      border-radius: 10px;
-      content: "";
-      inset: 1px;
-      position: absolute;
-      transition: background .18s ease, inset .18s ease;
-      z-index: -1;
-    }
-
-    .password-toggle:hover::before,
-    .password-toggle:focus-visible::before {
-      background: rgba(169, 185, 154, .12);
-      inset: 0;
+      transition: color .18s ease, background-color .18s ease;
+      width: 36px;
+      z-index: 1;
     }
 
     .password-toggle:hover,
     .password-toggle:focus-visible {
-      background: rgba(169, 185, 154, .12);
+      background: #99ed2518;
       color: var(--lime);
       outline: none;
       transform: translateY(-50%);
