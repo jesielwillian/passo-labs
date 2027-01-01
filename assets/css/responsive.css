@@ -3174,3 +3174,23 @@ input:disabled {
     transition: none;
   }
 }
+
+
+/* Correção final: bordas do botão Minha conta sempre verdes no menu mobile. */
+@media (max-width: 1100px) {
+  .header .nav-links a.account-auth-link,
+  .header .nav-links a.account-auth-link:link,
+  .header .nav-links a.account-auth-link:visited,
+  .header .nav-links a.account-auth-link:hover,
+  .header .nav-links a.account-auth-link:focus,
+  .header .nav-links a.account-auth-link:focus-visible,
+  .header .nav-links a.account-auth-link:active {
+    border: 1px solid var(--lime, #99ed25) !important;
+    border-bottom: 1px solid var(--lime, #99ed25) !important;
+    outline-color: var(--lime, #99ed25) !important;
+  }
+
+  .header .nav-links a.account-auth-link > i {
+    border: 1px solid var(--lime, #99ed25) !important;
+  }
+}
