@@ -1639,11 +1639,9 @@ html {
 }
 
 .password-toggle {
-  align-items: center;
   background: transparent;
   border: 0;
   border-radius: 10px;
-  box-sizing: border-box;
   color: #8fa99a;
   cursor: pointer;
   display: grid;
@@ -1653,22 +1651,44 @@ html {
   padding: 0;
   place-items: center;
   position: absolute;
-  right: 8px;
+  right: 7px;
   top: 50%;
-  touch-action: manipulation;
-  transform: translateY(-50%) !important;
-  transition: color .18s ease, background-color .18s ease;
+  touch-action: none;
+  transform: translateY(-50%);
+  transition: color .18s ease, transform .18s ease;
   width: 28px;
-  z-index: 1;
+  z-index: 0;
+}
+
+.password-toggle::before {
+  background: transparent;
+  border-radius: 10px;
+  content: "";
+  inset: 1px;
+  position: absolute;
+  transition: background .18s ease, inset .18s ease;
+  z-index: -1;
+}
+
+.password-toggle:hover::before,
+.password-toggle[aria-pressed="true"]::before,
+.password-toggle:focus-visible::before {
+  background: rgba(169, 185, 154, .12);
+  inset: 0;
 }
 
 .password-toggle:hover,
-.password-toggle[aria-pressed="true"],
-.password-toggle:focus-visible {
-  background: #99ed2518;
+.password-toggle[aria-pressed="true"] {
+  background: rgba(169, 185, 154, .12);
   color: var(--admin-lime);
-  outline: none;
-  transform: translateY(-50%) !important;
+  transform: translateY(-50%);
+}
+
+.password-toggle:focus-visible {
+  background: rgba(169, 185, 154, .12);
+  color: var(--admin-lime);
+  outline: 2px solid var(--admin-lime);
+  outline-offset: 3px;
 }
 
 .nav-count {
@@ -2675,27 +2695,25 @@ td .admin-custom-select>.custom-select-trigger {
 .driver-password-toggle {
   background: transparent;
   border: 0;
-  border-radius: 10px;
-  box-sizing: border-box;
+  border-radius: 8px;
   color: var(--admin-muted);
   cursor: pointer;
   display: grid;
-  height: 30px;
+  height: 32px;
   place-items: center;
   position: absolute;
-  right: 7px;
-  top: 50%;
-  transform: translateY(-50%) !important;
-  transition: color .18s ease, background-color .18s ease;
-  width: 30px;
+  right: 5px;
+  top: 5px;
+  transition: color .18s ease, transform .18s ease;
+  width: 32px;
 }
 
 .driver-password-toggle:focus-visible,
 .driver-password-toggle:hover {
-  background: #99ed2518;
+  background: rgba(169, 185, 154, .12);
   color: var(--admin-lime);
   outline: none;
-  transform: translateY(-50%) !important;
+  transform: scale(1.08);
 }
 
 .driver-form-message {
