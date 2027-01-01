@@ -236,12 +236,15 @@
       transition: none;
     }
 
-    .password-wrap .password-toggle:hover {
+    .password-wrap .password-toggle:hover,
+    .password-wrap .password-toggle:focus,
+    .password-wrap .password-toggle:focus-visible,
+    .password-wrap .password-toggle:active {
       background: #99ed2518;
       color: var(--lime);
-    }
-
-    .password-wrap .password-toggle:focus-visible {
+      transform: translateY(-50%);
+      translate: none;
+      scale: none;
       outline: none;
     }
 
