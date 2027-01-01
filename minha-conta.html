@@ -209,10 +209,13 @@
 
     .password-wrap {
       position: relative;
+      display: flex;
+      align-items: center;
     }
 
     .password-wrap .field {
       padding-right: 54px;
+      width: 100%;
     }
 
     .password-wrap .password-toggle {
@@ -224,6 +227,7 @@
       display: grid;
       place-items: center;
       padding: 0;
+      margin: 0;
       border: 0;
       border-radius: 9px;
       background: transparent;
@@ -232,14 +236,13 @@
       transition: none;
     }
 
-    .password-wrap .password-toggle:hover,
-    .password-wrap .password-toggle:focus-visible {
+    .password-wrap .password-toggle:hover {
       background: #99ed2518;
       color: var(--lime);
+    }
+
+    .password-wrap .password-toggle:focus-visible {
       outline: none;
-      transform: translateY(-50%);
-      translate: 0 0;
-      scale: 1;
     }
 
     .action {
