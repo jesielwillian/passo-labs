@@ -3263,7 +3263,7 @@ td .admin-custom-select>.custom-select-trigger {
 #driversView .driver-row-actions {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 12px;
 }
 
