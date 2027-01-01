@@ -1648,23 +1648,17 @@ html {
   cursor: pointer;
   display: grid;
   font-size: 14px;
-  height: 36px;
+  height: 28px;
   isolation: isolate;
   padding: 0;
   place-items: center;
   position: absolute;
-  right: 5px;
+  right: 8px;
   top: 50%;
-  touch-action: none;
-  transform: translateY(-50%);
-  top: 50%;
-  transform: translateY(-50%);
-  transition: color .18s ease, background-color .18s ease;
-  width: 28px;
   touch-action: manipulation;
   transform: translateY(-50%) !important;
   transition: color .18s ease, background-color .18s ease;
-  width: 36px;
+  width: 28px;
   z-index: 1;
 }
 
@@ -1674,7 +1668,6 @@ html {
   background: #99ed2518;
   color: var(--admin-lime);
   outline: none;
-  transform: translateY(-50%);
   transform: translateY(-50%) !important;
 }
 
@@ -2687,17 +2680,14 @@ td .admin-custom-select>.custom-select-trigger {
   color: var(--admin-muted);
   cursor: pointer;
   display: grid;
-  height: 36px;
+  height: 30px;
   place-items: center;
   position: absolute;
-  right: 5px;
+  right: 7px;
   top: 50%;
-  transform: translateY(-50%);
-  transition: color .18s ease, background-color .18s ease;
-  width: 32px;
   transform: translateY(-50%) !important;
   transition: color .18s ease, background-color .18s ease;
-  width: 36px;
+  width: 30px;
 }
 
 .driver-password-toggle:focus-visible,
@@ -2705,7 +2695,6 @@ td .admin-custom-select>.custom-select-trigger {
   background: #99ed2518;
   color: var(--admin-lime);
   outline: none;
-  transform: translateY(-50%);
   transform: translateY(-50%) !important;
 }
 
