@@ -2940,18 +2940,6 @@ a:focus-visible {
 }
 
 @media (max-width: 1000px) {
-
-  .back-to-top,
-  .back-top,
-  #backTop,
-  #backToTop,
-  #back-to-top {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
   .hero-tech-grid {
     grid-template-columns: 0.9fr 1.1fr;
     min-height: 0;
@@ -4084,18 +4072,6 @@ a:focus-visible {
 }
 
 @media (max-width: 760px) {
-
-  .back-to-top,
-  .back-top,
-  #backTop,
-  #backToTop,
-  #back-to-top {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
   .product-viewer-panel {
     grid-template-columns: 1fr;
     max-height: 92vh;

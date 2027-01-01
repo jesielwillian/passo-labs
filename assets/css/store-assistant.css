@@ -321,6 +321,7 @@
   }
 
   .passo-back-top {
+    display: none;
     bottom: 14px;
     right: 14px;
   }
