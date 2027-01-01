@@ -4830,8 +4830,8 @@ a:focus-visible {
 
 .nav-links a.account-auth-link {
   align-items: center;
-  background: rgba(186, 255, 0, .08);
-  border: 1px solid rgba(186, 255, 0, .34);
+  background: rgba(153, 237, 37, .05);
+  border: 1px solid rgba(153, 237, 37, .22);
   border-radius: 999px;
   color: #dce9e1;
   display: inline-flex;
@@ -4850,8 +4850,8 @@ a:focus-visible {
 
 .nav-links a.account-auth-link:focus-visible,
 .nav-links a.account-auth-link:hover {
-  background: rgba(186, 255, 0, .16);
-  border-color: #99ed25;
+  background: rgba(153, 237, 37, .10);
+  border-color: rgba(153, 237, 37, .55);
   color: #99ed25;
   transform: none;
 }
