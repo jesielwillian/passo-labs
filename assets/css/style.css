@@ -2241,6 +2241,7 @@ a:focus-visible {
   background: var(--lime);
   border-color: var(--lime);
   color: #090c0a;
+  transform: translateY(-2px);
 }
 
 .favorites-trigger.has-favorites {
@@ -8875,26 +8876,6 @@ select:-webkit-autofill:focus {
     left: 7px;
     right: 7px;
   }
-}
-
-#favoritesJump.favorites-trigger,
-#favoritesJump.favorites-trigger:hover,
-#favoritesJump.favorites-trigger:focus-visible,
-#favoritesJump.favorites-trigger.has-favorites,
-#favoritesJump.favorites-trigger.has-favorites:hover,
-#favoritesJump.favorites-trigger.has-favorites:focus-visible {
-  background: #14251a !important;
-  border-color: #68c900 !important;
-  color: #b8fa55 !important;
-}
-
-#favoritesJump.favorites-trigger>i,
-#favoritesJump.favorites-trigger:hover>i,
-#favoritesJump.favorites-trigger:focus-visible>i,
-#favoritesJump.favorites-trigger.has-favorites>i,
-#favoritesJump.favorites-trigger.has-favorites:hover>i,
-#favoritesJump.favorites-trigger.has-favorites:focus-visible>i {
-  color: #b8fa55 !important;
 }
 
 .search-top {
