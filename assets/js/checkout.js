@@ -249,7 +249,7 @@
         const message = ["Olá! Preciso de ajuda com minha sacola na PASSO LABS:", ...lines, `Subtotal: ${money(subtotal)}`, "Ainda não finalizei o pedido."].join("\n");
         whatsapp.href = `https://wa.me/55982444013?text=${encodeURIComponent(message)}`;
       }
-    } catch { /* O resumo e o checkout continuam funcionais sem armazenamento local. */ }
+    } catch {  }
   };
   renderCheckoutSummary();
   fetch("/api/products", {
@@ -268,7 +268,7 @@
         product.name = remote.name || product.name;
         product.category = remote.category || product.category;
         product.price = Number(remote.price);
-        if (remote.image && /^https:\/\//i.test(remote.image))
+        if (remote.image && /^https:\/\
           product.colors[0] = remote.image;
       });
       cart = cart.map((item) => {

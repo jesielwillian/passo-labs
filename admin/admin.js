@@ -1254,7 +1254,7 @@
                 <input
                   data-logistics-track-url
                   maxlength="500"
-                  placeholder="https://..."
+                  placeholder="https:
                   value="${escapeHtml(o.tracking_url || "")}"
                 >
               </div>

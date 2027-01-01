@@ -2231,7 +2231,6 @@ a:focus-visible {
   display: none;
 }
 
-/* Botão de favoritos: superfície verde integrada à identidade visual. */
 .favorites-trigger {
   background: #20351d;
   border-color: #526b3d;
@@ -8662,7 +8661,6 @@ select:-webkit-autofill:focus {
   opacity: .78;
 }
 
-/* Link direto para a página completa do produto. */
 .product-details-link {
   display: inline-flex;
   align-items: center;
@@ -8687,7 +8685,6 @@ select:-webkit-autofill:focus {
   border-radius: 3px;
 }
 
-/* CTA de detalhes: acabamento discreto na cor oficial da marca */
 .product-details-link,
 .product-details-link:visited {
   display: inline-flex;
@@ -8720,7 +8717,6 @@ select:-webkit-autofill:focus {
   outline-offset: 3px;
 }
 
-/* Ajuste final: eliminar superfícies cinza/brancas que destoam da paleta verde */
 .icon-btn {
   background: #17251b;
   border-color: #465b36;
@@ -8769,7 +8765,6 @@ select:-webkit-autofill:focus {
   --passo-focus-ring: rgba(153, 237, 37, .22);
 }
 
-/* Newsletter: campo integrado à identidade verde-escura */
 .newsletter-form input,
 .newsletter-form input[type="email"] {
   background: #151b13 !important;
@@ -8796,7 +8791,6 @@ select:-webkit-autofill:focus {
   outline: none;
 }
 
-/* Favoritos: estados com contraste consistente no catálogo e no cabeçalho. */
 .favorites-trigger,
 .favorites-trigger.icon-btn {
   background: #14251a;
@@ -8846,8 +8840,6 @@ select:-webkit-autofill:focus {
   color: #ffffff;
 }
 
-
-/* Correção de camada: o botão Adicionar à sacola deve ficar acima da imagem. */
 .product-image {
   isolation: isolate;
 }
@@ -8886,9 +8878,6 @@ select:-webkit-autofill:focus {
   }
 }
 
-
-/* Correção definitiva do ícone de favoritos no cabeçalho.
-   Mantém o coração verde-limão mesmo com favorito ativo e durante o hover. */
 #favoritesJump.favorites-trigger,
 #favoritesJump.favorites-trigger:hover,
 #favoritesJump.favorites-trigger:focus-visible,
@@ -8909,8 +8898,6 @@ select:-webkit-autofill:focus {
   color: #b8fa55 !important;
 }
 
-
-/* Busca: borda única no contorno externo do campo */
 .search-top {
   border: 1px solid #344b36;
   border-radius: 15px;
@@ -9047,7 +9034,6 @@ select:-webkit-autofill:focus {
   }
 }
 
-/* Busca: um único contorno externo, mais espesso */
 .search-top {
   border: 2px solid #344b36 !important;
   border-radius: 15px;
@@ -9075,9 +9061,6 @@ select:-webkit-autofill:focus {
   outline: 0 !important;
 }
 
-/* =========================================================
-   CARRINHO — identidade visual PASSO LABS
-   ========================================================= */
 .cart-drawer {
   background: var(--paper);
   border-left: 1px solid var(--line);
@@ -9337,7 +9320,6 @@ select:-webkit-autofill:focus {
   }
 }
 
-/* Selects e opções: sem animações, transições ou deslocamentos. */
 :where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
   animation: none !important;
   transition: none !important;

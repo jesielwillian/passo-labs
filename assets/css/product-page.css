@@ -794,7 +794,6 @@ a:focus-visible {
     transition: none !important;}
 }
 
-/* Acabamento arredondado consistente da página de produto */
 .pd-header,
 .pd-gallery,
 .pd-info,
@@ -932,7 +931,6 @@ a:focus-visible {
   ;}
 }
 
-/* Layout editorial em duas colunas: produto à esquerda, compra à direita */
 @media (min-width: 860px) {
   .pd-main {
     width: min(1320px, 100%);
@@ -1010,7 +1008,6 @@ a:focus-visible {
   ;}
 }
 
-/* Em tablets, a coluna única evita comprimir os controles de compra. */
 @media (min-width:560px) and (max-width:859px) {
   .pd-main {
     width: min(760px, 100%);
@@ -1071,7 +1068,7 @@ a:focus-visible {
   .pd-main-image img {transform-origin: 50% 55%
   ;}
 }
-/* Favorito da página de produto: contraste claro entre repouso e seleção. */
+
 .pd-favorite {
   background: #173321;
   border-color: #527a43;
@@ -1093,7 +1090,6 @@ a:focus-visible {
   color: #25130e;
 }
 
-/* Selects e opções: sem animações, transições ou deslocamentos. */
 :where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
   animation: none !important;
   transition: none !important;

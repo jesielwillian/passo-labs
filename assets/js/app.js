@@ -19,7 +19,7 @@
             config.supabaseAnonKey,
             {
               auth: {
-                // Deve usar a mesma sessão criada em customer-account.js.
+                
                 storageKey: "passo-customer-auth",
                 persistSession: true,
                 autoRefreshToken: true,

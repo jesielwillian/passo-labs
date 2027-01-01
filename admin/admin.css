@@ -1658,8 +1658,6 @@ html {
   z-index: 1;
 }
 
-
-
 .password-toggle:hover,
 .password-toggle[aria-pressed="true"],
 .password-toggle:focus-visible {
@@ -4312,7 +4310,6 @@ body .field textarea:focus {
   outline: none;
 }
 
-/* Ajustes mobile: catálogo em coluna única e ação Editar sempre legível. */
 @media (max-width: 680px) {
   #productsView .product-cards {
     grid-template-columns: minmax(0, 1fr);
@@ -4354,12 +4351,6 @@ body .field textarea:focus {
   }
 }
 
-/* =========================================================
-   PALETA SEMÂNTICA DOS BOTÕES DO PAINEL ADMINISTRATIVO
-   Cada ação possui uma cor própria, mantendo contraste.
-   ========================================================= */
-
-/* Navegação e ações principais */
 .app .sidebar .nav-item {
   background: transparent;
   border: 1px solid transparent;
@@ -4389,7 +4380,6 @@ body .field textarea:focus {
   color: #ffd0d0;
 }
 
-/* Botões principais: criar, salvar e atualizar */
 #newProduct,
 #createDriverButton,
 #saveProduct,
@@ -4411,7 +4401,6 @@ body .field textarea:focus {
   color: #10190a;
 }
 
-/* Ações secundárias e edição */
 .btn-light,
 .product-card-actions .btn,
 #chooseProductImage {
@@ -4428,7 +4417,6 @@ body .field textarea:focus {
   color: #e0f3ff;
 }
 
-/* Ações positivas: confirmar, ativar e salvar */
 .admin-action-btn.is-success,
 .admin-action-btn[data-save-logistics] {
   background: rgba(34, 197, 94, .15);
@@ -4443,7 +4431,6 @@ body .field textarea:focus {
   color: #dcfce7;
 }
 
-/* Atenção: desativar ou alterar estado */
 .admin-action-btn.is-warning {
   background: rgba(245, 158, 11, .14);
   border-color: rgba(251, 191, 36, .45);
@@ -4456,7 +4443,6 @@ body .field textarea:focus {
   color: #ffedd5;
 }
 
-/* Exclusão e ações destrutivas */
 .admin-action-btn.is-danger,
 .btn-delete-message,
 .icon-button.delete,
@@ -4475,7 +4461,6 @@ body .field textarea:focus {
   color: #fee2e2;
 }
 
-/* Arquivar e ações neutras */
 .admin-action-btn.is-neutral {
   background: rgba(139, 156, 174, .13);
   border-color: rgba(148, 163, 184, .38);
@@ -4488,7 +4473,6 @@ body .field textarea:focus {
   color: #f1f5f9;
 }
 
-/* Gerenciar entrega: azul-petróleo */
 .order-delivery-toggle {
   background: rgba(14, 165, 233, .12);
   border: 1px solid rgba(56, 189, 248, .35);
@@ -4502,7 +4486,6 @@ body .field textarea:focus {
   color: #e0f2fe;
 }
 
-/* Fechar e controles compactos */
 .icon-button,
 .sidebar-close {
   background: rgba(148, 163, 184, .10);
@@ -4517,7 +4500,6 @@ body .field textarea:focus {
   color: #fff;
 }
 
-/* Remover heranças de cinza em controles pequenos de estoque */
 .stock-step-button {
   background: rgba(104, 201, 0, .12);
   border-color: rgba(153, 237, 37, .32);
@@ -4530,7 +4512,6 @@ body .field textarea:focus {
   color: #eaffd1;
 }
 
-/* Selects e opções: sem animações, transições ou deslocamentos. */
 :where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
   animation: none !important;
   transition: none !important;
@@ -4545,7 +4526,6 @@ body .field textarea:focus {
   transition: none !important;
 }
 
-/* Correção definitiva: olhinho centralizado no campo, inclusive no hover/foco. */
 .password-field > .password-toggle,
 .password-field > .password-toggle:hover,
 .password-field > .password-toggle:focus,
@@ -4571,8 +4551,6 @@ body .field textarea:focus {
   scale: none !important;
 }
 
-
-/* Alinhamento fixo dos controles de senha: centralizados no input e sem salto no hover/foco. */
 .password-field,
 .driver-password-field {
   position: relative;
@@ -4604,8 +4582,6 @@ body .field textarea:focus {
   transition: color .18s ease, background-color .18s ease !important;
 }
 
-
-/* Ajuste fino do botão de visibilidade: área de hover menor e alinhamento central. */
 .password-field > .password-toggle,
 .password-field > .password-toggle:hover,
 .password-field > .password-toggle:focus,

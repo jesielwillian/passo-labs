@@ -1,5 +1,5 @@
--- PASSO DELIVERY: histórico automático seguro e suporte à última posição GPS.
--- Executar uma vez no Supabase SQL Editor. Não concede acesso a anon/authenticated.
+
+
 
 alter table public.orders
   add column if not exists processing_at timestamptz;
@@ -86,7 +86,7 @@ begin
 end;
 $$;
 
--- Trigger executa como função proprietária (SECURITY DEFINER), não abre RLS da tabela.
+
 drop trigger if exists passo_order_status_stamp on public.orders;
 create trigger passo_order_status_stamp
   before insert or update of status on public.orders
@@ -97,5 +97,5 @@ create trigger passo_order_status_history
   after insert or update of status on public.orders
   for each row execute function public.passo_log_order_status_change();
 
--- Eventos antigos continuam intactos; não se apagam coordenadas GPS.
+
 notify pgrst, 'reload schema';

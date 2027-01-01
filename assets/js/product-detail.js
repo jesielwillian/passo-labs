@@ -58,7 +58,7 @@
         $("stockStatus").textContent = total > 0 ? `${total} unidade(s) disponíveis nas variações` : "Sem estoque nas variações cadastradas";
         $("addToCart").disabled = total === 0;
       }
-    } catch { /* O checkout mantém a validação autoritativa do estoque. */ }
+    } catch {  }
   }
   function renderRelated() {
     const related = catalog.filter((item) => item.id !== product.id && item.category === product.category).concat(catalog.filter((item) => item.id !== product.id && item.category !== product.category)).slice(0,4);
@@ -79,7 +79,7 @@
         $("stockStatus").textContent = stock === null ? "Consulte a disponibilidade no checkout." : stock > 0 ? `${stock} unidade(s) disponível(is) no estoque geral` : "Produto temporariamente indisponível";
         $("addToCart").disabled = stock === 0;
       }
-    } catch { /* O catálogo local mantém a página navegável quando a API não está disponível. */ }
+    } catch {  }
   }
   async function loadReviews() {
     try {
@@ -91,7 +91,7 @@
       $("productRating").innerHTML = `<span>${"★".repeat(Math.round(average))}${"☆".repeat(5-Math.round(average))}</span><small>${reviews.length ? `${average.toFixed(1)} · ${reviews.length} avaliação(ões)` : "Ainda sem avaliações"}</small>`;
       $("reviewSummary").textContent = reviews.length ? `${average.toFixed(1)} de 5 · ${reviews.length} avaliações` : "Seja a primeira pessoa a avaliar";
       $("reviewsList").innerHTML = reviews.length ? reviews.slice(0,6).map((review) => `<article class="pd-review"><strong>${escapeHtml(review.author_name || "Cliente PASSO")}</strong><span>${"★".repeat(Number(review.rating)||0)}${"☆".repeat(5-(Number(review.rating)||0))}</span><p>${escapeHtml(review.comment || "Compra verificada.")}</p></article>`).join("") : "<p class='pd-review-note'>Este produto ainda não recebeu avaliações.</p>";
-    } catch { /* Avaliações são complementares e não bloqueiam a compra. */ }
+    } catch {  }
   }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char])); }
   function addToCart() {
@@ -135,7 +135,7 @@
     $("addToCart").addEventListener("click", addToCart);
     loadCatalogData().finally(() => {
       const offer = {"@type":"Offer",price:product.price.toFixed(2),priceCurrency:"BRL",url:location.href};
-      if (stock !== null) offer.availability = stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
+      if (stock !== null) offer.availability = stock > 0 ? "https:
       const structuredData = {"@context":"https://schema.org","@type":"Product",name:product.name,description:product.desc,image:product.colors.map((color)=>new URL(imagePath(product,color[2]),location.href).href),brand:{"@type":"Brand",name:"PASSO LABS"},offers:offer};
       const script = document.createElement("script"); script.type="application/ld+json"; script.textContent=JSON.stringify(structuredData); document.head.append(script);
     });

@@ -1243,26 +1243,24 @@
       display: inline-flex;
       gap: 8px
     }
-  
-    /* Alinhamento estável do botão de mostrar/ocultar senha */
+
     .password-wrap .password-toggle,
     .password-wrap .password-toggle:hover,
     .password-wrap .password-toggle:focus,
     .password-wrap .password-toggle:focus-visible,
     .password-wrap .password-toggle:active {
-      top: 50% !important;
-      right: 7px !important;
-      bottom: auto !important;
-      width: 36px !important;
-      height: 36px !important;
+      bottom: auto;
       display: grid;
-      place-items: center;
+      height: 36px;
       line-height: 1;
-      transform: translateY(-50%) !important;
-      translate: none !important;
-      scale: none !important;
+      place-items: center;
+      right: 7px;
+      scale: none;
+      top: 45%;
+      transform: translateY(-50%);
+      translate: none;
+      width: 36px;
     }
-
   </style>
   <style>
     .account-order-total {

@@ -1,5 +1,5 @@
--- PASSO: compatibilidade da tabela orders com o checkout atual
--- Execute no Supabase SQL Editor. Não apaga pedidos nem libera acesso público.
+
+
 
 begin;
 
@@ -47,7 +47,7 @@ alter table public.orders add constraint orders_status_check
 
 commit;
 
--- Verificação pós-migração: deve retornar todas as colunas listadas.
+
 select column_name
 from information_schema.columns
 where table_schema = 'public' and table_name = 'orders'

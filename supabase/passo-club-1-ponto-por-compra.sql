@@ -1,6 +1,6 @@
--- PASSO CLUB: 1 ponto por unidade de produto em cada compra aprovada.
--- Corrige lançamentos existentes e cria lançamentos ausentes para pedidos aprovados.
--- Respeita a data inicial configurada em passo_club_config.
+
+
+
 
 with order_quantities as (
   select

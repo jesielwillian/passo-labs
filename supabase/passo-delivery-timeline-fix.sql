@@ -1,5 +1,5 @@
--- PASSO DELIVERY: histórico automático e seguro de mudanças de status.
--- Execute no Supabase SQL Editor. Não concede acesso direto a anon/authenticated.
+
+
 create or replace function public.passo_log_order_status_change()
 returns trigger
 language plpgsql

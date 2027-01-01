@@ -378,7 +378,6 @@ textarea::placeholder {font-weight: 500 !important;
   color: #F0F4EC;
 }
 
-/* Selects e opções: sem animações, transições ou deslocamentos. */
 :where(select, option, .custom-select, .custom-select *, .admin-floating-select-menu, .admin-floating-select-menu *) {
   animation: none !important;
   transition: none !important;

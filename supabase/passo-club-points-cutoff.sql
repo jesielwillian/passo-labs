@@ -1,6 +1,6 @@
--- PASSO CLUB: configura o marco inicial da nova contagem de pontos.
--- Execute este arquivo ANTES de publicar a versão atualizada do server.js.
--- Ele não apaga pedidos, clientes, pagamentos nem o extrato existente.
+
+
+
 
 begin;
 

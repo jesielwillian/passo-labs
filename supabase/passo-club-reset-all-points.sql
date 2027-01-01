@@ -1,8 +1,8 @@
--- PASSO CLUB: zera a pontuação de TODOS os clientes com segurança.
--- Execute SOMENTE DEPOIS de publicar a versão atualizada do server.js.
--- Faz backup do extrato, apaga somente loyalty_ledger e atualiza o marco
--- para impedir que compras anteriores voltem a gerar pontos.
--- Pedidos, pagamentos, usuários, endereços, favoritos e cupons não são apagados.
+
+
+
+
+
 
 begin;
 
@@ -34,7 +34,7 @@ $$;
 
 commit;
 
--- Conferência: deve retornar 0 registros e saldo total 0.
+
 select count(*) as lancamentos_ativos,
        coalesce(sum(points), 0) as pontos_ativos
 from public.loyalty_ledger;
