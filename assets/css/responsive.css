@@ -3095,7 +3095,6 @@ input:disabled {
   transition: none !important;
 }
 
-/* Cabeçalho: coração verde com hover contrastante quando há favoritos. */
 .favorites-trigger.has-favorites,
 .favorites-trigger.has-favorites > i {
   color: #b8fa55;
@@ -3108,10 +3107,14 @@ input:disabled {
   background: #20351d;
   border-color: #b8fa55;
   color: #b8fa55;
+  background: #b8fa55;
+  border-color: #b8fa55;
+  color: #090c0a;
   box-shadow: 0 0 0 2px rgba(184, 250, 85, 0.12);
 }
 
 .favorites-trigger.has-favorites:hover > i,
 .favorites-trigger.has-favorites:focus-visible > i {
   color: #b8fa55;
+  color: #090c0a;
 }
