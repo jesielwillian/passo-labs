@@ -1652,13 +1652,11 @@ html {
   position: absolute;
   right: 7px;
   top: calc(50% + 4px);
-  transform: translateY(-50%);
+  transform: none;
   transition: color .18s ease, background-color .18s ease;
   width: 36px;
   z-index: 1;
 }
-
-
 
 .password-toggle:hover,
 .password-toggle[aria-pressed="true"],
@@ -1666,7 +1664,7 @@ html {
   background: #99ed2518;
   color: var(--admin-lime);
   outline: none;
-  transform: translateY(-50%);
+  transform: none;
 }
 
 .nav-count {
