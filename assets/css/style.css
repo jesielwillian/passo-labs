@@ -221,6 +221,14 @@ img {
   }
 }
 
+
+/* O botão voltar ao topo fica disponível somente em desktops. */
+@media (max-width: 1024px) {
+  .back-to-top {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

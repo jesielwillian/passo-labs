@@ -73,23 +73,6 @@
   width: 8px;
 }
 
-.passo-back-top {
-  bottom: 24px;
-  opacity: 0;
-  pointer-events: none;
-  position: fixed;
-  right: 24px;
-  transform: translateY(8px);
-  visibility: hidden;
-}
-
-.passo-back-top.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  visibility: visible;
-}
-
 .passo-chat-panel {
   background: #151915;
   border: 1px solid #365345;
@@ -320,12 +303,6 @@
     left: 14px;
   }
 
-  .passo-back-top {
-    display: none;
-    bottom: 14px;
-    right: 14px;
-  }
-
   .passo-float-btn {
     border-radius: 16px;
     height: 48px;
@@ -350,7 +327,6 @@
 
 @media (prefers-reduced-motion:reduce) {
 
-  .passo-back-top,
   .passo-chat-panel,
   .passo-float-btn {
     transition: none;

@@ -118,7 +118,6 @@
   const wrapper = document.createElement("div");
   wrapper.className = "passo-float-tools";
   wrapper.innerHTML = `
-    <button class="passo-float-btn passo-back-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
     <section class="passo-chat-panel" id="passoChatPanel" role="dialog" aria-label="Assistente virtual PASSO" aria-modal="false" aria-hidden="true">
       <header class="passo-chat-head"><div class="passo-chat-avatar"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><div class="passo-chat-head-copy"><strong>Assistente PASSO</strong><span>Atendimento virtual · PASSO LABS</span></div><button class="passo-chat-close" type="button" aria-label="Fechar atendimento"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>
       <div class="passo-chat-messages" id="passoChatMessages" aria-live="polite"></div>
@@ -131,7 +130,6 @@
   const panel = wrapper.querySelector("#passoChatPanel");
   const launch = wrapper.querySelector(".passo-chat-launch");
   const close = wrapper.querySelector(".passo-chat-close");
-  const backTop = wrapper.querySelector(".passo-back-top");
   const messages = wrapper.querySelector("#passoChatMessages");
   const form = wrapper.querySelector("#passoChatForm");
   const input = wrapper.querySelector("#passoChatInput");
@@ -237,19 +235,6 @@
     if (event.key === "Escape" && panel.classList.contains("is-open"))
       closeChat();
   });
-  backTop.addEventListener("click", () =>
-    window.scrollTo({
-      top: 0,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    }),
-  );
-  window.addEventListener(
-    "scroll",
-    () => backTop.classList.toggle("is-visible", window.scrollY > 420),
-    { passive: true },
-  );
   suggestions.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
