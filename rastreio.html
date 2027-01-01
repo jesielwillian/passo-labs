@@ -32,6 +32,37 @@
       box-sizing: border-box
     }
 
+
+    /* Barra de rolagem padronizada com a página inicial (index). */
+    html {
+      scrollbar-color: #68c900 #090c0a;
+    }
+
+    ::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #090c0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #68c900;
+      border: 2px solid #090c0a;
+      border-radius: 20px;
+      transition: background 0.25s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8fa55;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: #090c0a;
+    }
+
+
     /* Respeita o atributo hidden mesmo quando um componente define display:grid. */
     [hidden] {
       display: none !important;
