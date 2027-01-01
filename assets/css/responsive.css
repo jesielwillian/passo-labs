@@ -3094,3 +3094,24 @@ input:disabled {
   transform: none !important;
   transition: none !important;
 }
+
+/* Cabeçalho: coração verde com hover contrastante quando há favoritos. */
+.favorites-trigger.has-favorites,
+.favorites-trigger.has-favorites > i {
+  color: #b8fa55;
+}
+
+.favorites-trigger.has-favorites:hover,
+.favorites-trigger.has-favorites:focus-visible,
+.favorites-trigger.has-favorites.icon-btn:hover,
+.favorites-trigger.has-favorites.icon-btn:focus-visible {
+  background: #20351d;
+  border-color: #b8fa55;
+  color: #b8fa55;
+  box-shadow: 0 0 0 2px rgba(184, 250, 85, 0.12);
+}
+
+.favorites-trigger.has-favorites:hover > i,
+.favorites-trigger.has-favorites:focus-visible > i {
+  color: #b8fa55;
+}
