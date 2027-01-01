@@ -4571,3 +4571,35 @@ body .field textarea:focus {
   scale: none !important;
 }
 
+
+/* Alinhamento fixo dos controles de senha: centralizados no input e sem salto no hover/foco. */
+.password-field,
+.driver-password-field {
+  position: relative;
+}
+
+.password-field > .password-toggle,
+.password-field > .password-toggle:hover,
+.password-field > .password-toggle:focus,
+.password-field > .password-toggle:focus-visible,
+.password-field > .password-toggle:active,
+.driver-password-field > .driver-password-toggle,
+.driver-password-field > .driver-password-toggle:hover,
+.driver-password-field > .driver-password-toggle:focus,
+.driver-password-field > .driver-password-toggle:focus-visible,
+.driver-password-field > .driver-password-toggle:active {
+  top: 50% !important;
+  right: 7px !important;
+  bottom: auto !important;
+  height: 36px !important;
+  width: 36px !important;
+  display: grid !important;
+  place-items: center !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  translate: none !important;
+  scale: none !important;
+  transition: color .18s ease, background-color .18s ease !important;
+}
