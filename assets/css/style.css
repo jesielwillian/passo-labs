@@ -2939,7 +2939,7 @@ a:focus-visible {
   margin-top: 22px;
 }
 
-@media screen and (max-width: 1366px) {
+@media screen and (max-width: 1024px) {
 
   .back-to-top,
   .back-top,
