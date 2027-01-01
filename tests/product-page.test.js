@@ -45,8 +45,8 @@ test('estoque por tamanho e cor é consultado e validado no servidor', () => {
   assert.match(script, /\/api\/products\/\$\{product\.id\}\/variants/);
   assert.match(server, /from\("product_variants"\)/);
   assert.match(server, /inventoryMode: managedProducts\.has\(line\.id\) \? "variant" : "product"/);
-  assert.match(server, /colorIndex:\s*item\.colorIndex,\s*size:\s*item\.size,\s*inventoryMode:\s*item\.inventoryMode/
-);
+  assert.match(server, /colorIndex:\s*item\.colorIndex,\s*size:\s*item\.size,\s*inventoryMode:\s*item\.inventoryMode/);
+});
 
 test('checkout oferece compartilhamento manual da sacola no WhatsApp', () => {
   assert.match(checkoutHtml, /id="checkoutWhatsApp"/);
