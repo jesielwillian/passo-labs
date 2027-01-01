@@ -1262,21 +1262,20 @@
       translate: none !important;
       scale: none !important;
     }
-  
+
 
     /* Mesmo acabamento do botão "Entrar na área de entregas". */
-    #loginForm > .action[type="submit"] {
+    #loginForm>.action[type="submit"] {
       transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     }
 
-    #loginForm > .action[type="submit"]:hover,
-    #loginForm > .action[type="submit"]:focus-visible {
+    #loginForm>.action[type="submit"]:hover,
+    #loginForm>.action[type="submit"]:focus-visible {
       background: #b8fa55;
       border-color: #b8fa55;
       box-shadow: 0 10px 22px #99ed251f;
       transform: translateY(-2px);
     }
-
   </style>
   <style>
     .account-order-total {
@@ -1433,10 +1432,12 @@
 
     .profile-avatar {
       align-items: center;
-      background: linear-gradient(145deg, rgba(169, 185, 154, .23), rgba(169, 185, 154, .07));
-      border: 1px solid rgba(190, 205, 184, .28);
+      background: linear-gradient(145deg,
+          rgba(163, 255, 0, .16),
+          rgba(163, 255, 0, .04));
+      border: 1px solid rgba(163, 255, 0, .28);
       border-radius: 15px;
-      color: #d5dfd0;
+      color: #a3ff00;
       display: grid;
       flex: 0 0 46px;
       height: 46px;
