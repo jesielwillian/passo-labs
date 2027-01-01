@@ -4837,6 +4837,8 @@ a:focus-visible {
   display: inline-flex;
   gap: 8px;
   justify-content: center;
+  margin-bottom: 5px;
+  margin-top: 20px;
   padding: 9px 15px;
   text-decoration: none;
   transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
@@ -9312,4 +9314,41 @@ select:-webkit-autofill:focus {
   animation: none !important;
   transform: none !important;
   transition: none !important;
+}
+/* Ajuste do acesso à conta no menu mobile */
+@media (max-width: 760px) {
+  .nav-links a.account-auth-link {
+    align-self: stretch;
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 16px;
+    border: 1px solid rgba(153, 237, 37, 0.24);
+    border-radius: 999px;
+    background: rgba(153, 237, 37, 0.055);
+    color: #dce9e1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    gap: 9px;
+  }
+
+  .nav-links a.account-auth-link i {
+    flex: 0 0 auto;
+    color: #99ed25;
+    font-size: 14px;
+  }
+
+  .nav-links a.account-auth-link:focus-visible,
+  .nav-links a.account-auth-link:hover,
+  .nav-links a.account-auth-link:active {
+    background: rgba(153, 237, 37, 0.10);
+    border-color: rgba(153, 237, 37, 0.48);
+    color: #99ed25;
+    transform: none;
+  }
 }
