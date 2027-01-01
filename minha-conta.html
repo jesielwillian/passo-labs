@@ -1262,6 +1262,21 @@
       translate: none !important;
       scale: none !important;
     }
+  
+
+    /* Mesmo acabamento do botão "Entrar na área de entregas". */
+    #loginForm > .action[type="submit"] {
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    #loginForm > .action[type="submit"]:hover,
+    #loginForm > .action[type="submit"]:focus-visible {
+      background: #b8fa55;
+      border-color: #b8fa55;
+      box-shadow: 0 10px 22px #99ed251f;
+      transform: translateY(-2px);
+    }
+
   </style>
   <style>
     .account-order-total {

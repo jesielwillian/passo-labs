@@ -748,6 +748,21 @@
       line-height: 1.5;
       margin: 5px 0 0
     }
+  
+
+    /* Mesmo acabamento do botão de acesso do painel do entregador. */
+    .form button:hover,
+    .form button:focus-visible {
+      background: #b8fa55;
+      box-shadow: 0 10px 22px #99ed251f;
+      transform: translateY(-2px);
+      transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .form button {
+      transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
   </style>
   <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
   <link href="/assets/css/responsive.css?v=20270101-favorites-hover" rel="stylesheet" />
