@@ -2939,16 +2939,29 @@ a:focus-visible {
   margin-top: 22px;
 }
 
-@media screen and (max-width: 1024px) {
+@media (max-width: 1024px) {
 
   .back-to-top,
   .back-top,
   #backTop,
-  #backToTop {
+  #backToTop,
+  #back-to-top {
     display: none !important;
+    visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
-    visibility: hidden !important;
+  }
+}
+
+@media (min-width: 1025px) {
+
+  .back-to-top,
+  .back-top,
+  #backTop,
+  #backToTop,
+  #back-to-top {
+    visibility: visible;
+    pointer-events: auto;
   }
 }
 
