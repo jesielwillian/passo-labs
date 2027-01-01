@@ -7693,7 +7693,6 @@ a:focus-visible {
   .product-viewer {
     align-items: start !important;
     box-sizing: border-box;
-    overflow-y: auto !important;
     padding: max(64px, calc(env(safe-area-inset-top) + 56px)) 8px max(8px, env(safe-area-inset-bottom)) !important;
   }
 

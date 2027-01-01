@@ -24,8 +24,10 @@
   width: 420px;
 }
 
-.info-hero .container {position: relative;
-  z-index: 1;}
+.info-hero .container {
+  position: relative;
+  z-index: 1;
+}
 
 .info-kicker {
   align-items: center;
@@ -52,13 +54,17 @@
   max-width: 850px;
 }
 
-.info-hero h1 em {color: #99ed25;
-  font-style: normal;}
+.info-hero h1 em {
+  color: #99ed25;
+  font-style: normal;
+}
 
-.info-hero p {color: #d6ddd7;
+.info-hero p {
+  color: #d6ddd7;
   font-size: 14px;
   line-height: 1.8;
-  max-width: 650px;}
+  max-width: 650px;
+}
 
 .info-layout {
   display: grid;
@@ -96,9 +102,13 @@
   color: #090c0a;
 }
 
-.info-sidebar i {font-size: 9px;}
+.info-sidebar i {
+  font-size: 9px;
+}
 
-.info-content {min-width: 0;}
+.info-content {
+  min-width: 0;
+}
 
 .info-content h2 {
   font: 700 clamp(28px, 3.5vw, 44px)/1.05 var(--display);
@@ -113,11 +123,15 @@
 }
 
 .info-content li,
-.info-content p {color: #aebdb5;
+.info-content p {
+  color: #aebdb5;
   font-size: 14px;
-  line-height: 1.85;}
+  line-height: 1.85;
+}
 
-.info-content ul {padding-left: 20px;}
+.info-content ul {
+  padding-left: 20px;
+}
 
 .info-content li {
   margin: 7px 0;
@@ -132,9 +146,11 @@
   padding: 18px 20px;
 }
 
-.info-note strong {color: #f3f7ef;
+.info-note strong {
+  color: #f3f7ef;
   display: block;
-  margin-bottom: 5px;}
+  margin-bottom: 5px;
+}
 
 .info-divider {
   height: 1px;
@@ -166,14 +182,18 @@
   padding: 19px 20px;
 }
 
-.faq-item summary::-webkit-details-marker {display: none;}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
 
 .faq-item summary i {
   color: #7b8c70;
   transition: 0.2s;
 }
 
-.faq-item[open] summary i {transform: rotate(180deg);}
+.faq-item[open] summary i {
+  transform: rotate(180deg);
+}
 
 .faq-answer {
   background: #111511;
@@ -187,9 +207,11 @@
   overflow: auto;
 }
 
-.size-table {border-collapse: collapse;
+.size-table {
+  border-collapse: collapse;
   min-width: 590px;
-  width: 100%;}
+  width: 100%;
+}
 
 .size-table td,
 .size-table th {
@@ -199,14 +221,18 @@
   text-align: left;
 }
 
-.size-table th {font-weight: 700;}
+.size-table th {
+  font-weight: 700;
+}
 
 .size-table tr:last-child td {
   border-bottom: 0;
 }
 
-.size-table td:first-child {color: #f3f7ef;
-  font-weight: 700;}
+.size-table td:first-child {
+  color: #f3f7ef;
+  font-weight: 700;
+}
 
 .career-grid,
 .contact-grid {
@@ -237,8 +263,10 @@
   width: 46px;
 }
 
-.career-card .big-icon i {color: inherit;
-  font-size: 18px;}
+.career-card .big-icon i {
+  color: inherit;
+  font-size: 18px;
+}
 
 .contact-card .big-icon {
   align-items: center;
@@ -254,8 +282,10 @@
   width: 46px;
 }
 
-.contact-card .big-icon i {color: inherit;
-  font-size: 18px;}
+.contact-card .big-icon i {
+  color: inherit;
+  font-size: 18px;
+}
 
 .career-card h3,
 .contact-card h3 {
@@ -294,11 +324,13 @@
   grid-column: 1/-1;
 }
 
-.form-field label {color: #dce6df;
+.form-field label {
+  color: #dce6df;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;}
+  text-transform: uppercase;
+}
 
 .form-field input,
 .form-field select,
@@ -317,8 +349,10 @@
   width: 100%;
 }
 
-.form-field textarea {min-height: 150px;
-  resize: vertical;}
+.form-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
 
 .form-field .custom-select-trigger:hover,
 .form-field input:hover,
@@ -339,7 +373,9 @@
   box-shadow: 0 0 0 3px #99ed2526;
 }
 
-.form-submit {margin-top: 18px;}
+.form-submit {
+  margin-top: 18px;
+}
 
 .form-status {
   background: #13231d;
@@ -351,7 +387,9 @@
   padding: 12px 14px;
 }
 
-.form-status.show {display: block;}
+.form-status.show {
+  display: block;
+}
 
 .job-list {
   display: grid;
@@ -393,14 +431,22 @@
   white-space: nowrap;
 }
 
-.policy-meta {color: #7a837d !important;
-  font-size: 11px !important;}
+.policy-meta {
+  color: #7a837d !important;
+  font-size: 11px !important;
+}
 
-.info-content h2 {color: #f3f7ef;}
+.info-content h2 {
+  color: #f3f7ef;
+}
 
-.info-content a {color: #99ed25;}
+.info-content a {
+  color: #99ed25;
+}
 
-.info-content .policy-meta {color: #82938a !important;}
+.info-content .policy-meta {
+  color: #82938a !important;
+}
 
 .size-table td {
   border-color: #dce6df22;
@@ -416,8 +462,10 @@
   background: #dce6df22;
 }
 
-.form-field .custom-select {position: relative;
-  width: 100%;}
+.form-field .custom-select {
+  position: relative;
+  width: 100%;
+}
 
 .form-field .custom-select-native {
   border: 0 !important;
@@ -479,7 +527,9 @@
   transition: transform 0.2s;
 }
 
-.custom-select.open .select-chevron {transform: rotate(180deg);}
+.custom-select.open .select-chevron {
+  transform: rotate(180deg);
+}
 
 .custom-select-menu {
   background: #151915;
@@ -536,8 +586,10 @@
   font-weight: 700;
 }
 
-.custom-select-option[aria-selected="true"]::after {content: "✓";
-  font-size: 12px;}
+.custom-select-option[aria-selected="true"]::after {
+  content: "✓";
+  font-size: 12px;
+}
 
 @keyframes selectDrop {
   from {
@@ -570,20 +622,26 @@
     padding-top: 45px;
   }
 
-  .info-sidebar {display: grid;
-  grid-template-columns: 1fr 1fr;
-  position: static;}
+  .info-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: static;
+  }
 
   .career-grid,
   .contact-grid,
-  .form-grid {grid-template-columns: 1fr;}
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 
   .form-field.full {
     grid-column: auto;
   }
 
-  .job {align-items: flex-start;
-  flex-direction: column;}
+  .job {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 520px) {
@@ -591,19 +649,27 @@
     padding: 62px 0 48px;
   }
 
-  .info-sidebar {grid-template-columns: 1fr;}
+  .info-sidebar {
+    grid-template-columns: 1fr;
+  }
 
   .info-content li,
-  .info-content p {font-size: 13px;}
+  .info-content p {
+    font-size: 13px;
+  }
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select,
-textarea {font-weight: 500 !important;}
+textarea {
+  font-weight: 500 !important;
+}
 
 input::placeholder,
-textarea::placeholder {font-weight: 500 !important;
-  opacity: 1;}
+textarea::placeholder {
+  font-weight: 500 !important;
+  opacity: 1;
+}
 
 :where(.btn, .btn-dark, .btn-light, .btn-primary, button[type="submit"],
   input[type="submit"], a.button):not(.icon-btn):not(.icon-button) {

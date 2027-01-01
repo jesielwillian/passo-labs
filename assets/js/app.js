@@ -19,7 +19,6 @@
             config.supabaseAnonKey,
             {
               auth: {
-                
                 storageKey: "passo-customer-auth",
                 persistSession: true,
                 autoRefreshToken: true,
