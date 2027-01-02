@@ -8489,19 +8489,23 @@ select:-webkit-autofill:focus {
 }
 
 .checkout-header .checkout-back {
-    background: linear-gradient(135deg, rgba(169, 185, 154, .13), rgba(169, 185, 154, .06));
-    border: 1px solid rgba(169, 185, 154, .28);
-    border-radius: 999px;
-    color: #dce5db;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     min-height: 40px;
     padding: 0 16px;
-    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    color: #baff00;
+    background: rgba(186, 255, 0, .06);
+    border: 1px solid rgba(186, 255, 0, .28);
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .checkout-header .checkout-back:hover {
-    background: rgba(169, 185, 154, .20);
-    border-color: rgba(169, 185, 154, .55);
-    color: #f3f7ef;
+    color: #fff;
+    background: rgba(186, 255, 0, .12);
+    border-color: rgba(186, 255, 0, .55);
 }
 
 .checkout-secure {
