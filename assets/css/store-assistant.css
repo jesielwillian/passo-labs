@@ -59,53 +59,6 @@
   font-size: 20px;
 }
 
-.passo-chat-launch::before,
-.passo-chat-launch::after {
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  transform: translate(50%, -50%);
-}
-
-.passo-chat-launch::before {
-  animation: passo-chat-radio 2.4s ease-out infinite;
-  background: #4cbd78;
-  height: 8px;
-  width: 8px;
-}
-
-.passo-chat-launch::after {
-  background: #55d98a;
-  border: 1.5px solid #171b17;
-  box-shadow: 0 0 0 1px #55d98a55;
-  height: 7px;
-  width: 7px;
-}
-
-@keyframes passo-chat-radio {
-  0% {
-    box-shadow: 0 0 0 0 #55d98a88;
-    opacity: .9;
-    transform: translate(50%, -50%) scale(.8);
-  }
-
-  75%,
-  100% {
-    box-shadow: 0 0 0 11px #55d98a00;
-    opacity: 0;
-    transform: translate(50%, -50%) scale(2.5);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .passo-chat-launch::before {
-    animation: none;
-  }
-}
-
 .passo-chat-panel {
   background: #101510;
   border: 1px solid #40513a;
