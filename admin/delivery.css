@@ -227,6 +227,10 @@
 }
 
 @media (max-width: 600px) {
+  #logisticsView .delivery-hero>div:first-child {
+    flex: 1 1 0;
+  }
+
   #logisticsView .delivery-hero {
     align-items: flex-start;
     border-radius: 16px;
@@ -808,7 +812,7 @@
   }
 
   #logisticsView .delivery-note-state {
-    margin-left: 49px;
+    margin-left: 0;
   }
 
   #logisticsView .delivery-table-heading {
@@ -1048,7 +1052,7 @@
 }
 
 #logisticsView .logistics-empty-state i {
-  color: #99ed25 ;
+  color: #99ed25;
   font-size: 25px;
 }
 
