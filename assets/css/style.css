@@ -8608,27 +8608,35 @@ select:-webkit-autofill:focus {
 
 .viewer-review-edit {
   align-items: center;
-  background: rgba(169, 185, 154, .09);
-  border: 1px solid rgba(169, 185, 154, .32);
+  background: rgba(153, 237, 37, 0.07);
+  border: 1px solid rgba(153, 237, 37, 0.22);
   border-radius: 999px;
   color: var(--accent, #99ed25);
   cursor: pointer;
   display: inline-flex;
   font: inherit;
-  font-size: .78rem;
-  font-weight: 600;
   gap: 7px;
   justify-content: center;
   margin-top: 9px;
   min-height: 34px;
   padding: 7px 13px;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 
 .viewer-review-edit:hover {
-  background: rgba(169, 185, 154, .16);
-  border-color: var(--accent, #99ed25);
+  background: rgba(153, 237, 37, 0.13);
+  border-color: rgba(153, 237, 37, 0.45);
+  box-shadow: 0 4px 16px rgba(153, 237, 37, 0.09);
   transform: translateY(-1px);
+}
+
+.viewer-review-edit:active {
+  transform: translateY(0);
+}
+
+.viewer-review-edit:focus-visible {
+  outline: 2px solid var(--accent, #99ed25);
+  outline-offset: 3px;
 }
 
 .viewer-review-edit[hidden] {
