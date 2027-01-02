@@ -600,6 +600,7 @@
       background: linear-gradient(135deg, #b8fa55 0%, #78c914 100%);
       border: 1px solid #aaff3d;
       border-radius: 12px;
+      border-radius: 999px;
       box-shadow: 0 5px 18px #99ed251c;
       color: #090c0a;
       display: inline-flex;
@@ -610,9 +611,10 @@
       padding: 12px 17px;
       text-decoration: none;
       transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+      transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
     }
 
-    .top .tracking-account-link > i:first-child {
+    .top .tracking-account-link>i:first-child {
       font-size: 15px;
     }
 
@@ -624,6 +626,7 @@
 
     .top .tracking-account-link:hover {
       background: #b2fa50;
+      background: linear-gradient(135deg, #c2ff70 0%, #99ed25 100%);
       border-color: #c2ff70;
       box-shadow: 0 7px 24px #99ed2535;
       color: #090c0a;
@@ -635,12 +638,18 @@
       transform: translate(2px, -2px);
     }
 
+    .top .tracking-account-link:active,
+    .top .tracking-account-link:focus,
+    .top .tracking-account-link:visited {
+      background: linear-gradient(135deg, #b8fa55 0%, #78c914 100%);
+      color: #090c0a;
+    }
+
     .top .tracking-account-link:focus-visible {
       outline: 2px solid var(--lime);
       outline-offset: 4px;
     }
-
-
+    
     .logo,
     .brand {
       --display: "Quicksand", sans-serif;
@@ -775,7 +784,7 @@
       line-height: 1.5;
       margin: 5px 0 0
     }
-  
+
 
     /* Mesmo acabamento do botão de acesso do painel do entregador. */
     .form button:hover,
@@ -789,7 +798,6 @@
     .form button {
       transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
     }
-
   </style>
   <link href="/assets/css/store-assistant.css?v=1" rel="stylesheet" />
   <link href="/assets/css/responsive.css?v=20270101-favorites-hover" rel="stylesheet" />
