@@ -8491,7 +8491,7 @@ select:-webkit-autofill:focus {
 .checkout-header .checkout-back {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px !important;
     min-height: 40px;
     padding: 0 16px;
     color: #090c0a !important;
