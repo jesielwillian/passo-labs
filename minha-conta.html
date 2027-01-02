@@ -2477,7 +2477,172 @@
         padding: 22px !important;
       }
     }
-  </style>
+  
+    /* Account navigation — acabamento premium */
+    .account-nav {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(153, 237, 37, .075), transparent 42%),
+        linear-gradient(155deg, rgba(13, 29, 22, .98), rgba(7, 17, 13, .98));
+      border: 1px solid rgba(137, 177, 148, .28);
+      border-radius: 26px;
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .035);
+      overflow: hidden;
+      padding: 20px;
+      position: sticky;
+      isolation: isolate;
+    }
+
+    .account-nav::before {
+      background: linear-gradient(135deg, rgba(153, 237, 37, .14), transparent 52%);
+      content: "";
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+    }
+
+    .account-nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      color: #a8b9ae;
+      font-size: 12px;
+      font-weight: 700;
+      gap: 13px;
+      margin: 5px 0 !important;
+      min-height: 48px;
+      padding: 10px 13px;
+      position: relative;
+      transition:
+        background .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease,
+        color .22s ease,
+        transform .22s ease;
+    }
+
+    .account-nav button i {
+      align-items: center;
+      background: rgba(177, 199, 184, .075);
+      border: 1px solid rgba(177, 199, 184, .07);
+      border-radius: 11px;
+      color: #9aafa1;
+      display: inline-flex;
+      flex: 0 0 32px;
+      font-size: 12px;
+      height: 32px;
+      justify-content: center;
+      transition: inherit;
+      width: 32px;
+    }
+
+    .account-nav button:hover {
+      background: rgba(153, 237, 37, .055);
+      border-color: rgba(153, 237, 37, .12);
+      color: #e4f0e7;
+      transform: translateX(2px);
+    }
+
+    .account-nav button:hover i {
+      background: rgba(153, 237, 37, .1);
+      border-color: rgba(153, 237, 37, .14);
+      color: var(--lime);
+    }
+
+    .account-nav button.active {
+      background: linear-gradient(105deg, rgba(153, 237, 37, .14), rgba(153, 237, 37, .055));
+      border-color: rgba(153, 237, 37, .2);
+      box-shadow:
+        inset 3px 0 0 var(--lime),
+        0 8px 22px rgba(0, 0, 0, .12);
+      color: var(--lime);
+    }
+
+    .account-nav button.active i {
+      background: rgba(153, 237, 37, .15);
+      border-color: rgba(153, 237, 37, .18);
+      color: var(--lime);
+    }
+
+    .account-nav button#logout {
+      color: #d99a91;
+      margin-top: 13px !important;
+    }
+
+    .account-nav button#logout::before {
+      background: rgba(255, 119, 105, .13);
+      content: "";
+      height: 1px;
+      left: 13px;
+      position: absolute;
+      right: 13px;
+      top: -8px;
+    }
+
+    .account-nav button#logout i {
+      background: rgba(255, 119, 105, .075);
+      border-color: rgba(255, 119, 105, .1);
+      color: #e58e82;
+    }
+
+    .account-nav button#logout:hover {
+      background: rgba(255, 119, 105, .07);
+      border-color: rgba(255, 119, 105, .14);
+      color: #ffb2a8;
+    }
+
+    .account-nav button#logout:hover i {
+      background: rgba(255, 119, 105, .14);
+      border-color: rgba(255, 119, 105, .18);
+      color: #ff9d90;
+    }
+
+    .account-nav button:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 800px) {
+      .account-nav {
+        border-radius: 19px;
+        gap: 7px;
+        padding: 10px;
+        scrollbar-width: thin;
+      }
+
+      .account-nav button {
+        flex: 0 0 auto;
+        gap: 8px;
+        min-height: 42px;
+        padding: 7px 11px;
+      }
+
+      .account-nav button i {
+        border-radius: 9px;
+        flex-basis: 28px;
+        height: 28px;
+        width: 28px;
+      }
+
+      .account-nav button#logout {
+        margin: 0 !important;
+      }
+
+      .account-nav button#logout::before {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .account-nav button,
+      .account-nav button i {
+        transition: none;
+      }
+    }
+
+</style>
 
   <script defer src="/assets/js/mobile-menu.js?v=20261213-2"></script>
   <script defer src="/assets/js/store-assistant.config.js?v=1"></script>
