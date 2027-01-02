@@ -3037,7 +3037,7 @@ a.btn:hover,
 input[type="button"]:not(:disabled):hover,
 input[type="submit"]:not(:disabled):hover,
 input[type="reset"]:not(:disabled):hover {
-  transform: none;
+  transform: none !important;
 }
 
 button:not(:disabled):active,
