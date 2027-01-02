@@ -144,7 +144,7 @@
     }
 
     .secure {
-      color: var(--muted);
+      color: var(--lime);
       font-size: 10px;
       white-space: nowrap
     }
@@ -595,22 +595,49 @@
       }
     }
 
-    .tracking-account-link {
+    .top .tracking-account-link {
       align-items: center;
-      background: #102019;
-      border: 1px solid #34402f;
-      border-radius: 999px;
-      color: #dce7df;
+      background: linear-gradient(135deg, #b8fa55 0%, #78c914 100%);
+      border: 1px solid #aaff3d;
+      border-radius: 12px;
+      box-shadow: 0 5px 18px #99ed251c;
+      color: #090c0a;
       display: inline-flex;
-      gap: 8px;
-      padding: 10px 15px;
-      transition: .2s
+      font-size: 11px;
+      font-weight: 800;
+      gap: 10px;
+      letter-spacing: .02em;
+      padding: 12px 17px;
+      text-decoration: none;
+      transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
     }
 
-    .tracking-account-link:hover {
-      background: #99ed2512;
-      border-color: var(--lime);
-      color: var(--lime)
+    .top .tracking-account-link > i:first-child {
+      font-size: 15px;
+    }
+
+    .top .tracking-account-link .account-arrow {
+      font-size: 10px;
+      opacity: .65;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .top .tracking-account-link:hover {
+      background: #b2fa50;
+      border-color: #c2ff70;
+      box-shadow: 0 7px 24px #99ed2535;
+      color: #090c0a;
+      transform: translateY(-2px);
+    }
+
+    .top .tracking-account-link:hover .account-arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .top .tracking-account-link:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 4px;
     }
 
 
@@ -798,10 +825,10 @@
       <span class="logo-word">PASSO</span>
       <span class="logo-dot" aria-hidden="true">.</span>
     </a>
-    <a class="back tracking-account-link" href="/minha-conta.html">
-      <i class="fa-solid fa-arrow-left">
-      </i>
-      <i class="fa-regular fa-user"></i> Minha conta
+    <a class="tracking-account-link" href="/minha-conta.html" aria-label="Acessar minha conta">
+      <i class="fa-regular fa-user" aria-hidden="true"></i>
+      <span>Minha conta</span>
+      <i class="fa-solid fa-arrow-up-right-from-square account-arrow" aria-hidden="true"></i>
     </a>
   </header>
 
