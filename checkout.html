@@ -151,6 +151,57 @@
     }
   </style>
 
+  <style id="passo-checkout-back-store-button">
+    /* Continuar comprando no mesmo padrão visual dos botões da loja */
+    .checkout-header .checkout-back,
+    .checkout-header .checkout-back:visited {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 11px 18px;
+      border: 1px solid #99ed25 !important;
+      border-radius: 100px;
+      background: #99ed25 !important;
+      color: #090c0a !important;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: none !important;
+      transform: none !important;
+      transition: background .25s ease, border-color .25s ease, color .25s ease !important;
+    }
+
+    .checkout-header .checkout-back:hover {
+      border-color: #b8fa55 !important;
+      background: #b8fa55 !important;
+      color: #090c0a !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .checkout-header .checkout-back i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      line-height: 1;
+      transition: transform .22s ease;
+    }
+
+    .checkout-header .checkout-back:hover i {
+      transform: translateX(-2px);
+    }
+
+    .checkout-header .checkout-back:active {
+      transform: none !important;
+    }
+  </style>
 </head>
 
 <body class="checkout-page">

@@ -9323,3 +9323,32 @@ select:-webkit-autofill:focus {
 .checkout-header .checkout-back:hover i {
     transform: translateX(-2px);
 }
+
+/* CTA VER DETALHES no padrão visual dos botões da loja */
+.product-details-link,
+.product-details-link:visited {
+    min-height: 40px;
+    padding: 11px 18px;
+    gap: 10px;
+    border: 1px solid #99ed25;
+    border-radius: 100px;
+    background: #99ed25;
+    color: #090c0a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    transition: background .25s ease, border-color .25s ease, color .25s ease, gap .25s ease;
+}
+
+.product-details-link:hover {
+    gap: 12px;
+    border-color: #b8fa55;
+    background: #b8fa55;
+    color: #090c0a;
+    transform: none;
+}
+
+.product-details-link:focus-visible {
+    outline: 2px solid #99ed25;
+    outline-offset: 4px;
+}

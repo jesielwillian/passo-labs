@@ -1174,3 +1174,32 @@ a:focus-visible {
         margin: 0 8px;
     }
 }
+
+/* Botão voltar à coleção no padrão visual da loja */
+.pd-header .pd-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 12px 20px;
+    border: 1px solid #99ed25;
+    border-radius: 100px;
+    background: #99ed25;
+    color: #090c0a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.pd-header .pd-back:hover {
+    border-color: #b8fa55;
+    background: #b8fa55;
+    color: #090c0a;
+}
+
+.pd-header .pd-back:focus-visible {
+    outline: 2px solid #99ed25;
+    outline-offset: 4px;
+}
