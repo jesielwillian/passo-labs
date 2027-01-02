@@ -2287,8 +2287,6 @@ a:focus-visible {
     font-weight: 700;
     gap: 9px;
     transition: color 0.2s ease;
-}
-
 .checkout-header .checkout-back:hover {
     color: var(--lime);
 }
@@ -8489,10 +8487,9 @@ select:-webkit-autofill:focus {
 }
 
 .checkout-header .checkout-back {
-    .checkout-header .checkout-back {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
         min-height: 40px;
         padding: 0 16px;
         color: #090c0a !important;
@@ -9306,6 +9303,8 @@ select:-webkit-autofill:focus {
         font-size: 11px;
     }
 
+
+    /* Centralização e movimento sutil da seta do checkout */
     .checkout-header .checkout-back {
         align-items: center;
     }
@@ -9324,5 +9323,46 @@ select:-webkit-autofill:focus {
 
     .checkout-header .checkout-back:hover i {
         transform: none;
+    }
+/* PASSO: alinhamento definitivo do nome e avaliação do produto */
+.product-name-row {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: flex-start;
+    margin: 7px 0;
+}
+
+.product-name-row .rating.rating-trigger {
+    align-items: center;
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #92998f;
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.product-name-row .rating.rating-trigger:hover,
+.product-name-row .rating.rating-trigger:active {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+@media (max-width: 760px) {
+    .product-name-row .rating.rating-trigger {
+        align-self: flex-start;
+        margin-left: 0;
     }
 }
