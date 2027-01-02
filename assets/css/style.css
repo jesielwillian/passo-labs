@@ -2280,17 +2280,29 @@ a:focus-visible {
 }
 
 .checkout-header .checkout-back {
-    align-items: center;
-    color: var(--muted);
     display: inline-flex;
-    font-size: 12px;
-    font-weight: 700;
-    gap: 9px;
-    transition: color 0.2s ease;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    color: rgb(9, 12, 10);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    gap: 10px;
+    padding: 12px 20px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(153, 237, 37);
+    border-image: none;
+    border-radius: 100px;
+    background: rgb(153, 237, 37);
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
 }
 
 .checkout-header .checkout-back:hover {
-    color: var(--lime);
+    border-color: #b8fa55;
+    background: #b8fa55;
+    color: #090c0a;
 }
 
 .checkout-main {
@@ -8599,7 +8611,7 @@ select:-webkit-autofill:focus {
     padding: 0;
     color: #baff00;
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: .13em;
     text-decoration: none;
     background: none;
