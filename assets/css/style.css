@@ -5887,83 +5887,69 @@ a:focus-visible {
   }
 }
 
-/* =========================================
-   AVALIAÇÃO — ESTRELAS
-========================================= */
-
 .product-rating-stars {
-  align-items: center;
-  background: transparent !important;
-  display: inline-flex;
-  gap: 2px;
+    align-items: center;
+    display: inline-flex;
+    gap: 2px;
 }
 
 .product-rating-stars .rating-star {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  display: inline-flex;
-  flex: 0 0 16px;
-  height: 16px;
-  padding: 0;
-  width: 16px;
+    align-items: center;
+    background: transparent;
+    border-radius: 5px;
+    display: inline-flex;
+    flex: 0 0 18px;
+    height: 18px;
+    justify-content: center;
+    transition: background .2s ease, transform .2s ease;
+    width: 18px;
 }
 
 .product-rating-stars .rating-star svg,
 #viewerRatingStars .rating-star svg {
-  fill: transparent !important;
-  height: 18px;
-  stroke: #a8b3a2 !important;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-  transition: fill .2s ease, stroke .2s ease, transform .2s ease;
-  width: 18px;
+    fill: transparent;
+    height: 18px;
+    stroke: #a8b3a2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+    transition: fill .2s ease, stroke .2s ease;
+    width: 18px;
 }
 
-/* Estrelas preenchidas na Home e no índice */
-.product-rating-stars .rating-star.is-filled svg {
-  fill: #ffc83d !important;
-  stroke: #ffc83d !important;
+.product-rating-stars .rating-star.is-filled svg,
+#viewerRatingStars .rating-star.active svg {
+    fill: #ffc83d;
+    stroke: #ffc83d;
 }
 
-/* Modal de avaliação */
-#viewerRatingStars {
-  align-items: center;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  display: inline-flex;
-  gap: 5px;
-  padding: 0 !important;
+.product-rating-stars .rating-star.is-filled,
+#viewerRatingStars .rating-star.active {
+    background: rgba(255, 200, 61, .13);
+}
+
+.product-rating-stars .rating-star.is-hovered,
+#viewerRatingStars .rating-star.is-hovered,
+#viewerRatingStars .rating-star:hover {
+    background: rgba(255, 200, 61, .18);
+    transform: translateY(-1px);
+}
+
+.product-rating-stars .rating-star.is-hovered svg,
+#viewerRatingStars .rating-star.is-hovered svg,
+#viewerRatingStars .rating-star:hover svg {
+    fill: #ffc83d;
+    stroke: #ffc83d;
 }
 
 #viewerRatingStars .rating-star {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  align-items: center;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  cursor: pointer;
-  display: inline-flex;
-  height: 25px;
-  justify-content: center;
-  padding: 0 !important;
-  width: 25px;
-}
-
-#viewerRatingStars .rating-star.active svg {
-  fill: #ffc83d !important;
-  stroke: #ffc83d !important;
-}
-
-/* Hover */
-.product-rating-stars .rating-star.is-hovered svg,
-#viewerRatingStars .rating-star:hover svg {
-  fill: #ffc83d !important;
-  stroke: #ffc83d !important;
-  transform: translateY(-2px) scale(1.08);
+    align-items: center;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    height: 25px;
+    justify-content: center;
+    width: 25px;
 }
 
 .confirmation-resend {
