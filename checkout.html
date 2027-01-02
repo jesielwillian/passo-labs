@@ -93,6 +93,64 @@
       color: #f2f5ef;
     }
   </style>
+
+  <style id="passo-checkout-green-theme">
+    /* Checkout alinhado à identidade verde da PASSO */
+    .checkout-page {
+      background: radial-gradient(ellipse at 50% 0%, rgba(153,237,37,.075), transparent 42%), var(--paper);
+      color: var(--ink);
+    }
+    .checkout-header { background: rgba(9,12,10,.88); border-color: rgba(153,237,37,.18); }
+    .checkout-back {
+      background: linear-gradient(135deg, rgba(153,237,37,.16), rgba(153,237,37,.055)) !important;
+      border: 1px solid rgba(153,237,37,.34) !important;
+      border-radius: 999px; color: var(--ink) !important;
+      min-height: 42px; padding: 0 17px; text-decoration: none;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .checkout-back:hover { background: rgba(153,237,37,.23) !important; border-color: var(--lime) !important; color: var(--lime) !important; transform: translateY(-1px); }
+    .checkout-form, .checkout-summary, .checkout-empty {
+      background: linear-gradient(145deg, #111a12, #0c120d) !important;
+      border-color: rgba(153,237,37,.2) !important;
+      box-shadow: 0 18px 48px rgba(0,0,0,.2);
+    }
+    .checkout-section-title>span { background: rgba(153,237,37,.09); border-color: rgba(153,237,37,.45); }
+    .checkout-field label { color: #d4e2ce; }
+    .checkout-field input, .checkout-field select, .checkout-coupon-control input {
+      background: #0a110b !important; border-color: #344b31 !important; color: var(--ink) !important;
+    }
+    .checkout-field input::placeholder, .checkout-coupon-control input::placeholder { color: #84947e !important; }
+    .checkout-field input:hover, .checkout-field select:hover, .checkout-coupon-control input:hover { border-color: #719d42 !important; }
+    .checkout-field input:focus, .checkout-field select:focus, .checkout-field textarea:focus,
+    .checkout-coupon-control input:focus {
+      background: #0d180e !important; border-color: var(--lime) !important;
+      box-shadow: 0 0 0 3px rgba(153,237,37,.15) !important; outline: none;
+    }
+    .checkout-field .custom-select-trigger { background: #0a110b !important; border-color: #344b31 !important; color: var(--ink) !important; }
+    .checkout-field .custom-select-trigger:hover, .checkout-field .custom-select.open .custom-select-trigger { background: #111d12 !important; border-color: var(--lime) !important; }
+    .payment-option { background: #0a110b; border-color: #344b31; }
+    .payment-option:hover, .payment-option:has(input:checked) { background: rgba(153,237,37,.075); border-color: var(--lime); }
+    .checkout-coupon, .checkout-totals, .checkout-total-row.grand-total { border-color: rgba(153,237,37,.2); }
+    .checkout-coupon-control button, .checkout-submit, .checkout-empty-cta {
+      background: var(--lime) !important; border: 1px solid var(--lime) !important;
+      color: #10170d !important; font-weight: 800; transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .checkout-coupon-control button:hover, .checkout-submit:hover, .checkout-empty-cta:hover {
+      background: #b8fa55 !important; box-shadow: 0 8px 24px rgba(153,237,37,.18); transform: translateY(-2px);
+    }
+    .checkout-submit { cursor: pointer; }
+    .checkout-empty-cta { border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; text-decoration: none; }
+    .checkout-product img { background: #111d12; }
+    .checkout-notice { background: rgba(153,237,37,.08); border-color: rgba(153,237,37,.3); color: #e1efd9; }
+    .checkout-whatsapp-help { background: rgba(153,237,37,.045); border-color: rgba(153,237,37,.24); color: #d7e8ce; }
+    .checkout-whatsapp-help:hover { background: rgba(153,237,37,.1); border-color: rgba(153,237,37,.5); color: var(--ink); }
+    .checkout-footer { border-color: rgba(153,237,37,.18); }
+    @media (max-width: 600px) {
+      .checkout-header .nav { gap: 12px; }
+      .checkout-header .checkout-back { font-size: 11px; min-height: 38px; padding: 0 12px; }
+    }
+  </style>
+
 </head>
 
 <body class="checkout-page">
