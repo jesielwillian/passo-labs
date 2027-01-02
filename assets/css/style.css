@@ -2780,7 +2780,7 @@ a:focus-visible {
 .checkout-field .custom-select-menu {
     background: #151915;
     border: 1px solid #99ed2533;
-    border-radius: 14px;
+    border-radius: 14px 0 0 14px;
     box-shadow: 0 16px 38px #0008,
         0 0 0 1px #ffffff05;
     display: none;
@@ -7958,7 +7958,7 @@ textarea::placeholder {
 }
 
 .checkout-shipping-disclaimer i {
-    color: rgba(169, 185, 154, .68);
+    color: #68c900;
     margin-top: 2px;
 }
 
@@ -9241,4 +9241,66 @@ select:-webkit-autofill:focus {
     animation: none !important;
     transform: none !important;
     transition: none !important;
+}
+/* Ajustes finais do checkout PASSO */
+.checkout-header .checkout-back {
+    gap: 10px;
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.checkout-header .checkout-back i {
+    display: inline-block;
+    transition: transform .22s ease;
+}
+.checkout-header .checkout-back:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+.checkout-header .checkout-back:hover i {
+    transform: translateX(-4px);
+}
+.checkout-header .checkout-back:active {
+    transform: none !important;
+}
+.checkout-summary {
+    background: radial-gradient(ellipse at 10% 0%, rgba(153,237,37,.075), transparent 42%), linear-gradient(145deg, #111a12, #0c120d) !important;
+    border-color: rgba(153,237,37,.24) !important;
+}
+.checkout-summary > h2 {
+    align-items: center;
+    display: flex;
+    gap: 7px;
+    letter-spacing: -.035em;
+}
+.checkout-products {
+    gap: 10px;
+}
+.checkout-product {
+    background: rgba(153,237,37,.035);
+    border: 1px solid rgba(153,237,37,.11);
+    border-radius: 14px;
+    gap: 12px;
+    padding: 9px;
+    transition: background .2s ease, border-color .2s ease;
+}
+.checkout-product:hover {
+    background: rgba(153,237,37,.065);
+    border-color: rgba(153,237,37,.24);
+}
+.checkout-product img {
+    background: #101a12;
+    border: 1px solid rgba(153,237,37,.1);
+    border-radius: 11px;
+}
+.checkout-product-name {
+    color: #f1f6ed;
+    font-size: 12px;
+    letter-spacing: -.01em;
+}
+.checkout-product-meta {
+    color: #9aa995;
+    line-height: 1.5;
+}
+.checkout-product-price {
+    color: #eaf5e2;
+    font-size: 11px;
 }

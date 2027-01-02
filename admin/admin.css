@@ -4074,3 +4074,26 @@ body .field textarea:focus {
         flex: 1 1 120px;
     }
 }
+
+/* Botão de atualização no padrão visual da PASSO */
+#refreshBtn.icon-button {
+    background: linear-gradient(135deg, rgba(153,237,37,.17), rgba(153,237,37,.07));
+    border: 1px solid rgba(153,237,37,.34);
+    color: var(--admin-lime);
+    box-shadow: 0 5px 18px rgba(153,237,37,.07);
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+#refreshBtn.icon-button:hover {
+    background: rgba(153,237,37,.2);
+    border-color: var(--admin-lime);
+    color: #eaffd1;
+    box-shadow: 0 6px 20px rgba(153,237,37,.12);
+    transform: none;
+}
+#refreshBtn.icon-button:active {
+    transform: none;
+}
+#refreshBtn.icon-button:focus-visible {
+    outline: 2px solid var(--admin-lime);
+    outline-offset: 3px;
+}
