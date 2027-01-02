@@ -1159,3 +1159,18 @@ button:focus-visible,
 a:focus-visible {
     outline-color: var(--pd-accent);
 }
+
+
+/* Alinhamento final do rodapé com os containers da página */
+.pd-footer {
+    width: min(1284px, calc(100% - 36px));
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+@media (max-width: 859px) {
+    .pd-footer {
+        width: calc(100% - 16px);
+        margin: 0 8px;
+    }
+}

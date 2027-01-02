@@ -9256,7 +9256,7 @@ select:-webkit-autofill:focus {
     box-shadow: none !important;
 }
 .checkout-header .checkout-back:hover i {
-    transform: translateX(-4px);
+    transform: translateX(-2px);
 }
 .checkout-header .checkout-back:active {
     transform: none !important;
@@ -9303,4 +9303,23 @@ select:-webkit-autofill:focus {
 .checkout-product-price {
     color: #eaf5e2;
     font-size: 11px;
+}
+
+
+/* Centralização e movimento sutil da seta do checkout */
+.checkout-header .checkout-back {
+    align-items: center;
+}
+.checkout-header .checkout-back i {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex: 0 0 16px;
+    transition: transform .22s ease;
+}
+.checkout-header .checkout-back:hover i {
+    transform: translateX(-2px);
 }
