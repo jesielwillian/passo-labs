@@ -4874,6 +4874,7 @@ a:focus-visible {
   }
 }
 
+/* Avaliação: estrelas da vitrine e do visualizador */
 .product-rating-stars {
   align-items: center;
   display: inline-flex;
@@ -4881,61 +4882,59 @@ a:focus-visible {
 }
 
 .product-rating-stars .rating-star {
-  color: transparent;
-  font-size: 10px;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: .85px #ffc83d;
-  transition: color .2s ease, filter .2s ease, transform .2s ease, -webkit-text-stroke-color .2s ease;
-}
-
-.product-rating-stars .rating-star.is-filled {
-  color: #ffc83d;
-  -webkit-text-fill-color: #ffc83d;
-  -webkit-text-stroke-color: #ffc83d;
-}
-
-.product-rating-stars .rating-star.is-hovered {
-  color: rgba(255, 200, 61, .35);
-  -webkit-text-fill-color: rgba(255, 200, 61, .35);
-  -webkit-text-stroke-color: #ffc83d;
-  filter: drop-shadow(0 0 3px rgba(255, 200, 61, .22));
-  transform: translateY(-1px) scale(1.08);
-}
-
-#viewerRatingStars .rating-star {
-  appearance: none;
-  -webkit-appearance: none;
+  align-items: center;
   background: transparent;
   border: 0;
-  box-shadow: none;
-  color: transparent;
-  cursor: pointer;
   display: inline-flex;
-  align-items: center;
+  flex: 0 0 16px;
+  height: 16px;
   justify-content: center;
   padding: 0;
-  -webkit-tap-highlight-color: transparent;
+  width: 16px;
 }
 
+.product-rating-stars .rating-star svg,
 #viewerRatingStars .rating-star svg {
   fill: transparent;
+  height: 18px;
   stroke: #ffc83d;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.4;
+  stroke-width: 1.5;
   transition: fill .2s ease, stroke .2s ease, transform .2s ease;
+  width: 18px;
 }
 
+.product-rating-stars .rating-star.is-filled svg,
 #viewerRatingStars .rating-star.active svg {
   fill: #ffc83d;
   stroke: #ffc83d;
 }
 
+.product-rating-stars .rating-star.is-hovered svg,
+.product-rating-stars .rating-star:hover svg,
 #viewerRatingStars .rating-star.is-hovered svg,
 #viewerRatingStars .rating-star:hover svg {
   fill: rgba(255, 200, 61, .35);
   stroke: #ffc83d;
   transform: translateY(-1px) scale(1.08);
+}
+
+#viewerRatingStars .rating-star {
+  align-items: center;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #ffc83d;
+  cursor: pointer;
+  display: inline-flex;
+  height: 25px;
+  justify-content: center;
+  padding: 0;
+  width: 25px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .product-rating-value {
