@@ -642,9 +642,12 @@
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
+  border: 1px solid rgba(163, 255, 0, .16);
   border-radius: 11px;
-  background: rgba(115, 153, 89, .13);
-  color: #709a58;
+  background: rgba(163, 255, 0, .09);
+  color: #a3ff00;
+  font-size: 14px;
+  box-shadow: 0 0 18px rgba(163, 255, 0, .045);
 }
 
 #logisticsView .delivery-provider-note div {
@@ -1147,17 +1150,18 @@
   gap: 7px;
   flex: 0 0 auto;
   padding: 8px 11px;
-  border: 1px solid rgba(169, 193, 154, .16);
+  border: 1px solid rgba(163, 255, 0, .17);
   border-radius: 999px;
-  background: rgba(169, 193, 154, .055);
-  color: #aabd9e;
+  background: rgba(163, 255, 0, .065);
+  color: #c4e99a;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 #logisticsView .delivery-orders-heading>span i {
-  color: #c2dba5;
+  color: #a3ff00;
   font-size: 11px;
 }
 
