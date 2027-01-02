@@ -645,7 +645,7 @@
   border: 1px solid rgba(163, 255, 0, .16);
   border-radius: 11px;
   background: rgba(163, 255, 0, .09);
-  color: #a3ff00;
+  color: #a3ff00 !important;
   font-size: 14px;
   box-shadow: 0 0 18px rgba(163, 255, 0, .045);
 }
@@ -670,11 +670,13 @@
 #logisticsView .delivery-note-state {
   margin-left: auto;
   padding: 6px 9px;
+  border: 1px solid rgba(153, 237, 37, .17);
   border-radius: 99px;
-  background: rgba(115, 153, 89, .12);
-  color: #64864e !important;
+  background: rgba(153, 237, 37, .07);
+  color: #b8d98b !important;
   font-size: 9px !important;
   font-weight: 800;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
