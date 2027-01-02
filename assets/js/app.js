@@ -1130,10 +1130,7 @@
     backToTop.hidden = !enabled;
     backToTop.setAttribute("aria-hidden", String(!enabled));
     backToTop.tabIndex = enabled ? 0 : -1;
-    backToTop.classList.toggle(
-      "is-visible",
-      enabled && window.scrollY > 320,
-    );
+    backToTop.classList.toggle("is-visible", enabled && window.scrollY > 320);
   };
 
   window.addEventListener("scroll", updateBackToTop, { passive: true });
