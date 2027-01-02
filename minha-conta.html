@@ -60,9 +60,10 @@
 
     .account-head>.pill,
     .pill {
-      border: 1px solid #45634f;
+      background: var(--lime);
+      border: 0;
       border-radius: 999px;
-      color: #f0f7f3;
+      color: #090c0a;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .04em;
@@ -73,8 +74,8 @@
 
     .account-head>.pill:hover,
     .pill:hover {
-      background: var(--lime);
-      border-color: var(--lime);
+      background: #b8fa55;
+      box-shadow: 0 10px 22px #99ed251f;
       color: #07100f
     }
 
@@ -2477,7 +2478,7 @@
         padding: 22px !important;
       }
     }
-  
+
     /* Account navigation — acabamento premium */
     .account-nav {
       background:
@@ -2636,13 +2637,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .account-nav button,
       .account-nav button i {
         transition: none;
       }
     }
-
-</style>
+  </style>
 
   <script defer src="/assets/js/mobile-menu.js?v=20261213-2"></script>
   <script defer src="/assets/js/store-assistant.config.js?v=1"></script>
