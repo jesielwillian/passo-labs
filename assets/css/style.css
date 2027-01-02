@@ -8590,60 +8590,43 @@ select:-webkit-autofill:focus {
     opacity: .78;
 }
 
-.product-details-link {
+.product-details-link,
+.product-details-link:visited {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-top: 13px;
+    padding: 0;
     color: #baff00;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: .13em;
     text-decoration: none;
-    transition: gap .2s ease, color .2s ease;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: color .2s ease;
 }
 
 .product-details-link:hover {
-    gap: 13px;
     color: #fff;
+}
+
+.product-details-link i,
+.product-details-link svg {
+    transition: transform .2s ease;
+}
+
+.product-details-link:hover i,
+.product-details-link:hover svg {
+    transform: translateX(3px);
 }
 
 .product-details-link:focus-visible {
     outline: 2px solid #baff00;
     outline-offset: 4px;
     border-radius: 3px;
-}
-
-.product-details-link,
-.product-details-link:visited {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 34px;
-    padding: 8px 13px;
-    border: 1px solid rgba(169, 185, 154, .34);
-    border-radius: 999px;
-    background: rgba(169, 185, 154, .08);
-    color: #99ed25;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .11em;
-    text-decoration: none;
-    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
-}
-
-.product-details-link:hover {
-    gap: 10px;
-    border-color: rgba(169, 185, 154, .62);
-    background: rgba(169, 185, 154, .16);
-    color: #e7eee4;
-    transform: translateY(-1px);
-}
-
-.product-details-link:focus-visible {
-    outline: 2px solid #99ed25;
-    outline-offset: 3px;
 }
 
 .icon-btn {
@@ -9242,64 +9225,78 @@ select:-webkit-autofill:focus {
     transform: none !important;
     transition: none !important;
 }
+
 /* Ajustes finais do checkout PASSO */
 .checkout-header .checkout-back {
     gap: 10px;
     transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
+
 .checkout-header .checkout-back i {
     display: inline-block;
     transition: transform .22s ease;
 }
+
 .checkout-header .checkout-back:hover {
     transform: none !important;
     box-shadow: none !important;
 }
+
 .checkout-header .checkout-back:hover i {
     transform: translateX(-2px);
 }
+
 .checkout-header .checkout-back:active {
     transform: none !important;
 }
+
 .checkout-summary {
-    background: radial-gradient(ellipse at 10% 0%, rgba(153,237,37,.075), transparent 42%), linear-gradient(145deg, #111a12, #0c120d) !important;
-    border-color: rgba(153,237,37,.24) !important;
+    background: radial-gradient(ellipse at 10% 0%, rgba(153, 237, 37, .075), transparent 42%), linear-gradient(145deg, #111a12, #0c120d) !important;
+    border-color: rgba(153, 237, 37, .24) !important;
 }
-.checkout-summary > h2 {
+
+.checkout-summary>h2 {
     align-items: center;
     display: flex;
     gap: 7px;
     letter-spacing: -.035em;
 }
+
 .checkout-products {
     gap: 10px;
 }
+
 .checkout-product {
-    background: rgba(153,237,37,.035);
-    border: 1px solid rgba(153,237,37,.11);
+    background: rgba(153, 237, 37, .035);
+    border: 1px solid rgba(153, 237, 37, .11);
     border-radius: 14px;
     gap: 12px;
     padding: 9px;
     transition: background .2s ease, border-color .2s ease;
 }
+
 .checkout-product:hover {
-    background: rgba(153,237,37,.065);
-    border-color: rgba(153,237,37,.24);
+    background: rgba(153, 237, 37, .065);
+    border-color: rgba(153, 237, 37, .24);
 }
+
 .checkout-product img {
     background: #101a12;
-    border: 1px solid rgba(153,237,37,.1);
+    border: 1px solid rgba(153, 237, 37, .1);
     border-radius: 11px;
 }
+
 .checkout-product-name {
     color: #f1f6ed;
     font-size: 12px;
     letter-spacing: -.01em;
 }
+
 .checkout-product-meta {
     color: #9aa995;
     line-height: 1.5;
 }
+
 .checkout-product-price {
     color: #eaf5e2;
     font-size: 11px;
@@ -9310,6 +9307,7 @@ select:-webkit-autofill:focus {
 .checkout-header .checkout-back {
     align-items: center;
 }
+
 .checkout-header .checkout-back i {
     width: 16px;
     height: 16px;
@@ -9320,35 +9318,7 @@ select:-webkit-autofill:focus {
     flex: 0 0 16px;
     transition: transform .22s ease;
 }
+
 .checkout-header .checkout-back:hover i {
     transform: translateX(-2px);
-}
-
-/* CTA VER DETALHES no padrão visual dos botões da loja */
-.product-details-link,
-.product-details-link:visited {
-    min-height: 40px;
-    padding: 11px 18px;
-    gap: 10px;
-    border: 1px solid #99ed25;
-    border-radius: 100px;
-    background: #99ed25;
-    color: #090c0a;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    transition: background .25s ease, border-color .25s ease, color .25s ease, gap .25s ease;
-}
-
-.product-details-link:hover {
-    gap: 12px;
-    border-color: #b8fa55;
-    background: #b8fa55;
-    color: #090c0a;
-    transform: none;
-}
-
-.product-details-link:focus-visible {
-    outline: 2px solid #99ed25;
-    outline-offset: 4px;
 }
