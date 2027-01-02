@@ -279,7 +279,7 @@
     .action.secondary {
       background: rgba(153, 237, 37, .035);
       border-color: rgba(153, 237, 37, .22);
-      color: #dcebd2;
+      color: #d9f5a1;
       transition: background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
     }
 
@@ -288,6 +288,14 @@
       border-color: rgba(153, 237, 37, .45);
       color: #99ed25;
       box-shadow: 0 0 18px rgba(153, 237, 37, .07);
+    }
+
+    .action.secondary i {
+      transition: transform .25s ease;
+    }
+
+    .action.secondary:hover i {
+      transform: translateX(2px);
     }
 
     .auth-links {
@@ -1028,7 +1036,6 @@
       background: rgba(186, 255, 0, .16);
       border-color: var(--lime);
       color: var(--lime);
-      transform: translateY(-1px);
     }
 
     @media(max-width:520px) {
@@ -1646,7 +1653,6 @@
 
     .collection-link:hover>i:first-child {
       color: #b8f75b;
-      transform: translateX(2px);
     }
 
     .coupon-history-heading {
