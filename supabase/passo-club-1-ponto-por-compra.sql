@@ -1,7 +1,3 @@
-
-
-
-
 with order_quantities as (
   select
     o.id as order_id,

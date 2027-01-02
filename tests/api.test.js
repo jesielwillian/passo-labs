@@ -56,4 +56,3 @@ test('cupons de recompensa informam quando o Supabase não está configurado', a
     assert.equal(response.status, 503);
     assert.equal(data.code, 'SUPABASE_NOT_CONFIGURED');
 });
-

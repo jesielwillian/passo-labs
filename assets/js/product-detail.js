@@ -135,7 +135,7 @@
     $("addToCart").addEventListener("click", addToCart);
     loadCatalogData().finally(() => {
       const offer = {"@type":"Offer",price:product.price.toFixed(2),priceCurrency:"BRL",url:location.href};
-      if (stock !== null) offer.availability = stock > 0 ? "https:
+      if (stock !== null) offer.availability = stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
       const structuredData = {"@context":"https://schema.org","@type":"Product",name:product.name,description:product.desc,image:product.colors.map((color)=>new URL(imagePath(product,color[2]),location.href).href),brand:{"@type":"Brand",name:"PASSO LABS"},offers:offer};
       const script = document.createElement("script"); script.type="application/ld+json"; script.textContent=JSON.stringify(structuredData); document.head.append(script);
     });

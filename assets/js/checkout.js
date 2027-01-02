@@ -268,8 +268,9 @@
         product.name = remote.name || product.name;
         product.category = remote.category || product.category;
         product.price = Number(remote.price);
-        if (remote.image && /^https:\/\
+        if (remote.image && /^https:\/\//i.test(remote.image)) {
           product.colors[0] = remote.image;
+        }
       });
       cart = cart.map((item) => {
         const product = catalog.find((entry) => entry.id === item.id);

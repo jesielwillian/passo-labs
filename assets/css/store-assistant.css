@@ -1,346 +1,306 @@
-/* PASSO — Assistente virtual */
 .passo-float-tools {
-  align-items: flex-start;
-  bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font, "Quicksand", sans-serif);
-  gap: 12px;
-  left: 24px;
-  position: fixed;
-  z-index: 1200;
+    align-items: flex-start;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font, "Quicksand", sans-serif);
+    gap: 12px;
+    left: 24px;
+    position: fixed;
+    z-index: 1200;
 }
-
 .passo-float-btn {
-  align-items: center;
-  background: #171b17;
-  border: 1px solid #34402f;
-  border-radius: 16px;
-  box-shadow: 0 12px 32px #0008;
-  color: #f3f7ef;
-  cursor: pointer;
-  display: grid;
-  height: 54px;
-  justify-items: center;
-  padding: 0;
-  transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
-  width: 54px;
+    align-items: center;
+    background: #171b17;
+    border: 1px solid #34402f;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px #0008;
+    color: #f3f7ef;
+    cursor: pointer;
+    display: grid;
+    height: 54px;
+    justify-items: center;
+    padding: 0;
+    transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+    width: 54px;
 }
-
 .passo-float-btn:hover {
-  background: #26351d;
-  border-color: #99ed25;
-  box-shadow: 0 14px 34px #0009, 0 0 0 4px #99ed2514;
-  transform: translateY(-3px);
+    background: #26351d;
+    border-color: #99ed25;
+    box-shadow: 0 14px 34px #0009, 0 0 0 4px #99ed2514;
+    transform: translateY(-3px);
 }
-
 .passo-float-btn i {
-  font-size: 20px;
+    font-size: 20px;
 }
-
 .passo-chat-launch {
-  background: linear-gradient(145deg, #b8fa55, #99ed25 58%, #68c900);
-  border-color: #b8fa55;
-  border-radius: 14px;
-  box-shadow: 0 10px 28px #99ed2538, 0 5px 14px #0006;
-  color: #10170d;
-  height: 50px;
-  position: relative;
-  width: 50px;
+    background: linear-gradient(145deg, #b8fa55, #99ed25 58%, #68c900);
+    border-color: #b8fa55;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px #99ed2538, 0 5px 14px #0006;
+    color: #10170d;
+    height: 50px;
+    position: relative;
+    width: 50px;
 }
-
 .passo-chat-launch:hover {
-  background: linear-gradient(145deg, #c8ff78, #a6f13a 58%, #7bd719);
-  border-color: #c8ff78;
-  box-shadow: 0 14px 34px #99ed2545, 0 6px 16px #0007;
+    background: linear-gradient(145deg, #c8ff78, #a6f13a 58%, #7bd719);
+    border-color: #c8ff78;
+    box-shadow: 0 14px 34px #99ed2545, 0 6px 16px #0007;
 }
-
 .passo-chat-launch i {
-  font-size: 20px;
+    font-size: 20px;
 }
-
 .passo-chat-panel {
-  background: #101510;
-  border: 1px solid #40513a;
-  border-radius: 22px;
-  bottom: 76px;
-  box-shadow: 0 28px 90px #000c, 0 0 0 1px #99ed2508;
-  color: #f3f7ef;
-  display: flex;
-  flex-direction: column;
-  height: min(590px, calc(100dvh - 130px));
-  left: 0;
-  min-height: 360px;
-  opacity: 0;
-  overflow: hidden;
-  position: absolute;
-  transform: translateY(12px) scale(.98);
-  transform-origin: bottom left;
-  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
-  visibility: hidden;
-  width: min(390px, calc(100vw - 32px));
+    background: #101510;
+    border: 1px solid #40513a;
+    border-radius: 22px;
+    bottom: 76px;
+    box-shadow: 0 28px 90px #000c, 0 0 0 1px #99ed2508;
+    color: #f3f7ef;
+    display: flex;
+    flex-direction: column;
+    height: min(590px, calc(100dvh - 130px));
+    left: 0;
+    min-height: 360px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    transform: translateY(12px) scale(.98);
+    transform-origin: bottom left;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    visibility: hidden;
+    width: min(390px, calc(100vw - 32px));
 }
-
 .passo-chat-panel.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
 }
-
 .passo-chat-head {
-  align-items: center;
-  background: radial-gradient(ellipse at 0 0, #99ed2520, transparent 62%), linear-gradient(135deg, #1b2819, #111a13);
-  border-bottom: 1px solid #ffffff14;
-  display: flex;
-  gap: 12px;
-  padding: 17px 18px;
+    align-items: center;
+    background: radial-gradient(ellipse at 0 0, #99ed2520, transparent 62%), linear-gradient(135deg, #1b2819, #111a13);
+    border-bottom: 1px solid #ffffff14;
+    display: flex;
+    gap: 12px;
+    padding: 17px 18px;
 }
-
 .passo-chat-avatar {
-  align-items: center;
-  background: linear-gradient(145deg, #b8fa55, #78d51a);
-  border: 1px solid #d0ff8b66;
-  border-radius: 14px;
-  color: #10170d;
-  display: grid;
-  flex: 0 0 42px;
-  font-size: 18px;
-  height: 42px;
-  justify-items: center;
-  width: 42px;
+    align-items: center;
+    background: linear-gradient(145deg, #b8fa55, #78d51a);
+    border: 1px solid #d0ff8b66;
+    border-radius: 14px;
+    color: #10170d;
+    display: grid;
+    flex: 0 0 42px;
+    font-size: 18px;
+    height: 42px;
+    justify-items: center;
+    width: 42px;
 }
-
 .passo-chat-head-copy {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
-
 .passo-chat-head-copy strong {
-  color: #f3f7ef;
-  display: block;
-  font: 700 15px var(--display, "Quicksand", sans-serif);
-  letter-spacing: .01em;
+    color: #f3f7ef;
+    display: block;
+    font: 700 15px var(--display, "Quicksand", sans-serif);
+    letter-spacing: .01em;
 }
-
 .passo-chat-head-copy span {
-  color: #a8b3a2;
-  display: block;
-  font-size: 11px;
-  margin-top: 4px;
+    color: #a8b3a2;
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
 }
-
 .passo-chat-close {
-  align-items: center;
-  background: #ffffff0b;
-  border: 1px solid #ffffff20;
-  border-radius: 11px;
-  color: #dce5d8;
-  cursor: pointer;
-  display: grid;
-  flex: 0 0 36px;
-  height: 36px;
-  justify-items: center;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
-  width: 36px;
+    align-items: center;
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    border-radius: 11px;
+    color: #dce5d8;
+    cursor: pointer;
+    display: grid;
+    flex: 0 0 36px;
+    height: 36px;
+    justify-items: center;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+    width: 36px;
 }
-
 .passo-chat-close:hover {
-  background: #99ed2518;
-  border-color: #99ed25a0;
-  color: #b8fa55;
+    background: #99ed2518;
+    border-color: #99ed25a0;
+    color: #b8fa55;
 }
-
 .passo-chat-messages {
-  background: radial-gradient(ellipse at 100% 0, #99ed2508, transparent 48%), #101510;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 12px;
-  overflow-y: auto;
-  padding: 18px 16px 14px;
-  scroll-behavior: smooth;
-  scrollbar-color: #526b3c #101510;
-  scrollbar-width: thin;
+    background: radial-gradient(ellipse at 100% 0, #99ed2508, transparent 48%), #101510;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 18px 16px 14px;
+    scroll-behavior: smooth;
+    scrollbar-color: #526b3c #101510;
+    scrollbar-width: thin;
 }
-
 .passo-chat-message {
-  background: #1b261b;
-  border: 1px solid #ffffff12;
-  border-radius: 15px;
-  color: #e8eee4;
-  font-size: 13px;
-  line-height: 1.6;
-  max-width: 88%;
-  overflow-wrap: anywhere;
-  padding: 11px 14px;
-  white-space: pre-wrap;
+    background: #1b261b;
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    color: #e8eee4;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 88%;
+    overflow-wrap: anywhere;
+    padding: 11px 14px;
+    white-space: pre-wrap;
 }
-
 .passo-chat-message.bot {
-  align-self: flex-start;
-  border-top-left-radius: 5px;
+    align-self: flex-start;
+    border-top-left-radius: 5px;
 }
-
 .passo-chat-message.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #b8fa55, #99ed25);
-  border-color: #b8fa55;
-  border-top-right-radius: 5px;
-  color: #10170d;
+    align-self: flex-end;
+    background: linear-gradient(135deg, #b8fa55, #99ed25);
+    border-color: #b8fa55;
+    border-top-right-radius: 5px;
+    color: #10170d;
 }
-
 .passo-chat-message a {
-  color: #b8fa55;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+    color: #b8fa55;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
-
 .passo-chat-suggestions {
-  background: #101510;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 2px 16px 13px;
+    background: #101510;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 2px 16px 13px;
 }
-
 .passo-chat-suggestion {
-  background: #182218;
-  border: 1px solid #40513a;
-  border-radius: 999px;
-  color: #dce5d8;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-  padding: 8px 11px;
-  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    background: #182218;
+    border: 1px solid #40513a;
+    border-radius: 999px;
+    color: #dce5d8;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 8px 11px;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
-
 .passo-chat-suggestion:hover {
-  background: #26351d;
-  border-color: #99ed25;
-  color: #b8fa55;
-  transform: translateY(-1px);
+    background: #26351d;
+    border-color: #99ed25;
+    color: #b8fa55;
+    transform: translateY(-1px);
 }
-
 .passo-chat-form {
-  align-items: center;
-  background: #151d15;
-  border-top: 1px solid #ffffff14;
-  display: flex;
-  gap: 9px;
-  padding: 13px 14px 11px;
+    align-items: center;
+    background: #151d15;
+    border-top: 1px solid #ffffff14;
+    display: flex;
+    gap: 9px;
+    padding: 13px 14px 11px;
 }
-
 .passo-chat-input {
-  background: #0b100c;
-  border: 1px solid #40513a;
-  border-radius: 13px;
-  color: #f3f7ef;
-  flex: 1;
-  font: 500 13px var(--font, "Quicksand", sans-serif);
-  height: 45px;
-  min-width: 0;
-  outline: none;
-  padding: 0 14px;
-  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    background: #0b100c;
+    border: 1px solid #40513a;
+    border-radius: 13px;
+    color: #f3f7ef;
+    flex: 1;
+    font: 500 13px var(--font, "Quicksand", sans-serif);
+    height: 45px;
+    min-width: 0;
+    outline: none;
+    padding: 0 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-
 .passo-chat-input::placeholder {
-  color: #879482;
+    color: #879482;
 }
-
 .passo-chat-input:focus {
-  background: #0e150e;
-  border-color: #99ed25;
-  box-shadow: 0 0 0 3px #99ed251c;
+    background: #0e150e;
+    border-color: #99ed25;
+    box-shadow: 0 0 0 3px #99ed251c;
 }
-
 .passo-chat-send {
-  align-items: center;
-  background: linear-gradient(145deg, #b8fa55, #99ed25 60%, #68c900);
-  border: 1px solid #b8fa55;
-  border-radius: 13px;
-  box-shadow: 0 5px 16px #99ed2522;
-  color: #10170d;
-  cursor: pointer;
-  display: grid;
-  flex: 0 0 45px;
-  font-size: 15px;
-  height: 45px;
-  justify-items: center;
-  transition: box-shadow .2s ease, filter .2s ease, transform .2s ease;
-  width: 45px;
+    align-items: center;
+    background: linear-gradient(145deg, #b8fa55, #99ed25 60%, #68c900);
+    border: 1px solid #b8fa55;
+    border-radius: 13px;
+    box-shadow: 0 5px 16px #99ed2522;
+    color: #10170d;
+    cursor: pointer;
+    display: grid;
+    flex: 0 0 45px;
+    font-size: 15px;
+    height: 45px;
+    justify-items: center;
+    transition: box-shadow .2s ease, filter .2s ease, transform .2s ease;
+    width: 45px;
 }
-
 .passo-chat-send:hover:not(:disabled) {
-  box-shadow: 0 8px 22px #99ed2538;
-  filter: brightness(1.06);
-  transform: translateY(-1px);
+    box-shadow: 0 8px 22px #99ed2538;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
 }
-
 .passo-chat-send:disabled {
-  cursor: wait;
-  opacity: .55;
+    cursor: wait;
+    opacity: .55;
 }
-
 .passo-chat-foot {
-  background: #151d15;
-  color: #82907e;
-  font-size: 10px;
-  line-height: 1.45;
-  padding: 0 14px 11px;
-  text-align: center;
+    background: #151d15;
+    color: #82907e;
+    font-size: 10px;
+    line-height: 1.45;
+    padding: 0 14px 11px;
+    text-align: center;
 }
-
 .passo-chat-close:focus-visible,
 .passo-chat-send:focus-visible,
 .passo-chat-suggestion:focus-visible,
 .passo-float-btn:focus-visible {
-  outline: 2px solid #b8fa55;
-  outline-offset: 3px;
+    outline: 2px solid #b8fa55;
+    outline-offset: 3px;
 }
-
 @media (max-width: 600px) {
-  .passo-float-tools {
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    gap: 10px;
-    left: 14px;
-  }
-
-  .passo-chat-launch {
-    border-radius: 14px;
-    height: 50px;
-    width: 50px;
-  }
-
-  .passo-chat-panel {
-    bottom: 68px;
-    height: min(590px, calc(100dvh - 105px - env(safe-area-inset-bottom, 0px)));
-    min-height: min(360px, calc(100dvh - 105px));
-    left: 0;
-    width: min(390px, calc(100vw - 28px));
-  }
-
-  .passo-chat-head {
-    padding: 15px;
-  }
-
-  .passo-chat-messages {
-    padding-inline: 13px;
-  }
-
-  .passo-chat-suggestions {
-    padding-inline: 13px;
-  }
+    .passo-float-tools {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+        left: 14px;
+    }
+    .passo-chat-launch {
+        border-radius: 14px;
+        height: 50px;
+        width: 50px;
+    }
+    .passo-chat-panel {
+        bottom: 68px;
+        height: min(590px, calc(100dvh - 105px - env(safe-area-inset-bottom, 0px)));
+        left: 0;
+        min-height: min(360px, calc(100dvh - 105px));
+        width: min(390px, calc(100vw - 28px));
+    }
+    .passo-chat-head {
+        padding: 15px;
+    }
+    .passo-chat-messages {
+        padding-inline: 13px;
+    }
+    .passo-chat-suggestions {
+        padding-inline: 13px;
+    }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .passo-chat-close,
+    .passo-chat-close,
   .passo-chat-panel,
   .passo-chat-send,
   .passo-chat-suggestion,
   .passo-float-btn {
-    transition: none;
-  }
+        transition: none;
+    }
 }

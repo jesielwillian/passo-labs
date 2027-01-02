@@ -895,7 +895,6 @@
         cfg.supabaseAnonKey,
         {
           auth: {
-            // Sair da conta do cliente não encerra sessões dos outros painéis.
             storageKey: "passo-customer-auth",
             persistSession: true,
             autoRefreshToken: true,

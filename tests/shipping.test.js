@@ -21,4 +21,3 @@ test("rejeita CEP e itens inválidos", () => {
     assert.throws(() => quoteShipping({ cep: "123", items: [{ id: 1, qty: 1 }] }));
     assert.throws(() => quoteShipping({ cep: "01310100", items: [] }));
 });
-

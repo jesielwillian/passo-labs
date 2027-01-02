@@ -1,6 +1,3 @@
-
-
-
 alter table public.orders
   add column if not exists processing_at timestamptz;
 
@@ -86,7 +83,6 @@ begin
 end;
 $$;
 
-
 drop trigger if exists passo_order_status_stamp on public.orders;
 create trigger passo_order_status_stamp
   before insert or update of status on public.orders
@@ -96,6 +92,5 @@ drop trigger if exists passo_order_status_history on public.orders;
 create trigger passo_order_status_history
   after insert or update of status on public.orders
   for each row execute function public.passo_log_order_status_change();
-
 
 notify pgrst, 'reload schema';

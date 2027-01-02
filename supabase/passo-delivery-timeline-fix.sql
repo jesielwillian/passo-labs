@@ -1,5 +1,3 @@
-
-
 create or replace function public.passo_log_order_status_change()
 returns trigger
 language plpgsql

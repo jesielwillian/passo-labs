@@ -1,7 +1,3 @@
-
-
-
-
 begin;
 
 create table if not exists public.passo_club_config (

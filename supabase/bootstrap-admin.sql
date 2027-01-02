@@ -1,4 +1,3 @@
-
 do $$
 declare
   admin_uuid uuid;

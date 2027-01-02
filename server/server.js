@@ -1,4 +1,3 @@
-// Testes não dependem de arquivo .env; em desenvolvimento/produção, carrega as variáveis locais.
 if (process.env.NODE_ENV !== "test") {
   await import("dotenv/config");
 }
@@ -510,8 +509,6 @@ async function awardPassoClubPointForOrder(orderId) {
     return;
   }
 
-  // Compras anteriores ao marco de reinício nunca são recontabilizadas,
-  // mesmo que um webhook antigo seja processado depois do zeramento.
   const pointsStartAt = await getPassoClubPointsStartAt();
   if (
     !order.created_at ||
@@ -655,9 +652,6 @@ async function resolveOrderIdentifier(identifier) {
   if (isUuid(value)) return value;
   if (!/^[a-f0-9]{8}$/i.test(value)) return null;
 
-  // Primeiro procura o código público salvo no próprio pedido. Isso evita
-  // depender exclusivamente da RPC de código curto, que pode não existir
-  // ou estar desatualizada em bancos migrados anteriormente.
   const normalized = value.toUpperCase();
   const direct = await supabase
     .from("orders")
@@ -678,7 +672,6 @@ async function resolveOrderIdentifier(identifier) {
     throw direct.error;
   }
 
-  // Compatibilidade com códigos derivados dos oito primeiros caracteres do UUID.
   const { data, error } = await supabase.rpc("lookup_order_id_by_short_code", {
     p_code: normalized,
   });
@@ -686,8 +679,6 @@ async function resolveOrderIdentifier(identifier) {
   return typeof data === "string" && isUuid(data) ? data : null;
 }
 async function customerFromRequest(req, res) {
-  // Aceita somente um token Bearer JWT bem formado. Também normaliza clientes
-  // antigos que enviaram o prefixo "Bearer" duplicado, sem registrar o token.
   let authorization = String(req.get("authorization") || "").trim();
   authorization = authorization.replace(/^(?:Bearer\s+)+/i, "").trim();
   const token = authorization;
@@ -979,8 +970,6 @@ app.get("/api/order-status/:id/events", async (req, res) => {
     ]);
     if (error && error.code !== "42P01") throw error;
     const events = data || [];
-    // Garante a linha do tempo básica mesmo em pedidos anteriores à implantação
-    // do histórico de eventos ou quando uma transição ainda não foi registrada.
     const baseline = [
       {
         status: "created",
@@ -1341,7 +1330,6 @@ app.post("/api/driver/complete", async (req, res) => {
       });
     }
 
-    // Se já estiver entregue, retorna a confirmação sem atualizar novamente.
     if (order.status === "delivered" && order.delivered_at) {
       await awardPassoClubPointForOrder(orderId);
       return res.json({
@@ -1404,7 +1392,6 @@ app.post("/api/driver/complete", async (req, res) => {
       });
     }
 
-    // Registra o evento no histórico logístico.
     const eventResult = await supabase.from("passo_delivery_events").insert({
       order_id: orderId,
       event: "delivered",
@@ -1418,7 +1405,6 @@ app.post("/api/driver/complete", async (req, res) => {
       console.warn("PASSO DELIVERY event (driver):", eventResult.error.message);
     }
 
-    // Credita os pontos PASSO CLUB após confirmar a entrega.
     await awardPassoClubPointForOrder(orderId);
 
     return res.set("Cache-Control", "no-store").json({
@@ -1517,8 +1503,6 @@ app.get("/api/customer/me", async (req, res) => {
   if (!user) return;
 
   try {
-    // Recupera pontos de pedidos entregues elegíveis,
-    // mesmo quando o crédito inicial falhou ou a conta foi criada depois.
     await syncPassoClubPointsForCustomer(user);
 
     const [orders, addresses, favorites, loyalty, rewards, rewardCoupons] =
@@ -1610,8 +1594,6 @@ app.delete("/api/customer/orders/history", async (req, res) => {
   if (!user) return;
 
   try {
-    // Oculta apenas os pedidos desta conta; preserva os registros para auditoria,
-    // operação administrativa, pagamentos e histórico de pontos.
     const { data: deletedOrders, error } = await supabase
       .from("orders")
       .update({ deleted_at: new Date().toISOString() })

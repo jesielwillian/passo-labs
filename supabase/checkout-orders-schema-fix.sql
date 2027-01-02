@@ -1,6 +1,3 @@
-
-
-
 begin;
 
 alter table public.orders
@@ -46,7 +43,6 @@ alter table public.orders add constraint orders_status_check
   check (status in ('pending','paid','processing','shipped','delivered','cancelled','approved','rejected','creating','error'));
 
 commit;
-
 
 select column_name
 from information_schema.columns

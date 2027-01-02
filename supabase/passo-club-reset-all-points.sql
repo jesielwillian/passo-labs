@@ -1,9 +1,3 @@
-
-
-
-
-
-
 begin;
 
 create table if not exists public.loyalty_ledger_reset_backup as
@@ -33,7 +27,6 @@ end;
 $$;
 
 commit;
-
 
 select count(*) as lancamentos_ativos,
        coalesce(sum(points), 0) as pontos_ativos
