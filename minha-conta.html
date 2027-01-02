@@ -290,11 +290,11 @@
       box-shadow: 0 0 18px rgba(153, 237, 37, .07);
     }
 
-    .action.secondary i {
+    .action.secondary i:not(.collection-link > i:first-child) {
       transition: transform .25s ease;
     }
 
-    .action.secondary:hover i {
+    .action.secondary:hover i:not(.collection-link > i:first-child) {
       transform: translateX(2px);
     }
 
