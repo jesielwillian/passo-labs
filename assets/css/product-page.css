@@ -553,7 +553,11 @@ button {
 .pd-footer {
     min-height: 66px;
     padding: 16px 5.5%;
-    border-top: 1px solid var(--pd-line);
+    width: min(1284px, calc(100% - 36px));
+    margin: 0 auto;
+    border: 1px solid var(--pd-line);
+    border-bottom: 0;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -825,7 +829,7 @@ a:focus-visible {
         border-radius: 18px;
     }
     .pd-footer {
-        margin: 0 8px;
+        width: calc(100% - 16px);
         border-radius: 16px 16px 0 0;
     }
 }
@@ -980,4 +984,178 @@ a:focus-visible {
     animation: none !important;
     transform: none !important;
     transition: none !important;
+}
+
+/* Identidade visual PASSO LABS — página individual do produto */
+:root {
+    --pd-accent: var(--lime, #99ed25);
+    --pd-bg: var(--paper, #090c0a);
+    --pd-line: var(--line, #34402f);
+    --pd-muted: var(--muted, #a8b3a2);
+    --pd-panel: #171b17;
+    --pd-white: var(--ink, #f3f7ef);
+    --pd-panel-raised: #1d241c;
+    --pd-accent-soft: rgba(153, 237, 37, .10);
+    --pd-accent-border: rgba(153, 237, 37, .34);
+}
+
+.pd-header {
+    background: linear-gradient(135deg, #171b17 0%, #10160f 100%);
+    border-color: var(--pd-line);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+.pd-logo span,
+.pd-eyebrow,
+.pd-stock,
+.pd-perks i,
+.pd-related-card span {
+    color: var(--pd-accent);
+}
+.pd-back {
+    padding: 9px 13px;
+    border: 1px solid var(--pd-line);
+    background: rgba(255, 255, 255, .025);
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.pd-back:hover {
+    color: var(--pd-accent);
+    border-color: var(--pd-accent-border);
+    background: var(--pd-accent-soft);
+}
+.pd-gallery {
+    background: radial-gradient(ellipse at 50% 53%, rgba(153, 237, 37, .09), transparent 58%), linear-gradient(145deg, #171b17, #10140f);
+    border-color: var(--pd-line);
+}
+.pd-orbit {
+    border-color: rgba(153, 237, 37, .14);
+}
+.pd-orbit:before {
+    background: radial-gradient(circle, rgba(153, 237, 37, .10), transparent 70%);
+}
+.pd-tag {
+    background: #171f14;
+    border-color: var(--pd-accent-border);
+    color: var(--pd-accent);
+}
+.pd-thumb {
+    background: var(--pd-panel);
+    border-color: var(--pd-line);
+}
+.pd-thumb:hover,
+.pd-thumb[aria-pressed=true] {
+    border-color: var(--pd-accent);
+    background: var(--pd-accent-soft);
+}
+.pd-info,
+.pd-reviews,
+.pd-related {
+    background: linear-gradient(145deg, rgba(23, 27, 23, .98), rgba(15, 20, 14, .98));
+    border-color: var(--pd-line);
+}
+.pd-rating,
+.pd-review span {
+    color: var(--pd-accent);
+}
+.pd-purchase-grid,
+.pd-accordions,
+.pd-accordions details,
+.pd-perks {
+    border-color: var(--pd-line);
+}
+.pd-size {
+    color: var(--pd-white);
+    background: #171b17;
+    border-color: var(--pd-line);
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.pd-size:hover:not(:disabled) {
+    color: var(--pd-accent);
+    border-color: var(--pd-accent);
+    background: var(--pd-accent-soft);
+}
+.pd-size[aria-pressed=true] {
+    background: var(--pd-accent);
+    border-color: var(--pd-accent);
+    color: #10170d;
+    box-shadow: 0 5px 18px rgba(153, 237, 37, .16);
+}
+.pd-color span {
+    border-color: rgba(243, 247, 239, .22);
+}
+.pd-color[aria-pressed=true] {
+    border-color: var(--pd-accent);
+    box-shadow: 0 0 0 2px rgba(153, 237, 37, .12);
+}
+.pd-add {
+    background: var(--pd-accent);
+    border-color: var(--pd-accent);
+    color: #10170d;
+    box-shadow: 0 8px 22px rgba(153, 237, 37, .12);
+    transition: filter .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.pd-add:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 10px 26px rgba(153, 237, 37, .2);
+    transform: translateY(-1px);
+}
+.pd-favorite {
+    background: #171b17;
+    border-color: var(--pd-line);
+    color: var(--pd-white);
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.pd-favorite:hover {
+    color: var(--pd-accent);
+    border-color: var(--pd-accent-border);
+    background: var(--pd-accent-soft);
+}
+.pd-side-note,
+.pd-review,
+.pd-related-card {
+    background: var(--pd-panel);
+    border-color: var(--pd-line);
+}
+.pd-side-note>strong {
+    color: var(--pd-white);
+}
+.pd-note-dot {
+    box-shadow: 0 0 12px rgba(153, 237, 37, .42);
+}
+.pd-accordions details {
+    background: rgba(255, 255, 255, .018);
+    transition: border-color .2s ease, background .2s ease;
+}
+.pd-accordions details[open] {
+    background: var(--pd-accent-soft);
+    border-color: var(--pd-accent-border);
+}
+.pd-accordions summary:hover,
+.pd-accordions summary:hover i {
+    color: var(--pd-accent);
+}
+.pd-related-card:hover {
+    border-color: var(--pd-accent);
+    background: #1b2318;
+    transform: translateY(-2px);
+}
+.pd-related-card img {
+    background: #20271e;
+}
+.pd-footer {
+    background: #111610;
+    border-color: var(--pd-line);
+}
+.pd-toast {
+    background: var(--pd-accent);
+    color: #10170d;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .42), 0 0 22px rgba(153, 237, 37, .12);
+}
+.pd-size:focus-visible,
+.pd-color:focus-visible,
+.pd-thumb:focus-visible,
+.pd-add:focus-visible,
+.pd-favorite:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline-color: var(--pd-accent);
 }
