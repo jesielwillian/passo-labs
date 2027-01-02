@@ -8494,18 +8494,18 @@ select:-webkit-autofill:focus {
     gap: 8px;
     min-height: 40px;
     padding: 0 16px;
-    color: #baff00;
-    background: rgba(186, 255, 0, .06);
-    border: 1px solid rgba(186, 255, 0, .28);
+    color: #090c0a;
+    background: var(--lime);
+    border: 1px solid var(--lime);
     border-radius: 999px;
     font-weight: 700;
     transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .checkout-header .checkout-back:hover {
-    color: #fff;
-    background: rgba(186, 255, 0, .12);
-    border-color: rgba(186, 255, 0, .55);
+    color: rgb(9, 12, 10);
+    background: rgb(184, 250, 85);
+    border-color: rgb(184, 250, 85);
 }
 
 .checkout-secure {
@@ -9320,9 +9320,10 @@ select:-webkit-autofill:focus {
     justify-content: center;
     line-height: 1;
     flex: 0 0 16px;
-    transition: transform .22s ease;
+    transition: none;
+    transform: none;
 }
 
 .checkout-header .checkout-back:hover i {
-    transform: translateX(-2px);
+    transform: none;
 }
